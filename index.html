@@ -508,6 +508,7 @@ html { scroll-behavior: smooth; }
     <span class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">TP</span>
     <div class="nav-links">
       <button class="nav-lnk active" onclick="filterCards('all');window.scrollTo({top:0,behavior:'smooth'})">Home</button>
+      <button class="nav-lnk" onclick="window.location.href='about.html'">About Us</button>
       <button class="nav-lnk" onclick="scrollToSection({behavior:'smooth'})">CSO Desk</button>
       <button class="nav-lnk" onclick="scrollToSection({behavior:'smooth'})">Breaking</button>
       <button class="nav-lnk" onclick="filterAndScroll('jiribam', 'breaking')">Human Interest</button>
@@ -524,6 +525,7 @@ html { scroll-behavior: smooth; }
   </div>
   <div class="mob-nav" id="mob-nav">
     <button class="mob-lnk" onclick="filterCards('all');toggleMob()">🏠 Home</button>
+    <button class="mob-lnk" onclick="window.location.href='about.html'">ℹ About Us</button>
     <button class="mob-lnk" onclick="scrollToSection({behavior:'smooth'});toggleMob()">📋 CSO Desk</button>
     <button class="mob-lnk" onclick="scrollToSection({behavior:'smooth'});toggleMob()">🚨 Breaking News</button>
     <button class="mob-lnk" onclick="filterCards('jiribam');toggleMob()">🤝 Human Interest</button>
@@ -1089,13 +1091,13 @@ html { scroll-behavior: smooth; }
         <button class="footer-nl-btn" onclick="openPay()">✉ Subscribe to Hills Briefing — ₹60/mo</button>
       </div>
       <div>
-        <div class="fc-title">Districts</div>
+        <div class="fc-title">Pages</div>
         <ul class="f-links">
-          <li onclick="filterAndScroll('churachandpur', 'breaking')">Churachandpur (Lamka)</li>
-          <li onclick="filterAndScroll('kangpokpi', 'breaking')">Kangpokpi</li>
-          <li onclick="filterAndScroll('chandel', 'breaking')">Chandel</li>
-          <li onclick="filterAndScroll('jiribam', 'breaking')">Jiribam</li>
-          <li>Pherzawl</li>
+          <li onclick="window.location.href='index.html'">Home</li>
+          <li onclick="window.location.href='about.html'">About Us</li>
+          <li onclick="window.location.href='about.html#contact'">Contact</li>
+          <li onclick="openPay()">Subscribe</li>
+          <li onclick="openSearch()">Search</li>
         </ul>
       </div>
       <div>

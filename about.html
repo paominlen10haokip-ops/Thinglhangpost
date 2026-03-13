@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Thinglhang Post</title>
+<meta name="description" content="About Thinglhang Post: Our mission, team, and commitment to dignity, truth, and justice for the Kuki-Zo community.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--ink-light:#3d2f1a;--paper:#f5f0e8;--paper-dark:#ece5d5;--cream:#faf7f0;--gold:#b8860b;--gold-light:#d4a843;--gold-pale:#f0e4c0;--red:#8b1a1a;--border:#c8b89a;--border-dark:#9a8570;--muted:#7a6a58;--white:#ffffff;--shadow:rgba(26,18,8,.12);--card-bg:#faf7f0;--nav-bg:#1a1208;--ticker-bg:#8b1a1a;--fs:17px}
+[data-theme="dark"]{--ink:#f0e8d8;--ink-light:#d4c8b0;--paper:#1a1510;--paper-dark:#211c14;--cream:#231e16;--gold:#d4a843;--gold-light:#e8c060;--gold-pale:#2a2210;--red:#c0392b;--border:#3d3020;--border-dark:#5a4830;--muted:#9a8870;--white:#f0e8d8;--shadow:rgba(0,0,0,.4);--card-bg:#231e16;--nav-bg:#0e0b07;--ticker-bg:#6b1414}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:var(--fs);line-height:1.75;overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.35}
+#progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--red),var(--gold));z-index:10000;transition:width .1s linear}
+
+/* NAV */
+nav{background:var(--nav-bg);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:18px;color:var(--gold);padding:12px 20px 12px 0;border-right:1px solid rgba(255,255,255,.1);margin-right:8px;text-decoration:none;letter-spacing:-.01em;cursor:pointer;flex-shrink:0}
+.nav-links{display:flex;align-items:center;flex:1;flex-wrap:wrap}
+.nav-lnk{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75);text-decoration:none;padding:14px 12px;display:inline-block;transition:color .2s;border-bottom:2px solid transparent;margin-top:2px;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none}
+.nav-lnk:hover,.nav-lnk.active{color:var(--gold-light);border-bottom-color:var(--gold-light)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:2px}
+.nav-icon-btn{background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;padding:8px 9px;font-size:15px;transition:color .2s;display:flex;align-items:center}
+.nav-icon-btn:hover{color:var(--gold-light)}
+
+/* MASTHEAD */
+.masthead{background:var(--cream);border-bottom:3px double var(--border-dark);padding:28px 0 20px;text-align:center;position:relative}
+.masthead::after{content:'';position:absolute;bottom:-8px;left:0;right:0;height:3px;background:var(--gold)}
+.masthead-eyebrow{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.masthead-title{font-family:'Playfair Display',serif;font-size:clamp(44px,8vw,92px);font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:.9;margin-bottom:10px}
+.masthead-title span{color:var(--gold)}
+.masthead-tagline{font-family:'Source Serif 4',serif;font-style:italic;font-size:14px;color:var(--muted);letter-spacing:.05em}
+.masthead-meta{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);margin-top:12px;letter-spacing:.06em}
+
+/* CONTAINER */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ABOUT SECTIONS */
+.about-section{padding:56px 0;border-bottom:1px solid var(--border)}
+.about-section:hover{transition:all .3s ease}
+
+.mission-box{background:var(--cream);border-left:4px solid var(--gold);padding:32px;margin:32px 0}
+.mission-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--ink);margin-bottom:12px;letter-spacing:-.01em}
+.mission-text{font-size:16px;color:var(--ink-light);line-height:1.8;margin-bottom:16px}
+
+/* VALUES GRID */
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:32px 0}
+.value-card{background:var(--card-bg);border:1px solid var(--border);padding:28px;text-align:center;transition:all .3s}
+.value-card:hover{background:var(--gold-pale);border-color:var(--gold);transform:translateY(-4px);box-shadow:0 8px 20px var(--shadow)}
+.value-icon{font-size:42px;margin-bottom:12px;display:block}
+.value-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:-.01em}
+.value-text{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);line-height:1.6}
+
+/* TIMELINE */
+.timeline{position:relative;padding:40px 0}
+.timeline::before{content:'';position:absolute;left:50%;transform:translateX(-50%);width:3px;height:100%;background:var(--gold)}
+.timeline-item{margin-bottom:40px;width:48%;position:relative}
+.timeline-item:nth-child(odd){margin-left:0;text-align:right;padding-right:32px}
+.timeline-item:nth-child(even){margin-left:52%;text-align:left;padding-left:32px}
+.timeline-dot{position:absolute;width:16px;height:16px;background:var(--gold);border:3px solid var(--cream);border-radius:50%;top:8px}
+.timeline-item:nth-child(odd) .timeline-dot{right:-42px}
+.timeline-item:nth-child(even) .timeline-dot{left:-42px}
+.timeline-date{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.timeline-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px;letter-spacing:-.01em}
+.timeline-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* CONTACT SECTION */
+.contact-section{background:var(--paper-dark);padding:56px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-info{background:var(--cream);padding:32px;border:1px solid var(--border);border-left:4px solid var(--red)}
+.contact-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--ink);margin-bottom:24px;letter-spacing:-.01em}
+.contact-item{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.contact-item:last-child{border-bottom:none}
+.contact-label{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.contact-value{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:4px;letter-spacing:-.01em}
+.contact-desc{font-size:13px;color:var(--muted);line-height:1.6}
+.contact-icon{font-size:28px;display:block;margin-bottom:10px}
+
+/* TEAM SECTION */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
+.team-member{background:var(--cream);border:1px solid var(--border);padding:24px;text-align:center;transition:all .3s}
+.team-member:hover{background:var(--gold-pale);border-color:var(--gold)}
+.team-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--red));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:36px}
+.team-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.team-role{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.team-bio{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* FOOTER */
+footer{background:var(--nav-bg);color:var(--cream);padding:46px 0 22px;border-top:3px solid var(--gold)}
+.footer-content{display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px;margin-bottom:32px}
+.footer-about{font-size:13px;color:rgba(245,240,232,.55);line-height:1.7;font-family:'DM Sans',sans-serif}
+.footer-title{font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid rgba(184,134,11,.3)}
+.footer-links{list-style:none}
+.footer-links li{font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(245,240,232,.6);margin-bottom:7px;cursor:pointer;transition:color .2s}
+.footer-links li:hover{color:var(--gold-light)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-copy{font-family:'DM Sans',sans-serif;font-size:11px;color:rgba(245,240,232,.35);letter-spacing:.04em}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .values-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .timeline::before{left:16px}
+  .timeline-item,.timeline-item:nth-child(odd),.timeline-item:nth-child(even){width:100%;margin-left:0;padding-left:64px;text-align:left}
+  .timeline-item:nth-child(odd) .timeline-dot,.timeline-item:nth-child(even) .timeline-dot{left:0}
+}
+@media(max-width:600px){
+  .team-grid{grid-template-columns:1fr}
+  .footer-content{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo" onclick="window.location.href='index.html'">TP</span>
+    <div class="nav-links">
+      <button class="nav-lnk" onclick="window.location.href='index.html'">Home</button>
+      <button class="nav-lnk active" onclick="window.location.href='about.html'">About Us</button>
+      <button class="nav-lnk" onclick="window.location.href='#contact'">Contact</button>
+      <button class="nav-lnk" onclick="window.location.href='index.html#distribution'">Distribution</button>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="window.location.href='index.html'">🏠</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-eyebrow">About Our Mission</div>
+  <div class="masthead-title">Thinglhang <span>Post</span></div>
+  <div class="masthead-tagline">From the Hills, For the Hills</div>
+  <hr style="border:none;border-top:1px solid var(--border);margin:16px auto 0;width:80%">
+  <div class="masthead-meta">Community journalism rooted in Dignity, Truth, and Justice</div>
+</header>
+
+<!-- MISSION SECTION -->
+<section class="about-section">
+  <div class="container">
+    <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--ink);margin-bottom:24px;letter-spacing:-.01em">Our Mission</h2>
+    
+    <div class="mission-box">
+      <h3 class="mission-title">Dignity, Truth, Justice</h3>
+      <p class="mission-text">Thinglhang Post exists to serve the Kuki-Zo people with journalism that honors <strong>dignity</strong>, pursues <strong>truth</strong>, and advances <strong>justice</strong>.</p>
+      <p class="mission-text">We believe that authentic, accountable reporting is the foundation of community trust. Every story we cover, every voice we amplify, every fact we verify—is guided by a commitment to the aspirations and wellbeing of the Hills communities we serve.</p>
+      <p class="mission-text">We are not neutral observers. We stand with our community. We hold power accountable. We amplify voices that have been silenced. And we refuse to compromise the dignity of our people for the sake of convenience or profit.</p>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);margin-top:48px;margin-bottom:28px;letter-spacing:-.01em">Our Core Values</h3>
+    
+    <div class="values-grid">
+      <div class="value-card">
+        <span class="value-icon">⚖️</span>
+        <h4 class="value-title">Justice</h4>
+        <p class="value-text">We hold power accountable. We expose wrongdoing. We give voice to the vulnerable. Justice is not abstract—it lives in every story we tell.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">🎯</span>
+        <h4 class="value-title">Truth</h4>
+        <p class="value-text">We verify every claim. We cite our sources. We correct our errors. Truth is our north star, even when it's difficult or uncomfortable.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">🤝</span>
+        <h4 class="value-title">Dignity</h4>
+        <p class="value-text">We treat every person with respect. We honor the humanity of our subjects. We refuse to exploit suffering. Dignity is non-negotiable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section">
+  <div class="container">
+    <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--ink);margin-bottom:24px;letter-spacing:-.01em">Who We Are</h2>
+    
+    <p style="font-size:16px;color:var(--ink-light);line-height:1.8;margin-bottom:20px">Thinglhang Post is a community-first news platform serving the Kuki-Zo people of Churachandpur (Lamka), Kangpokpi, Chandel, Jiribam, and Pherzawl. We cover civil society resolutions, district updates, cultural heritage, and the political developments that shape our region.</p>
+
+    <p style="font-size:16px;color:var(--ink-light);line-height:1.8;margin-bottom:20px">Founded on the principle that journalism is a public service, we prioritize the voices and concerns of the Hills communities. We work closely with civil society organizations, community leaders, and grassroots movements to ensure our coverage reflects the lived reality of our people.</p>
+
+    <p style="font-size:16px;color:var(--ink-light);line-height:1.8">Our team is based in Churachandpur, deeply rooted in the communities we cover. We are not outsiders reporting on the "exotic hills"—we are your neighbors, your journalists, your voice.</p>
+  </div>
+</section>
+
+<!-- JOURNEY SECTION -->
+<section class="about-section">
+  <div class="container">
+    <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--ink);margin-bottom:24px;letter-spacing:-.01em">Our Journey</h2>
+    
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2025</div>
+        <div class="timeline-title">Founded</div>
+        <div class="timeline-desc">Thinglhang Post launches as a community-first news platform serving the Kuki-Zo people across the Hills region.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Q2 2025</div>
+        <div class="timeline-title">CSO Partnership Network</div>
+        <div class="timeline-desc">Established partnerships with ITLF, CoTU, Kuki Inpi, KSO, and the Kuki-Zo Council for collaborative coverage.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Q3 2025</div>
+        <div class="timeline-title">Launch of Sahei Magazine</div>
+        <div class="timeline-desc">Release of Sahei (Companion) Magazine featuring literature, poetry, community profiles, and cultural heritage analysis.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Q4 2025</div>
+        <div class="timeline-title">Hills Briefing Newsletter</div>
+        <div class="timeline-desc">Weekly newsletter with CSO updates, district alerts, and community news distributed via email and WhatsApp.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2026</div>
+        <div class="timeline-title">Expansion & Innovation</div>
+        <div class="timeline-desc">Expanding coverage, investing in investigative journalism, and deepening community engagement across all five districts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM SECTION -->
+<section class="about-section">
+  <div class="container">
+    <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--ink);margin-bottom:8px;letter-spacing:-.01em">Our Team</h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:32px">Journalists, editors, and community organizers from the Hills region</p>
+    
+    <div class="team-grid">
+      <div class="team-member">
+        <div class="team-avatar">📰</div>
+        <div class="team-name">Editorial Board</div>
+        <div class="team-role">News & CSO Coverage</div>
+        <p class="team-bio">Covering breaking news, CSO statements, and district developments across Churachandpur, Kangpokpi, Chandel, Jiribam, and Pherzawl.</p>
+      </div>
+      <div class="team-member">
+        <div class="team-avatar">🤝</div>
+        <div class="team-name">Community Bureau</div>
+        <div class="team-role">Human Interest & Culture</div>
+        <p class="team-bio">Building connections through stories of peace, reconciliation, heritage, and the lived experiences of Kuki-Zo families.</p>
+      </div>
+      <div class="team-member">
+        <div class="team-avatar">📸</div>
+        <div class="team-name">Documentation Team</div>
+        <div class="team-role">Photography & Multimedia</div>
+        <p class="team-bio">Visual storytelling that honors the dignity and beauty of our communities while documenting important developments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em">Get in Touch</h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:40px">Reach out with story tips, advertising inquiries, or to join our community</p>
+    
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info">
+          <h3 class="contact-title">Contact Us</h3>
+          
+          <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">paominlen_v_haokip@gamtin.com</div>
+            <p class="contact-desc">For story tips, advertising inquiries, and general correspondence</p>
+          </div>
+          
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div class="contact-label">Office Location</div>
+            <div class="contact-value">Gamtin Office</div>
+            <p class="contact-desc">Near Local Bank, Kukiland<br>Churachandpur (Lamka), Manipur, India</p>
+          </div>
+          
+          <div class="contact-item">
+            <span class="contact-icon">📋</span>
+            <div class="contact-label">For Advertisers</div>
+            <div class="contact-value">advertise@thinglhangpost.com</div>
+            <p class="contact-desc">Homepage banners, CSO press releases, partnerships, and custom packages</p>
+          </div>
+        </div>
+      </div>
+      
+      <div>
+        <div style="background:var(--cream);padding:32px;border:1px solid var(--border);border-left:4px solid var(--gold)">
+          <h3 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:20px">Why Contact Us?</h3>
+          <ul style="list-style:none;font-size:13px;color:var(--muted);line-height:1.8">
+            <li style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)"><strong style="color:var(--ink)">Submit a Story Tip</strong><br>Have a story that needs to be told? Send us details and we'll investigate.</li>
+            <li style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)"><strong style="color:var(--ink)">Advertising & Sponsorships</strong><br>Reach the Kuki-Zo community with targeted messaging and CSO partnerships.</li>
+            <li style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)"><strong style="color:var(--ink)">Press Release Submission</strong><br>CSO statements, official announcements, and community news.</li>
+            <li><strong style="color:var(--ink)">Join Our Team</strong><br>We're always looking for passionate journalists and community organizers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--gold);letter-spacing:-.02em;line-height:1;margin-bottom:12px">Thinglhang Post</h3>
+        <p class="footer-about">A community-first news platform serving the Kuki-Zo people of the Hills. Committed to dignity, truth, and justice in every story.</p>
+      </div>
+      <div>
+        <div class="footer-title">Sections</div>
+        <ul class="footer-links">
+          <li onclick="window.location.href='index.html'">🏠 Home</li>
+          <li onclick="window.location.href='index.html#breaking'">📰 Breaking News</li>
+          <li onclick="window.location.href='index.html#distribution'">📅 Distribution</li>
+          <li onclick="window.location.href='index.html'">🔖 Saved Articles</li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">CSO Partners</div>
+        <ul class="footer-links">
+          <li>ITLF — Churachandpur</li>
+          <li>CoTU — Kangpokpi</li>
+          <li>Kuki Inpi National</li>
+          <li>KSO — All Districts</li>
+          <li>Kuki-Zo Council</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Thinglhang Post. All rights reserved. Published from Churachandpur (Lamka), Manipur, India.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  document.getElementById('progress-bar').style.width=((window.scrollY/(d.scrollHeight-d.clientHeight))*100)+'%';
+});
+
+// Dark mode preference
+let dark = localStorage.getItem('tp_dark')==='true';
+if(dark) document.documentElement.setAttribute('data-theme','dark');
+</script>
+
+</body>
+</html>
