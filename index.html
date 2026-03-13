@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thinglhang Post — From the Hills, For the Hills</title>
+<meta name="description" content="Thinglhang Post: Dignified, accurate coverage of regional issues, humanitarian updates, and CSO resolutions for the Kuki-Zo community.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--ink-light:#3d2f1a;--paper:#f5f0e8;--paper-dark:#ece5d5;--cream:#faf7f0;--gold:#b8860b;--gold-light:#d4a843;--gold-pale:#f0e4c0;--red:#8b1a1a;--border:#c8b89a;--border-dark:#9a8570;--muted:#7a6a58;--white:#ffffff;--shadow:rgba(26,18,8,.12);--card-bg:#faf7f0;--nav-bg:#1a1208;--ticker-bg:#8b1a1a;--fs:17px}
+[data-theme="dark"]{--ink:#f0e8d8;--ink-light:#d4c8b0;--paper:#1a1510;--paper-dark:#211c14;--cream:#231e16;--gold:#d4a843;--gold-light:#e8c060;--gold-pale:#2a2210;--red:#c0392b;--border:#3d3020;--border-dark:#5a4830;--muted:#9a8870;--white:#f0e8d8;--shadow:rgba(0,0,0,.4);--card-bg:#231e16;--nav-bg:#0e0b07;--ticker-bg:#6b1414}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:var(--fs);line-height:1.75;overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.35}
+#progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--red),var(--gold));z-index:10000;transition:width .1s linear}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--gold);color:var(--ink);padding:8px 16px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;z-index:10001;transition:top .2s}
+.skip-link:focus{top:0}
+
+/* TOP BAR */
+.top-bar{background:var(--paper-dark);border-bottom:1px solid var(--border);padding:6px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.top-bar-left{font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted);letter-spacing:.08em;display:flex;gap:16px;align-items:center}
+.top-bar-right{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tool-btn{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border);background:none;color:var(--muted);padding:4px 10px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.tool-btn:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.tool-btn.active{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.font-btn{width:28px;height:24px;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;font-family:'Playfair Display',serif;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .2s}
+.font-btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+
+/* TICKER */
+.ticker-wrap{background:var(--ticker-bg);color:var(--white);overflow:hidden;height:32px;display:flex;align-items:center}
+.ticker-label{background:var(--gold);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:0 14px;height:100%;display:flex;align-items:center;white-space:nowrap;flex-shrink:0}
+.ticker-track{display:flex;animation:ticker 42s linear infinite;white-space:nowrap}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-track span{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.04em;padding:0 36px;cursor:pointer}
+.ticker-track span::before{content:'◆  ';color:var(--gold-light)}
+.ticker-track span:hover{text-decoration:underline}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* MASTHEAD */
+.masthead{background:var(--cream);border-bottom:3px double var(--border-dark);padding:28px 0 20px;text-align:center;position:relative}
+.masthead::after{content:'';position:absolute;bottom:-8px;left:0;right:0;height:3px;background:var(--gold)}
+.masthead-eyebrow{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.masthead-title{font-family:'Playfair Display',serif;font-size:clamp(44px,8vw,92px);font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:.9;margin-bottom:10px}
+.masthead-title span{color:var(--gold)}
+.masthead-tagline{font-family:'Source Serif 4',serif;font-style:italic;font-size:14px;color:var(--muted);letter-spacing:.05em}
+.masthead-meta{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);margin-top:12px;letter-spacing:.06em;display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.masthead-meta span{position:relative}
+.masthead-meta span:not(:last-child)::after{content:'|';position:absolute;right:-13px;color:var(--border)}
+hr.masthead-rule{border:none;border-top:1px solid var(--border);margin:16px auto 0;width:80%}
+
+/* SEARCH */
+#search-overlay{position:fixed;inset:0;background:rgba(26,18,8,.92);z-index:5000;display:none;align-items:flex-start;justify-content:center;padding-top:80px}
+#search-overlay.open{display:flex}
+.search-box{width:min(680px,90vw);background:var(--cream);padding:32px;border-top:4px solid var(--gold);position:relative}
+.search-box h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:20px}
+.search-input-wrap{display:flex;gap:0}
+#search-input{flex:1;border:2px solid var(--border);background:var(--paper);color:var(--ink);font-family:'Source Serif 4',serif;font-size:16px;padding:12px 16px;outline:none;transition:border-color .2s}
+#search-input:focus{border-color:var(--gold)}
+#search-btn-el{background:var(--ink);color:var(--cream);border:none;padding:0 20px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+#search-btn-el:hover{background:var(--red)}
+#search-results{margin-top:20px;max-height:320px;overflow-y:auto}
+.search-result-item{padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.search-result-item:hover .sr-title{color:var(--red)}
+.sr-tag{font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--white);background:var(--red);padding:2px 7px;margin-bottom:6px;display:inline-block}
+.sr-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px;transition:color .2s}
+.sr-excerpt{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);line-height:1.5}
+.search-close-btn{position:absolute;top:16px;right:16px;background:none;border:none;font-size:22px;color:var(--muted);cursor:pointer}
+.search-close-btn:hover{color:var(--red)}
+.no-results{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);padding:16px 0}
+
+/* NAV */
+nav{background:var(--nav-bg);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:18px;color:var(--gold);padding:12px 20px 12px 0;border-right:1px solid rgba(255,255,255,.1);margin-right:8px;text-decoration:none;letter-spacing:-.01em;cursor:pointer;flex-shrink:0}
+.nav-links{display:flex;align-items:center;flex:1;flex-wrap:wrap}
+.nav-lnk{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75);text-decoration:none;padding:14px 12px;display:inline-block;transition:color .2s;border-bottom:2px solid transparent;margin-top:2px;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none}
+.nav-lnk:hover,.nav-lnk.active{color:var(--gold-light);border-bottom-color:var(--gold-light)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:2px}
+.nav-icon-btn{background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;padding:8px 9px;font-size:15px;transition:color .2s;display:flex;align-items:center}
+.nav-icon-btn:hover{color:var(--gold-light)}
+.nav-date{font-family:'DM Sans',sans-serif;font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.06em;white-space:nowrap;padding-left:8px;border-left:1px solid rgba(255,255,255,.1)}
+.mob-menu-btn{display:none;background:none;border:none;color:rgba(255,255,255,.8);font-size:20px;cursor:pointer;padding:8px}
+.mob-nav{display:none;background:var(--nav-bg);border-top:1px solid rgba(255,255,255,.08)}
+.mob-nav.open{display:block}
+.mob-lnk{display:block;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);padding:12px 24px;border:none;background:none;cursor:pointer;text-align:left;width:100%;transition:background .2s}
+.mob-lnk:hover{background:rgba(255,255,255,.05);color:var(--gold-light)}
+
+/* FILTER BAR */
+.filter-bar{background:var(--paper-dark);border-bottom:1px solid var(--border);padding:10px 0;position:sticky;top:52px;z-index:90}
+.filter-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.filter-label{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.filter-btn{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border);background:var(--cream);color:var(--muted);padding:5px 11px;cursor:pointer;transition:all .2s}
+.filter-btn:hover{border-color:var(--gold);color:var(--gold)}
+.filter-btn.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.filter-btn[data-f="churachandpur"].active{background:var(--red);border-color:var(--red)}
+.filter-btn[data-f="kangpokpi"].active{background:#6b1414;border-color:#6b1414}
+.filter-btn[data-f="jiribam"].active{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.filter-btn[data-f="chandel"].active{background:var(--ink-light,#3d2f1a);border-color:var(--ink-light,#3d2f1a)}
+
+/* LAYOUT */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section-label{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--white);background:var(--red);display:inline-block;padding:3px 10px;margin-bottom:6px}
+.section-label.gold{background:var(--gold);color:var(--ink)}
+.section-label.dark{background:var(--ink);color:var(--gold)}
+
+/* HERO */
+.hero{padding:48px 0 0}
+.hero-grid{display:grid;grid-template-columns:1fr 340px;gap:0;border:1px solid var(--border);background:var(--cream)}
+.hero-main{padding:40px 44px;border-right:1px solid var(--border);position:relative}
+.hero-main::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--red)}
+.hero-kicker{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.hero-kicker::after{content:'';flex:1;height:1px;background:var(--border)}
+.hero-headline{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,44px);font-weight:900;line-height:1.1;color:var(--ink);margin-bottom:18px;letter-spacing:-.02em}
+.hero-deck{font-size:16px;font-style:italic;color:var(--ink-light);margin-bottom:20px;line-height:1.6;border-left:3px solid var(--gold);padding-left:16px}
+.hero-body p{margin-bottom:16px;font-size:15px;color:var(--ink-light)}
+.hero-byline{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);margin-top:20px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.byline-dot{width:6px;height:6px;background:var(--red);border-radius:50%;flex-shrink:0}
+.hero-sidebar{display:flex;flex-direction:column}
+.sidebar-item{padding:20px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .2s;flex:1}
+.sidebar-item:hover{background:var(--gold-pale)}
+.sidebar-item:last-child{border-bottom:none}
+.sidebar-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--border);line-height:1;margin-bottom:8px}
+.sidebar-headline{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;line-height:1.3;color:var(--ink);margin-bottom:6px}
+.sidebar-meta{font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* ARTICLE ACTIONS */
+.art-actions{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--border)}
+.act-btn{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border);background:none;color:var(--muted);padding:6px 11px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px}
+.act-btn:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.act-btn.bookmarked{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.act-btn.copied{background:#128C7E;color:white;border-color:#128C7E}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:16px;margin:48px 0 36px}
+.divider-line{flex:1;height:1px;background:var(--border)}
+.divider-ornament{font-size:18px;color:var(--gold);letter-spacing:8px}
+
+/* CARDS */
+.articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:1px}
+.article-card{background:var(--card-bg);padding:28px 24px;transition:background .25s;cursor:pointer;position:relative;overflow:hidden}
+.article-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.article-card:hover{background:var(--paper-dark)}
+.article-card:hover::after{transform:scaleX(1)}
+.card-district{font-family:'DM Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--white);background:var(--ink);display:inline-block;padding:2px 8px;margin-bottom:12px}
+.card-district.kangpokpi{background:var(--red)}
+.card-district.jiribam{background:var(--gold);color:var(--ink)}
+.card-district.chandel{background:#3d2f1a}
+.card-headline{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;line-height:1.25;color:var(--ink);margin-bottom:12px;letter-spacing:-.01em}
+.card-excerpt{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.card-footer{display:flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted);flex-wrap:wrap}
+.cso-tag{background:var(--gold-pale);color:var(--gold);border:1px solid var(--gold-light);padding:1px 7px;font-weight:600;letter-spacing:.1em;font-size:9px;text-transform:uppercase}
+
+/* FULL ARTICLE */
+.article-full{background:var(--cream);border:1px solid var(--border);margin-bottom:1px;overflow:hidden;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.art-inner{padding:48px 60px;max-width:900px;margin:0 auto}
+.art-kicker{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kicker-red{color:var(--red)}
+.kicker-sep{color:var(--border)}
+.kicker-loc{color:var(--muted)}
+.art-headline{font-family:'Playfair Display',serif;font-size:clamp(24px,3.3vw,40px);font-weight:900;line-height:1.1;color:var(--ink);margin-bottom:16px;letter-spacing:-.02em}
+.art-deck{font-size:17px;font-style:italic;color:var(--ink-light);line-height:1.6;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+.art-byline{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.art-body p{margin-bottom:20px;font-size:16px;line-height:1.85;color:var(--ink-light)}
+.art-body h3{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--ink);margin:34px 0 12px;letter-spacing:-.01em}
+.art-body h3::before{content:'§ ';color:var(--gold)}
+blockquote{border-left:4px solid var(--gold);background:var(--gold-pale);padding:18px 26px;margin:26px 0;font-style:italic;font-size:16px;line-height:1.7;color:var(--ink);position:relative}
+blockquote::before{content:'"';font-family:'Playfair Display',serif;font-size:60px;color:var(--gold-light);opacity:.4;position:absolute;top:-10px;left:14px;line-height:1}
+blockquote cite{display:block;margin-top:10px;font-style:normal;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pullquote{font-family:'Playfair Display',serif;font-size:23px;font-weight:700;font-style:italic;color:var(--ink);border-top:3px solid var(--gold);border-bottom:1px solid var(--border);padding:22px 0;margin:34px 0;line-height:1.4;letter-spacing:-.01em}
+.pullquote::after{content:'';display:block;width:40px;height:3px;background:var(--red);margin-top:14px}
+.impact-box{background:var(--ink);color:var(--cream);padding:22px 26px;margin:26px 0;border-left:4px solid var(--gold)}
+.impact-box-label{font-family:'DM Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:10px}
+.impact-box p{color:rgba(245,240,232,.85)!important;font-size:14px!important;margin-bottom:0!important;line-height:1.6!important}
+.seo-box{background:var(--paper-dark);border:1px dashed var(--border-dark);padding:18px 22px;margin:32px 0 0;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted)}
+.seo-box strong{color:var(--ink);display:block;margin-bottom:4px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.seo-box p{margin:5px 0;font-size:12px;color:var(--muted);line-height:1.5}
+
+.close-art{display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--border);padding:8px 16px;cursor:pointer;margin-bottom:30px;transition:all .2s}
+.close-art:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.read-more-btn{display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:none;border:none;border-bottom:2px solid var(--gold);padding-bottom:2px;cursor:pointer;transition:all .2s;margin-top:8px}
+.read-more-btn:hover{color:var(--red);border-color:var(--red)}
+.read-more-btn::after{content:'→';transition:transform .2s}
+.read-more-btn:hover::after{transform:translateX(4px)}
+.breaking-badge{background:var(--red);color:white;font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;display:inline-block;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* SOCIAL */
+.social-dist{background:var(--ink);padding:32px 0}
+.social-dist .container{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.wa-blast{background:#128C7E;padding:22px;color:white;font-family:'DM Sans',sans-serif;position:relative}
+.wa-label{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:10px}
+.wa-blast p{font-size:13px;line-height:1.7;white-space:pre-line}
+.fb-cap{background:#1877F2;padding:22px;color:white;font-family:'DM Sans',sans-serif;position:relative}
+.fb-label{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:10px}
+.fb-cap p{font-size:13px;line-height:1.7}
+.hashtags{margin-top:8px}
+.hashtags span{display:inline-block;background:rgba(255,255,255,.15);padding:2px 8px;border-radius:2px;font-size:11px;margin:2px}
+.copy-soc-btn{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.2);border:none;color:white;font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;cursor:pointer;transition:background .2s}
+.copy-soc-btn:hover{background:rgba(255,255,255,.35)}
+
+/* RELATED */
+.related-wrap{background:var(--paper-dark);padding:24px 60px;border-top:1px solid var(--border);max-width:900px;margin:0 auto}
+.related-title{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rel-item{cursor:pointer;padding:12px;border:1px solid var(--border);background:var(--cream);transition:border-color .2s}
+.rel-item:hover{border-color:var(--gold)}
+.rel-tag{font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.rel-title{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--ink);line-height:1.3}
+
+/* BOOKMARKS */
+#bk-panel{position:fixed;right:0;top:0;bottom:0;width:300px;background:var(--cream);border-left:2px solid var(--gold);z-index:4000;transform:translateX(100%);transition:transform .3s ease;overflow-y:auto;box-shadow:-4px 0 20px var(--shadow)}
+#bk-panel.open{transform:translateX(0)}
+.bk-header{background:var(--ink);color:var(--cream);padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
+.bk-header h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--gold)}
+.bk-close{background:none;border:none;color:rgba(255,255,255,.6);font-size:20px;cursor:pointer;transition:color .2s}
+.bk-close:hover{color:var(--gold)}
+.bk-body{padding:18px 22px}
+.bk-item{padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.bk-item:last-child{border-bottom:none}
+.bk-item:hover .bk-title{color:var(--red)}
+.bk-tag-label{font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.bk-title{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--ink);transition:color .2s;line-height:1.3}
+.empty-bk{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);padding:20px 0;text-align:center;font-style:italic}
+
+/* NEWSLETTER */
+#nl-modal{position:fixed;inset:0;background:rgba(26,18,8,.87);z-index:6000;display:none;align-items:center;justify-content:center;padding:24px}
+#nl-modal.open{display:flex}
+.nl-box{width:min(520px,90vw);background:var(--cream);border-top:5px solid var(--gold);padding:38px;position:relative}
+.nl-box h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--ink);margin-bottom:8px;line-height:1.2}
+.nl-box p{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.nl-input{width:100%;border:2px solid var(--border);background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px;padding:11px 14px;outline:none;transition:border-color .2s;margin-bottom:9px;display:block}
+.nl-input:focus{border-color:var(--gold)}
+.nl-submit{width:100%;background:var(--ink);color:var(--cream);border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:13px;cursor:pointer;transition:background .2s}
+.nl-submit:hover{background:var(--red)}
+.nl-close{position:absolute;top:14px;right:14px;background:none;border:none;font-size:22px;color:var(--muted);cursor:pointer}
+.nl-close:hover{color:var(--red)}
+.nl-privacy{font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted);margin-top:9px;text-align:center}
+.nl-success{text-align:center;padding:20px 0;display:none}
+.nl-success h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--gold);margin-bottom:8px}
+.nl-success p{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted)}
+.nl-districts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.nl-dtoggle{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border);background:none;color:var(--muted);padding:5px 9px;cursor:pointer;transition:all .2s}
+.nl-dtoggle.sel{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+/* PRINT */
+@media print{.ticker-wrap,.top-bar,nav,.filter-bar,.social-dist,.art-actions,.close-art,.read-more-btn,#bk-panel,#nl-modal,#search-overlay,#progress-bar,.mob-menu-btn,.nav-actions,#back-top,#toast{display:none!important}body{background:white;color:black;font-size:12pt}.article-full{display:block!important;border:none}.art-inner{padding:0;max-width:100%}blockquote{border-left:3px solid #b8860b;background:#f9f4e8}.hero-grid{grid-template-columns:1fr}.hero-sidebar{display:none}}
+
+/* CALENDAR */
+.cal-section{background:var(--paper-dark);padding:48px 0}
+.cal-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--ink);margin-bottom:8px;letter-spacing:-.01em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.cal-day{background:var(--cream);padding:14px 10px;text-align:center;transition:background .2s}
+.cal-day:hover{background:var(--gold-pale)}
+.cal-day-name{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:7px}
+.cal-plat{font-family:'DM Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--white);background:var(--red);padding:2px 5px;display:inline-block;margin-bottom:7px}
+.cal-plat.wa{background:#128C7E}.cal-plat.yt{background:#FF0000}.cal-plat.ig{background:#C13584}.cal-plat.fb{background:#1877F2}
+.cal-ct{font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:5px}
+.cal-goal{font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted);line-height:1.4}
+.cal-today{background:var(--gold-pale)!important;border:2px solid var(--gold)}
+
+/* BACK TOP */
+#back-top{position:fixed;bottom:76px;right:22px;background:var(--ink);color:var(--cream);border:2px solid var(--gold);width:42px;height:42px;font-size:17px;cursor:pointer;opacity:0;transition:opacity .3s,background .2s;z-index:1000;display:flex;align-items:center;justify-content:center}
+#back-top.vis{opacity:1}
+#back-top:hover{background:var(--red)}
+
+/* ── PAYMENT MODAL ── */
+#pay-modal{position:fixed;inset:0;background:rgba(26,18,8,.90);z-index:7000;display:none;align-items:center;justify-content:center;padding:20px}
+#pay-modal.open{display:flex}
+.pay-box{width:min(490px,92vw);background:var(--cream);border-top:5px solid var(--gold);max-height:90vh;overflow-y:auto}
+.pay-head{background:var(--ink);padding:18px 26px;display:flex;justify-content:space-between;align-items:center}
+.pay-head h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold)}
+.pay-close{background:none;border:none;color:rgba(255,255,255,.5);font-size:21px;cursor:pointer;transition:color .2s;line-height:1}
+.pay-close:hover{color:var(--gold)}
+.pay-body{padding:26px}
+.pay-order{background:var(--gold-pale);border:1px solid var(--border);padding:14px 17px;margin-bottom:20px;border-left:4px solid var(--gold)}
+.pay-order-lbl{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pay-order-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ink)}
+.pay-order-price{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--gold);margin-top:3px}
+.pay-lbl{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.pay-inp{width:100%;border:2px solid var(--border);background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 13px;outline:none;transition:border-color .2s;margin-bottom:12px}
+.pay-inp:focus{border-color:var(--gold)}
+.rzp-pay-btn{width:100%;background:#072654;color:white;border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;letter-spacing:.07em;padding:14px;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:4px}
+.rzp-pay-btn:hover{background:#0e3d8a}
+.pay-trust{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.pay-trust span{font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted);display:flex;align-items:center;gap:3px}
+.pay-note{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);text-align:center;margin-top:11px;line-height:1.5}
+.pay-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.pay-plan-opt{border:2px solid var(--border);padding:11px 13px;cursor:pointer;transition:all .2s;background:var(--paper);text-align:center}
+.pay-plan-opt:hover{border-color:var(--gold-light)}
+.pay-plan-opt.sel{border-color:var(--gold);background:var(--gold-pale)}
+.pay-plan-opt .opt-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--ink)}
+.pay-plan-opt .opt-price{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--gold);margin-top:3px}
+.pay-plan-opt .opt-save{font-family:'DM Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:white;background:var(--red);padding:1px 6px;display:inline-block;margin-top:3px}
+
+/* ── AD SLOTS ── */
+.ad-banner{background:var(--paper-dark);border:1px solid var(--border);border-left:3px solid var(--gold);padding:16px 20px;margin:0;position:relative}
+.ad-label{font-family:'DM Sans',sans-serif;font-size:8px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);position:absolute;top:6px;right:8px}
+.ad-in-feed{background:var(--cream);border:1px solid var(--border);padding:0;overflow:hidden;margin-bottom:1px}
+.ad-in-feed-inner{display:grid;grid-template-columns:auto 1fr;gap:0}
+.ad-in-feed-img{width:100px;min-height:80px;background:linear-gradient(135deg,var(--gold),var(--red));display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.ad-in-feed-body{padding:14px 16px}
+.ad-sponsored-tag{font-family:'DM Sans',sans-serif;font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.ad-in-feed-hed{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px;line-height:1.25}
+.ad-in-feed-desc{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);line-height:1.4;margin-bottom:8px}
+.ad-cta-link{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:1px;cursor:pointer;transition:color .2s;background:none;border-top:none;border-left:none;border-right:none}
+.ad-cta-link:hover{color:var(--red);border-bottom-color:var(--red)}
+.ad-leaderboard{text-align:center;padding:20px 24px;background:linear-gradient(135deg,var(--ink) 0%,#2a1f0e 100%);color:var(--cream);position:relative;overflow:hidden;cursor:pointer;transition:opacity .2s}
+.ad-leaderboard:hover{opacity:.92}
+.ad-leaderboard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.ad-sidebar-box{background:var(--cream);border:1px solid var(--border);padding:18px;border-top:3px solid var(--gold)}
+
+/* TOAST */
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:9px 18px;border-left:3px solid var(--gold);z-index:9998;transition:transform .3s ease;white-space:nowrap;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* FOOTER */
+footer{background:var(--nav-bg);color:var(--cream);padding:46px 0 22px;border-top:3px solid var(--gold)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px;margin-bottom:32px}
+.footer-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--gold);letter-spacing:-.02em;line-height:1;margin-bottom:12px}
+.footer-tagline{font-family:'Source Serif 4',serif;font-style:italic;font-size:13px;color:rgba(245,240,232,.6);margin-bottom:14px}
+.footer-about{font-size:13px;color:rgba(245,240,232,.55);line-height:1.7;font-family:'DM Sans',sans-serif}
+.footer-nl-btn{margin-top:14px;background:var(--gold);color:var(--ink);border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 18px;cursor:pointer;transition:background .2s;width:100%}
+.footer-nl-btn:hover{background:var(--gold-light)}
+.fc-title{font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid rgba(184,134,11,.3)}
+.f-links{list-style:none}
+.f-links li{font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(245,240,232,.6);margin-bottom:7px;cursor:pointer;transition:color .2s}
+.f-links li:hover{color:var(--gold-light)}
+.footer-btm{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-copy{font-family:'DM Sans',sans-serif;font-size:11px;color:rgba(245,240,232,.35);letter-spacing:.04em}
+.footer-dists{font-family:'DM Sans',sans-serif;font-size:10px;color:rgba(245,240,232,.35);letter-spacing:.1em}
+
+/* RESPONSIVE */
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-main{border-right:none;border-bottom:1px solid var(--border)}.hero-sidebar{flex-direction:row;overflow-x:auto}.sidebar-item{min-width:190px}.articles-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}.cal-grid{grid-template-columns:repeat(4,1fr)}.art-inner{padding:28px 20px}.related-wrap{padding:20px}.related-grid{grid-template-columns:1fr 1fr}.social-dist .container{grid-template-columns:1fr}.nav-links{display:none}.mob-menu-btn{display:flex}.nav-date{display:none}}
+@media(max-width:600px){.articles-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.cal-grid{grid-template-columns:repeat(2,1fr)}.related-grid{grid-template-columns:1fr}.top-bar{flex-direction:column;align-items:flex-start}}
+.fade-in{animation:fadeUp .6s ease both}
+.fade-in-1{animation-delay:.1s}
+.fade-in-2{animation-delay:.2s}
+.fade-in-3{animation-delay:.3s}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<a href="#main" class="skip-link">Skip to content</a>
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+<div id="toast"></div>
+
+<!-- BOOKMARKS PANEL -->
+<div id="bk-panel">
+  <div class="bk-header"><h3>📚 Saved Articles</h3><button class="bk-close" onclick="toggleBk()">✕</button></div>
+  <div class="bk-body" id="bk-body"><p class="empty-bk">No saved articles yet.<br>Tap 🔖 Save on any article.</p></div>
+</div>
+
+<!-- NEWSLETTER MODAL -->
+<div id="nl-modal">
+  <div class="nl-box">
+    <button class="nl-close" onclick="closeNL()">✕</button>
+    <div id="nl-form">
+      <h2>Stay Informed.<br>Stay Connected.</h2>
+      <p>Get the Thinglhang Post weekly briefing — CSO resolutions, district updates, and community stories from the Hills.</p>
+      <p style="font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase">Select your districts:</p>
+      <div class="nl-districts">
+        <button class="nl-dtoggle sel" onclick="this.classList.toggle('sel')">Churachandpur</button>
+        <button class="nl-dtoggle sel" onclick="this.classList.toggle('sel')">Kangpokpi</button>
+        <button class="nl-dtoggle sel" onclick="this.classList.toggle('sel')">Chandel</button>
+        <button class="nl-dtoggle sel" onclick="this.classList.toggle('sel')">Jiribam</button>
+        <button class="nl-dtoggle" onclick="this.classList.toggle('sel')">Pherzawl</button>
+      </div>
+      <input class="nl-input" type="text" placeholder="Your name" id="nl-name">
+      <input class="nl-input" type="email" placeholder="Your email address" id="nl-email">
+      <button class="nl-submit" onclick="submitNL()">Subscribe to the Hills Briefing</button>
+      <p class="nl-privacy">We respect your privacy. Unsubscribe at any time.</p>
+    </div>
+    <div class="nl-success" id="nl-ok"><h3>✦ Welcome to the Hills</h3><p>You're now subscribed to the Thinglhang Post weekly briefing.</p></div>
+  </div>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div id="search-overlay">
+  <div class="search-box">
+    <button class="search-close-btn" onclick="closeSearch()">✕</button>
+    <h3>Search Thinglhang Post</h3>
+    <div class="search-input-wrap">
+      <input id="search-input" type="text" placeholder="Search articles, CSOs, districts…" oninput="doSearch(this.value)" onkeydown="if(event.key==='Escape')closeSearch()">
+      <button id="search-btn-el" onclick="doSearch(document.getElementById('search-input').value)">Search</button>
+    </div>
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<!-- TOP UTILITY BAR -->
+<div class="top-bar">
+  <div class="top-bar-left">
+    <span>Thursday, March 12, 2026</span>
+    <span>Vol. III, No. 47</span>
+    <span>Kuki-Zo Regional Edition</span>
+  </div>
+  <div class="top-bar-right">
+    <span style="font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase">Text:</span>
+    <button class="font-btn" onclick="chFS(-1)" title="Smaller text">A−</button>
+    <button class="font-btn" onclick="chFS(0)" title="Reset text">A</button>
+    <button class="font-btn" onclick="chFS(1)" title="Larger text">A+</button>
+    <button class="tool-btn" id="dm-btn" onclick="toggleDark()">🌙 Dark Mode</button>
+    <button class="tool-btn" onclick="window.print()">🖨 Print</button>
+    <button class="tool-btn" onclick="openNL()">✉ Newsletter</button>
+    <button class="tool-btn" onclick="shareSite()">🔗 Share</button>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">Breaking</div>
+  <div style="overflow:hidden;flex:1">
+    <div class="ticker-track">
+      <span onclick="openArt('article-itlf')">ITLF condemns targeted attacks on KZC Chairman Pu Henlianthang Thanglet</span>
+      <span onclick="openArt('article-cotu')">CoTU threatens NH-2 shutdown after ZUF arson in K Songlung village, Kangpokpi</span>
+      <span onclick="openArt('article-jiribam')">CM Khemchand makes first Chief Minister visit to Jiribam since 2023 conflict</span>
+      <span onclick="openArt('article-official')">Kuki Inpi Chandel issues formal condemnation over KZC leadership attacks</span>
+      <span onclick="openArt('article-official')">KZC memorandum to Home Minister Amit Shah: "Expedite our political solution"</span>
+      <span onclick="openArt('article-official')">KSO mobilises student wings across Lamka, Kangpokpi and Chandel</span>
+      <span onclick="openArt('article-itlf')">ITLF condemns targeted attacks on KZC Chairman Pu Henlianthang Thanglet</span>
+      <span onclick="openArt('article-cotu')">CoTU threatens NH-2 shutdown after ZUF arson in K Songlung village, Kangpokpi</span>
+      <span onclick="openArt('article-jiribam')">CM Khemchand makes first Chief Minister visit to Jiribam since 2023 conflict</span>
+      <span onclick="openArt('article-official')">Kuki Inpi Chandel issues formal condemnation over KZC leadership attacks</span>
+      <span onclick="openArt('article-official')">KZC memorandum to Home Minister Amit Shah: "Expedite our political solution"</span>
+      <span onclick="openArt('article-official')">KSO mobilises student wings across Lamka, Kangpokpi and Chandel</span>
+    </div>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<header class="masthead fade-in">
+  <div class="masthead-eyebrow">Established for Dignity · Truth · Justice</div>
+  <div class="masthead-title">Thinglhang <span>Post</span></div>
+  <div class="masthead-tagline">From the Hills, For the Hills</div>
+  <hr class="masthead-rule">
+  <div class="masthead-meta">
+    <span>Thursday, March 12, 2026</span>
+    <span>Churachandpur (Lamka) · Kangpokpi · Chandel · Jiribam</span>
+    <span>Vol. III, No. 47</span>
+    <span>Kuki-Zo Regional Edition</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">TP</span>
+    <div class="nav-links">
+      <button class="nav-lnk active" onclick="filterCards('all');window.scrollTo({top:0,behavior:'smooth'})">Home</button>
+      <button class="nav-lnk" onclick="document.getElementById('cso-desk').scrollIntoView({behavior:'smooth'})">CSO Desk</button>
+      <button class="nav-lnk" onclick="document.getElementById('breaking').scrollIntoView({behavior:'smooth'})">Breaking</button>
+      <button class="nav-lnk" onclick="filterCards('jiribam')">Human Interest</button>
+      <button class="nav-lnk" onclick="document.getElementById('official').scrollIntoView({behavior:'smooth'})">Official Statements</button>
+      <button class="nav-lnk" onclick="document.getElementById('distribution').scrollIntoView({behavior:'smooth'})">Distribution</button>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="openSearch()" title="Search articles">🔍</button>
+      <button class="nav-icon-btn" onclick="toggleBk()" title="Saved articles">🔖</button>
+      <button class="nav-icon-btn" onclick="openNL()" title="Newsletter">✉</button>
+      <span class="nav-date">March 12, 2026</span>
+    </div>
+    <button class="mob-menu-btn" onclick="toggleMob()">☰</button>
+  </div>
+  <div class="mob-nav" id="mob-nav">
+    <button class="mob-lnk" onclick="filterCards('all');toggleMob()">🏠 Home</button>
+    <button class="mob-lnk" onclick="document.getElementById('cso-desk').scrollIntoView({behavior:'smooth'});toggleMob()">📋 CSO Desk</button>
+    <button class="mob-lnk" onclick="document.getElementById('breaking').scrollIntoView({behavior:'smooth'});toggleMob()">🚨 Breaking News</button>
+    <button class="mob-lnk" onclick="filterCards('jiribam');toggleMob()">🤝 Human Interest</button>
+    <button class="mob-lnk" onclick="document.getElementById('official').scrollIntoView({behavior:'smooth'});toggleMob()">📜 Official Statements</button>
+    <button class="mob-lnk" onclick="document.getElementById('distribution').scrollIntoView({behavior:'smooth'});toggleMob()">📅 Distribution Calendar</button>
+    <button class="mob-lnk" onclick="openSearch();toggleMob()">🔍 Search</button>
+    <button class="mob-lnk" onclick="toggleBk();toggleMob()">🔖 Saved Articles</button>
+    <button class="mob-lnk" onclick="openNL();toggleMob()">✉ Newsletter</button>
+    <button class="mob-lnk" onclick="toggleDark()">🌙 Toggle Dark Mode</button>
+    <button class="mob-lnk" onclick="window.print()">🖨 Print Page</button>
+  </div>
+</nav>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" data-f="all" onclick="filterCards('all')">All Districts</button>
+    <button class="filter-btn" data-f="churachandpur" onclick="filterCards('churachandpur')">Churachandpur</button>
+    <button class="filter-btn" data-f="kangpokpi" onclick="filterCards('kangpokpi')">Kangpokpi</button>
+    <button class="filter-btn" data-f="jiribam" onclick="filterCards('jiribam')">Jiribam</button>
+    <button class="filter-btn" data-f="chandel" onclick="filterCards('chandel')">Chandel</button>
+    <button class="filter-btn" data-f="itlf" onclick="filterCards('itlf')">ITLF</button>
+    <button class="filter-btn" data-f="cotu" onclick="filterCards('cotu')">CoTU</button>
+    <button class="filter-btn" data-f="kso" onclick="filterCards('kso')">KSO</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     AD SLOT — LEADERBOARD (after hero)
+══════════════════════════════════ -->
+<div class="container" style="padding-top:1px;padding-bottom:1px">
+<div style="position:relative;text-align:center;padding:18px 22px;background:linear-gradient(135deg,var(--ink) 0%,#2a1f0e 100%);color:var(--cream);overflow:hidden;cursor:pointer;border:1px solid var(--border)" onclick="toast('Ad: Contact advertise@thinglhangpost.com')" title="Sponsored">
+  <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold))"></div>
+  <div style="font-family:'DM Sans',sans-serif;font-size:8px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);position:absolute;top:7px;right:10px">Sponsored</div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap">
+    <div style="font-size:32px">🏥</div>
+    <div style="text-align:left">
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--cream);letter-spacing:-.01em">Lamka General Hospital — Now Open 24/7</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(245,240,232,.6);margin-top:3px">Emergency · OPD · Specialist Consultations · Churachandpur (Lamka)</div>
+    </div>
+    <div style="background:var(--gold);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;white-space:nowrap">Book Appointment →</div>
+  </div>
+</div>
+</div>
+
+<!-- HERO -->
+<section class="hero fade-in fade-in-1" id="cso-desk">
+  <div class="container">
+    <div style="margin-bottom:12px"><span class="section-label">CSO Press Desk</span></div>
+    <div class="hero-grid" id="hero-grid">
+      <div class="hero-main">
+        <div class="hero-kicker"><span class="breaking-badge">Latest</span><span style="color:var(--muted);font-size:10px;letter-spacing:.15em">CHURACHANDPUR (LAMKA) · ITLF</span></div>
+        <h1 class="hero-headline">ITLF Denounces Attacks on Kuki-Zo Council Leadership, Demands Swift Justice</h1>
+        <p class="hero-deck">Coordinated assaults on KZC Chairman and Spokesperson draw fierce condemnation from across the Hills</p>
+        <div class="hero-body">
+          <p>The <strong>Indigenous Tribal Leaders' Forum (ITLF)</strong> and its allied district bodies have issued their strongest condemnations to date following a series of targeted attacks on senior <strong>Kuki-Zo Council (KZC)</strong> leaders in February, calling on central and state authorities to urgently identify and prosecute those responsible.</p>
+          <p>The violence unfolded over three consecutive days. On the night of February 12, 2026, armed assailants attacked the residence of <strong>Pu Henlianthang Thanglet</strong>, Chairman of the Kuki-Zo Council. Three days later, a bomb was hurled at his home. On February 14, <strong>Pu Ginza Vualzong</strong>, KZC Spokesperson, was also targeted.</p>
+        </div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px">
+          <button class="read-more-btn" onclick="openArt('article-itlf')">Read Full Report</button>
+          <button class="act-btn" id="bk-h-itlf" onclick="bkArticle('itlf','ITLF Denounces Attacks on KZC Leadership','churachandpur')">🔖 Save</button>
+          <button class="act-btn" onclick="shareArt('ITLF Denounces Attacks on Kuki-Zo Council Leadership')">🔗 Share</button>
+          <button class="act-btn" onclick="window.print()">🖨 Print</button>
+        </div>
+        <div class="hero-byline"><span class="byline-dot"></span><span>Thinglhang Post Desk · Lamka Bureau</span><span style="color:var(--border)">|</span><span>March 12, 2026</span><span style="color:var(--border)">|</span><span>ITLF · KZC · Kuki Inpi</span></div>
+      </div>
+      <div class="hero-sidebar">
+        <div class="sidebar-item" onclick="openArt('article-cotu')"><div class="sidebar-num">02</div><div class="sidebar-headline">CoTU Issues NH-2 Shutdown Ultimatum After Village Arson in Kangpokpi</div><div class="sidebar-meta">Kangpokpi · CoTU · Breaking</div></div>
+        <div class="sidebar-item" onclick="openArt('article-jiribam')"><div class="sidebar-num">03</div><div class="sidebar-headline">A CM's Visit, A Community's Cautious Hope: Jiribam Families Reflect on Peace</div><div class="sidebar-meta">Jiribam · Human Interest</div></div>
+        <div class="sidebar-item" onclick="openArt('article-official')"><div class="sidebar-num">04</div><div class="sidebar-headline">Kuki Inpi Chandel & KSO: UT Demand is "The Only Path to Safety"</div><div class="sidebar-meta">Chandel · KSO · Kuki Inpi · Official</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE 1 -->
+<div id="article-itlf" class="article-full" style="display:none">
+  <div class="container"><div class="art-inner">
+    <button class="close-art" onclick="closeArt('article-itlf')">✕ Close Article</button>
+    <div class="art-kicker"><span class="kicker-red">CSO Press Desk</span><span class="kicker-sep">—</span><span class="kicker-loc">Churachandpur (Lamka) · ITLF</span></div>
+    <h2 class="art-headline">ITLF Denounces Attacks on Kuki-Zo Council Leadership, Demands Swift Justice</h2>
+    <p class="art-deck">Coordinated assaults on KZC Chairman and Spokesperson draw fierce condemnation from across the Hills</p>
+    <div class="art-byline"><span>Thinglhang Post Desk</span><span>·</span><span>March 12, 2026</span><span>·</span><span>ITLF · KZC · Kuki Inpi Chandel</span></div>
+    <div class="art-actions">
+      <button class="act-btn" id="bk-a-itlf" onclick="bkArticle('itlf','ITLF Denounces Attacks on KZC Leadership','churachandpur')">🔖 Save Article</button>
+      <button class="act-btn" onclick="shareArt('ITLF Denounces Attacks on Kuki-Zo Council Leadership')">🔗 Share</button>
+      <button class="act-btn" onclick="window.print()">🖨 Print</button>
+      <button class="act-btn" onclick="copyTxt('article-itlf')">📋 Copy Text</button>
+      <button class="act-btn" onclick="chFS(1)">A+ Larger Text</button>
+      <button class="act-btn" onclick="chFS(-1)">A− Smaller Text</button>
+    </div>
+    <div class="art-body">
+      <p><strong>CHURACHANDPUR (Lamka) —</strong> The <strong>Indigenous Tribal Leaders' Forum (ITLF)</strong> and its allied district bodies have issued their strongest condemnations to date following a series of targeted attacks on senior <strong>Kuki-Zo Council (KZC)</strong> leaders in February, calling on central and state authorities to urgently identify and prosecute those responsible.</p>
+      <h3>The Attacks</h3>
+      <p>The violence unfolded over three consecutive days. On the night of February 12, 2026, armed assailants attacked the residence of <strong>Pu Henlianthang Thanglet</strong>, Chairman of the Kuki-Zo Council. Three days later, on February 15 at around 8:00 PM, a bomb was hurled at his home. The attacks were not isolated — on February 14, stone-pelting assailants targeted the house of <strong>Pu Ginza Vualzong</strong>, KZC Spokesperson and ITLF leader, sowing panic among residents of Lamka.</p>
+      <div class="pullquote">"These orchestrated barbarities strike not just at two brave souls, but at the heart of our supreme Kuki-Zo institution — the Kuki-Zo Council."</div>
+      <h3>The Core Statement</h3>
+      <blockquote>"These orchestrated barbarities strike not just at two brave souls, but at the heart of our supreme Kuki-Zo institution — the Kuki-Zo Council. They are blatant bids to assassinate our leadership, shatter our unity, and muzzle our collective roar."<cite>— Kuki Inpi Chandel District, Official Statement, February 2026</cite></blockquote>
+      <h3>Context</h3>
+      <p><strong>Ginza Vualzong</strong> has been at the forefront of the Kuki-Zo community's demands for a separate Union Territory administration. He has publicly recalled the scale of suffering endured — more than 200 community members killed, approximately 7,000 houses burned, churches destroyed in the Imphal Valley, and more than 40,000 people displaced since May 2023.</p>
+      <div class="impact-box"><div class="impact-box-label">⚠ Community Impact</div><p>The attacks have deepened anxiety across the Hills. Markets in Lamka observed spontaneous closures on the days following each incident. Community leaders have urged residents to remain calm while warning that failure by law enforcement to act decisively will further erode trust in state institutions.</p></div>
+      <h3>A Pattern of Intimidation</h3>
+      <p>Observers within the Kuki-Zo community note that these attacks follow a documented pattern of targeting institutional leadership during periods of political negotiation. The timing — while memoranda to the Union Home Ministry are pending — has drawn particular concern from CSO bodies in all five districts.</p>
+      <div class="seo-box"><strong>SEO Metadata</strong><p><strong>Keywords:</strong> ITLF Churachandpur, Kuki-Zo Council attack, Ginza Vualzong, Kuki-Zo news 2026</p><p><strong>Meta Description:</strong> ITLF and Kuki Inpi Chandel condemn targeted attacks on KZC Chairman and Spokesperson in February 2026, demanding immediate arrests. (157 chars)</p><p><strong>Image Alt Text:</strong> "Candlelight vigil at Wall of Remembrance, Churachandpur, Lamka, Manipur"</p></div>
+    </div>
+  </div>
+  <div class="related-wrap"><div class="related-title">Related Articles</div><div class="related-grid"><div class="rel-item" onclick="openArt('article-official')"><div class="rel-tag">Chandel · KSO</div><div class="rel-title">Kuki Inpi & KSO: UT Is "The Only Path to Safety"</div></div><div class="rel-item" onclick="openArt('article-cotu')"><div class="rel-tag">Kangpokpi · CoTU</div><div class="rel-title">CoTU Issues NH-2 Shutdown Ultimatum After Village Arson</div></div><div class="rel-item" onclick="openArt('article-jiribam')"><div class="rel-tag">Jiribam · Human Interest</div><div class="rel-title">A CM's Visit, A Community's Cautious Hope</div></div></div></div>
+  </div>
+  <div class="social-dist"><div class="container">
+    <div class="wa-blast"><button class="copy-soc-btn" onclick="copySoc(this,'wa1')">Copy</button><div class="wa-label">📲 WhatsApp Blast — Ready to Forward</div><p id="wa1">🚨 THINGLHANG POST ALERT — Lamka
+💥 KZC Chairman's home bombed TWICE in 3 days (Feb 12 & 15)
+🪨 ITLF Spokesperson Ginza Vualzong's home also attacked (Feb 14)
+🔴 Kuki Inpi Chandel condemns attacks as bid to silence leadership
+⚖️ Demand: Immediate arrest of perpetrators. Justice is non-negotiable.
+— Share widely. Stay informed. Stay united. — Thinglhang Post</p></div>
+    <div class="fb-cap"><button class="copy-soc-btn" onclick="copySoc(this,'fb1')">Copy</button><div class="fb-label">📘 FB/IG Caption — Copy & Post</div><p id="fb1">Our leaders are being targeted. Our voice will not be silenced. The coordinated attacks on KZC Chairman Pu Henlianthang Thanglet and ITLF Spokesperson Pu Ginza Vualzong are an assault on every Kuki-Zo family. We demand justice — not tomorrow, but NOW. 🕯️✊</p><div class="hashtags"><span>#KukiZo</span><span>#Churachandpur</span><span>#ITLF</span><span>#KukiZoCouncil</span><span>#HillsNews</span></div></div>
+  </div></div>
+</div>
+
+<!-- CARDS -->
+<section style="padding:48px 0 0" id="breaking">
+  <div class="container">
+    <div style="margin-bottom:14px"><span class="section-label">All Districts</span><span style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--ink);margin-left:14px;letter-spacing:-.01em">This Edition</span></div>
+    <div class="articles-grid">
+      <div class="article-card fade-in fade-in-1" data-d="kangpokpi" data-c="cotu">
+        <span class="card-district kangpokpi">Kangpokpi · Breaking</span>
+        <h3 class="card-headline">CoTU Issues NH-2 Shutdown Ultimatum After Village Arson</h3>
+        <p class="card-excerpt">ZUF militants torched homes in K Songlung village. CoTU demands arrests within 24 hours or a full NH-2 shutdown connecting Imphal and Dimapur will be enforced.</p>
+        <div class="card-footer"><span class="cso-tag">CoTU</span><span>March 12, 2026</span></div>
+        <br>
+        <button class="read-more-btn" onclick="openArt('article-cotu')">Read Full Report</button>
+        <div style="margin-top:11px;display:flex;gap:7px;flex-wrap:wrap">
+          <button class="act-btn" id="bk-c-cotu" onclick="bkArticle('cotu','CoTU Issues NH-2 Shutdown Ultimatum','kangpokpi')">🔖 Save</button>
+          <button class="act-btn" onclick="shareArt('CoTU Issues NH-2 Shutdown Ultimatum After Village Arson')">🔗 Share</button>
+        </div>
+      </div>
+      <div class="article-card fade-in fade-in-2" data-d="jiribam" data-c="" id="human-interest">
+        <span class="card-district jiribam">Jiribam · Human Interest</span>
+        <h3 class="card-headline">A CM's Visit, A Community's Cautious Hope</h3>
+        <p class="card-excerpt">For the first time since 2023, a Chief Minister walks into Jairalpokpi. For Kuki-Zo and Hmar families who watched their village burn, the visit stirs something fragile — hope.</p>
+        <div class="card-footer"><span class="cso-tag" style="background:var(--gold-pale);color:var(--gold);border-color:var(--gold-light)">Human Interest</span><span>March 12, 2026</span></div>
+        <br>
+        <button class="read-more-btn" onclick="openArt('article-jiribam')">Read Full Story</button>
+        <div style="margin-top:11px;display:flex;gap:7px;flex-wrap:wrap">
+          <button class="act-btn" id="bk-c-jiribam" onclick="bkArticle('jiribam','A CM\'s Visit, A Community\'s Cautious Hope','jiribam')">🔖 Save</button>
+          <button class="act-btn" onclick="shareArt('A CM\'s Visit — Jiribam')">🔗 Share</button>
+        </div>
+      </div>
+      <div class="article-card fade-in fade-in-3" data-d="chandel" data-c="kso" id="official">
+        <span class="card-district chandel">Chandel · Official</span>
+        <h3 class="card-headline">Kuki Inpi & KSO: Union Territory Is "The Only Path to Safety"</h3>
+        <p class="card-excerpt">Thousands rally at Peace Ground as KZC submits fresh memorandum to Home Minister Amit Shah. KSO mobilises student wings across all hill districts.</p>
+        <div class="card-footer"><span class="cso-tag">Kuki Inpi</span><span class="cso-tag">KSO</span><span>March 12, 2026</span></div>
+        <br>
+        <button class="read-more-btn" onclick="openArt('article-official')">Read Full Report</button>
+        <div style="margin-top:11px;display:flex;gap:7px;flex-wrap:wrap">
+          <button class="act-btn" id="bk-c-official" onclick="bkArticle('official','Kuki Inpi & KSO: UT Demand','chandel')">🔖 Save</button>
+          <button class="act-btn" onclick="shareArt('Kuki Inpi Chandel & KSO: Union Territory Demand')">🔗 Share</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- AD: LEADERBOARD — Hospital (after articles grid) -->
+<div class="container" style="padding:16px 0 0">
+  <div style="position:relative;background:linear-gradient(135deg,var(--ink) 0%,#2a1f0e 100%);padding:18px 24px;border-top:3px solid var(--gold);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;cursor:pointer;overflow:hidden" onclick="toast('Ad enquiry: advertise@thinglhangpost.com')" title="Sponsored Advertisement">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 80% at 0% 50%,rgba(184,134,11,.1),transparent 60%);pointer-events:none"></div>
+    <div style="font-family:'DM Sans',sans-serif;font-size:8px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);position:absolute;top:7px;right:10px;background:var(--paper-dark);padding:1px 6px">Sponsored</div>
+    <div style="display:flex;align-items:center;gap:16px;position:relative">
+      <div style="font-size:36px;flex-shrink:0">🏥</div>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:900;color:var(--cream);letter-spacing:-.01em;line-height:1.1">Lamka General Hospital — 24/7 Emergency &amp; OPD</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(245,240,232,.55);margin-top:4px">Specialist Consultations · Maternity · ICU · Churachandpur (Lamka), Manipur</div>
+      </div>
+    </div>
+    <div style="background:var(--gold);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:10px 20px;white-space:nowrap;flex-shrink:0;position:relative">Book Appointment →</div>
+  </div>
+</div>
+
+</section>
+
+<!-- ARTICLE 2 -->
+<div id="article-cotu" class="article-full" style="display:none;margin-top:1px">
+  <div class="container"><div class="art-inner">
+    <button class="close-art" onclick="closeArt('article-cotu')">✕ Close Article</button>
+    <div class="art-kicker"><span class="breaking-badge">Breaking</span><span class="kicker-sep" style="margin-left:8px">—</span><span class="kicker-loc">Kangpokpi · CoTU</span></div>
+    <h2 class="art-headline">CoTU Issues NH-2 Shutdown Ultimatum After Village Arson in Kangpokpi</h2>
+    <p class="art-deck">ZUF claims responsibility for K Songlung torching; Kuki civil society vows retaliation if government fails to act within 24 hours</p>
+    <div class="art-byline"><span>Thinglhang Post Desk</span><span>·</span><span>March 12, 2026</span><span>·</span><span>CoTU · Kangpokpi · ZUF · NH-2</span></div>
+    <div class="art-actions">
+      <button class="act-btn" id="bk-a-cotu" onclick="bkArticle('cotu','CoTU Issues NH-2 Shutdown Ultimatum','kangpokpi')">🔖 Save Article</button>
+      <button class="act-btn" onclick="shareArt('CoTU Issues NH-2 Shutdown Ultimatum After Village Arson')">🔗 Share</button>
+      <button class="act-btn" onclick="window.print()">🖨 Print</button>
+      <button class="act-btn" onclick="copyTxt('article-cotu')">📋 Copy Text</button>
+    </div>
+    <div class="art-body">
+      <p><strong>KANGPOKPI —</strong> Tension gripped Kangpokpi district after suspected militants set fire to homes and farmhouses in a Kuki-dominated village, triggering an immediate crisis response from the <strong>Committee on Tribal Unity (CoTU)</strong>, the district's foremost civil society body.</p>
+      <p>The incident occurred at <strong>K Songlung village</strong>. Police said the scale of damage was still being assessed as security forces, including personnel of the <strong>Assam Rifles</strong>, rushed to the area following reports of arson.</p>
+      <h3>ZUF Claims Responsibility</h3>
+      <p>Militant outfit <strong>Zeliangrong United Front (ZUF)</strong> later claimed responsibility for the incident, alleging that the targeted houses and farm structures were linked to illegal poppy cultivation, stating it had stepped up a campaign against poppy farming and narcotics trafficking in what it called ancestral Zeliangrong Naga territory.</p>
+      <div class="pullquote">"Villages on the outskirts of Kangpokpi district are increasingly being treated as soft targets."</div>
+      <h3>CoTU Responds</h3>
+      <p>The Kangpokpi-based <strong>Committee on Tribal Unity (CoTU)</strong> demanded that the state government identify and arrest those responsible within 24 hours, warning it would impose a complete shutdown of <strong>National Highway-2</strong>, connecting Imphal and Dimapur, if the demand was not met.</p>
+      <blockquote>"Villages on the outskirts of Kangpokpi district are increasingly being treated as soft targets. We will not be responsible for any consequences arising from this situation."<cite>— CoTU Statement, January 2026</cite></blockquote>
+      <h3>Broader Context</h3>
+      <p>The arson came against the backdrop of an already deeply contested landscape. A disputed foothills road linking Kangpokpi and Churachandpur — the only viable route for Kuki-Zo residents who can no longer safely travel through the Imphal Valley — has become a flashpoint between Naga and Kuki-Zo groups, triggering cycles of blockades and counter-blockades.</p>
+      <div class="impact-box"><div class="impact-box-label">⚠ Community Impact</div><p>An NH-2 shutdown would cut off essential supply lines for Kangpokpi town and surrounding villages, affecting market days, medical transport, and school commutes. Residents have been advised to stock essential supplies and monitor advisories from CoTU's official channels.</p></div>
+      <div class="seo-box"><strong>SEO Metadata</strong><p><strong>Keywords:</strong> CoTU Kangpokpi, NH-2 shutdown, ZUF arson Kangpokpi, Kuki village attack 2026</p><p><strong>Meta Description:</strong> CoTU Kangpokpi threatens NH-2 shutdown after ZUF militants torch houses in K Songlung village, demanding arrests within 24 hours. (155 chars)</p><p><strong>Image Alt Text:</strong> "National Highway-2 road through Kangpokpi district hills, Manipur"</p></div>
+    </div>
+  </div>
+  <div class="related-wrap"><div class="related-title">Related Articles</div><div class="related-grid"><div class="rel-item" onclick="openArt('article-itlf')"><div class="rel-tag">Churachandpur · ITLF</div><div class="rel-title">ITLF Denounces Attacks on KZC Leadership</div></div><div class="rel-item" onclick="openArt('article-official')"><div class="rel-tag">Chandel · KSO</div><div class="rel-title">Kuki Inpi & KSO: UT Demand Is "The Only Path to Safety"</div></div><div class="rel-item" onclick="openArt('article-jiribam')"><div class="rel-tag">Jiribam</div><div class="rel-title">A CM's Visit, A Community's Cautious Hope</div></div></div></div>
+  </div>
+  <div class="social-dist"><div class="container">
+    <div class="wa-blast"><button class="copy-soc-btn" onclick="copySoc(this,'wa2')">Copy</button><div class="wa-label">📲 WhatsApp Blast — Ready to Forward</div><p id="wa2">⚠️ THINGLHANG POST — Kangpokpi Update
+🔥 ZUF militants torch homes in K Songlung village, Kangpokpi
+🛣️ CoTU threatens FULL NH-2 shutdown if govt doesn't act in 24 hrs
+🏘️ Kuki villages described as "soft targets"
+🚨 Security forces including Assam Rifles deployed
+— Stay Alert. Stay Safe. — Thinglhang Post</p></div>
+    <div class="fb-cap"><button class="copy-soc-btn" onclick="copySoc(this,'fb2')">Copy</button><div class="fb-label">📘 FB/IG Caption — Copy & Post</div><p id="fb2">Homes burned. Families displaced. NH-2 on the line. CoTU Kangpokpi has drawn a firm line — the government has 24 hours. The Hills are watching. 🔥🛣️</p><div class="hashtags"><span>#Kangpokpi</span><span>#CoTU</span><span>#NH2</span><span>#KukiZo</span><span>#HillsNews</span></div></div>
+  </div></div>
+</div>
+
+<!-- ARTICLE 3 -->
+<div id="article-jiribam" class="article-full" style="display:none;margin-top:1px">
+  <div class="container"><div class="art-inner">
+    <button class="close-art" onclick="closeArt('article-jiribam')">✕ Close Article</button>
+    <div class="art-kicker"><span style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)">Human Interest</span><span class="kicker-sep">—</span><span class="kicker-loc">Jiribam</span></div>
+    <h2 class="art-headline">A CM's Visit, A Community's Cautious Hope: Jiribam Kuki-Zo Families Reflect on Peace</h2>
+    <p class="art-deck">For the first time since 2023, a Chief Minister walks into Jairalpokpi — residents respond with guarded optimism</p>
+    <div class="art-byline"><span>Thinglhang Post Desk</span><span>·</span><span>March 12, 2026</span><span>·</span><span>Jiribam · Kuki-Zo · Hmar · IDPs</span></div>
+    <div class="art-actions">
+      <button class="act-btn" id="bk-a-jiribam" onclick="bkArticle('jiribam','A CM\'s Visit — Jiribam Families Reflect on Peace','jiribam')">🔖 Save Article</button>
+      <button class="act-btn" onclick="shareArt('A CM\'s Visit, A Community\'s Cautious Hope — Jiribam')">🔗 Share</button>
+      <button class="act-btn" onclick="window.print()">🖨 Print</button>
+      <button class="act-btn" onclick="copyTxt('article-jiribam')">📋 Copy Text</button>
+    </div>
+    <div class="art-body">
+      <p><strong>JIRIBAM —</strong> When <strong>Manipur Chief Minister Yumnam Khemchand</strong> stepped into the mixed-population border district of Jiribam on February 11, he became the first sitting Chief Minister to visit since ethnic violence erupted nearly three years ago. For the Kuki-Zo and Hmar families who have watched their village of <strong>Jairalpokpi</strong> go from a peaceful settlement to a site of widespread arson and displacement, the visit stirred something fragile — hope.</p>
+      <p>Khemchand visited <strong>Kalinagar</strong>, where he met internally displaced persons from the Kuki-Zo and Hmar communities. He also interacted with Meitei IDPs at Jiribam Higher Secondary School and visited Jairalpokpi, a Kuki-Zo–Hmar village that witnessed widespread violence and arson during the 2023 ethnic unrest.</p>
+      <h3>"We Are All Human"</h3>
+      <p>The Chief Minister's message was one of reconciliation. Emphasising that "first and foremost, we are all human and we are all Indians," Khemchand urged residents to move forward with a spirit of "forgive and forget," describing the restoration of peace and normalcy as the government's top priority.</p>
+      <blockquote>"First and foremost, we are all human and we are all Indians."<cite>— CM Yumnam Khemchand, Jiribam Visit, February 11, 2026</cite></blockquote>
+      <p>For <strong>Ng. Haokip</strong>, a 54-year-old mother of three who returned to Jairalpokpi after months in a relief camp, the visit offered a measure of dignity her family had been denied for almost three years. "He came. He saw what happened to our home. That matters," she told community members gathered near the charred remains of the village's community hall.</p>
+      <div class="pullquote">"He came. He saw what happened to our home. That matters."<br><span style="font-size:16px;font-weight:400;color:var(--muted)">— Ng. Haokip, Jairalpokpi resident</span></div>
+      <h3>Cautious Ground</h3>
+      <p>Community leaders, however, are measured in their response. The visit unfolds in a district that remains on edge — the <strong>Indigenous Tribes Advocacy Committee (Pherzawl and Jiribam districts)</strong> has had to issue warnings against any attempt to intimidate, threaten, or harm local MLAs, stressing that political developments should not fuel animosity among the Hmar, Kuki, and Zomi tribes.</p>
+      <h3>A Path Forward?</h3>
+      <p>For Jiribam's Kuki-Zo and Hmar residents, the road to normalcy is neither straight nor short. But for a single afternoon in February, a Chief Minister walked their streets, looked at what remained of their homes, and spoke of peace. Whether words become policy will be the test that matters most.</p>
+      <div class="impact-box"><div class="impact-box-label">📍 What This Means for Families</div><p>Thousands of Kuki-Zo and Hmar IDPs in Jiribam remain in temporary shelters and relief camps. A visit does not restore homes, but it signals acknowledgement. Community leaders say they are watching closely whether relief packages, legal accountability, and security measures follow this symbolic gesture.</p></div>
+      <div class="seo-box"><strong>SEO Metadata</strong><p><strong>Keywords:</strong> Jiribam peace visit, Manipur CM Jiribam, Kuki-Zo Hmar IDPs, Jairalpokpi 2026</p><p><strong>Meta Description:</strong> CM Yumnam Khemchand visits Jiribam's Kuki-Zo and Hmar communities — the first such visit since the 2023 ethnic conflict. (158 chars)</p><p><strong>Image Alt Text:</strong> "Displaced Kuki-Zo and Hmar families at Kalinagar relief camp, Jiribam district, Manipur"</p></div>
+    </div>
+  </div>
+  <div class="related-wrap"><div class="related-title">Related Articles</div><div class="related-grid"><div class="rel-item" onclick="openArt('article-itlf')"><div class="rel-tag">Churachandpur · ITLF</div><div class="rel-title">ITLF Denounces Attacks on KZC Leadership</div></div><div class="rel-item" onclick="openArt('article-cotu')"><div class="rel-tag">Kangpokpi · CoTU</div><div class="rel-title">CoTU Issues NH-2 Shutdown Ultimatum</div></div><div class="rel-item" onclick="openArt('article-official')"><div class="rel-tag">Chandel · Kuki Inpi · KSO</div><div class="rel-title">Kuki Inpi & KSO: UT Is "The Only Path to Safety"</div></div></div></div>
+  </div>
+  <div class="social-dist"><div class="container">
+    <div class="wa-blast"><button class="copy-soc-btn" onclick="copySoc(this,'wa3')">Copy</button><div class="wa-label">📲 WhatsApp Blast — Ready to Forward</div><p id="wa3">🕊️ THINGLHANG POST — Jiribam
+🏛️ CM Khemchand becomes FIRST CM to visit Jiribam since 2023 conflict
+🏘️ Visited Jairalpokpi — village that bore the brunt of 2023 violence
+🤝 Met Kuki-Zo, Hmar AND Meitei IDPs in show of outreach
+💬 Called for "forgive and forget" — response: cautious but hopeful
+— From the Hills, for the Hills. — Thinglhang Post</p></div>
+    <div class="fb-cap"><button class="copy-soc-btn" onclick="copySoc(this,'fb3')">Copy</button><div class="fb-label">📘 FB/IG Caption — Copy & Post</div><p id="fb3">He came. He saw. He listened. For Jiribam's Kuki-Zo and Hmar families — many still in relief camps — the CM's visit was more than symbolic. It was a first step. But our communities know: steps must be followed by action. 🕊️🙏</p><div class="hashtags"><span>#Jiribam</span><span>#KukiZo</span><span>#Hmar</span><span>#Manipur</span><span>#HillsNews</span></div></div>
+  </div></div>
+</div>
+
+<!-- ARTICLE 4 -->
+<div id="article-official" class="article-full" style="display:none;margin-top:1px">
+  <div class="container"><div class="art-inner">
+    <button class="close-art" onclick="closeArt('article-official')">✕ Close Article</button>
+    <div class="art-kicker"><span style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:2px 8px">Official Statement</span><span class="kicker-sep" style="margin-left:8px">—</span><span class="kicker-loc">Chandel · Kuki Inpi · KSO</span></div>
+    <h2 class="art-headline">Kuki Inpi Chandel Issues Formal Condemnation; KZC Demands Union Territory as "Only Path to Safety"</h2>
+    <p class="art-deck">Thousands rally across five districts as leadership attacks intensify pressure on New Delhi</p>
+    <div class="art-byline"><span>Thinglhang Post Desk</span><span>·</span><span>March 12, 2026</span><span>·</span><span>Kuki Inpi · KSO · KZC · Chandel</span></div>
+    <div class="art-actions">
+      <button class="act-btn" id="bk-a-official" onclick="bkArticle('official','Kuki Inpi Chandel & KSO — Official Statement','chandel')">🔖 Save Article</button>
+      <button class="act-btn" onclick="shareArt('Kuki Inpi Chandel Issues Formal Condemnation; KZC Demands Union Territory')">🔗 Share</button>
+      <button class="act-btn" onclick="window.print()">🖨 Print</button>
+      <button class="act-btn" onclick="copyTxt('article-official')">📋 Copy Text</button>
+    </div>
+    <div class="art-body">
+      <p><strong>CHANDEL / CHURACHANDPUR —</strong> In a formal statement issued in the wake of the February attacks on senior <strong>Kuki-Zo Council</strong> figures, <strong>Kuki Inpi Chandel District</strong> declared that the assaults represent not merely personal threats but a direct attack on the community's political voice and institutional integrity.</p>
+      <h3>The Official Statement</h3>
+      <blockquote>"The Kuki Inpi Chandel District denounces these atrocities in the strongest terms and demands that law enforcement launch an immediate, relentless probe, hunt down the culprits, and deliver swift, merciless justice. Safeguarding our leaders is non-negotiable for upholding public trust and communal harmony."<cite>— Kuki Inpi Chandel District, February 2026</cite></blockquote>
+      <p>The statement further called on all Kuki-Zo communities to stand united, remain vigilant, and resist provocations designed to create fear and fracture within the community.</p>
+      <h3>The Wider Political Picture</h3>
+      <p>The attacks on community leadership have added urgency to the political campaign for a separate Union Territory. Thousands gathered in Churachandpur at <strong>Peace Ground, Tuibong</strong>, in a massive rally jointly organised by the Kuki-Zo Council and ITLF, with demonstrators carrying placards reading <em>"Expedite Our Political Solution"</em> and <em>"Justice Delayed is Justice Denied."</em></p>
+      <div class="pullquote">"For nearly three years, the Kuki-Zo people have endured immense suffering. The prolonged absence of a political solution has deepened alienation and insecurity."</div>
+      <p>The KZC stated in its memorandum to Union Home Minister <strong>Amit Shah</strong> that for nearly three years, the Kuki-Zo people have endured immense suffering, and that the prolonged absence of a political solution, buffer zone violations, and continued vulnerability of Kuki-Zo lands have collectively deepened alienation and insecurity.</p>
+      <h3>KSO's Role</h3>
+      <p>The <strong>Kuki Students' Organisation (KSO)</strong> has mobilised student wings across Churachandpur, Kangpokpi, and Chandel to ensure community members are informed of their rights and the latest CSO resolutions. KSO chapters have coordinated with local churches and community halls to disseminate official statements and maintain community cohesion during periods of unrest.</p>
+      <h3>Impact</h3>
+      <p>Rallies across the hill districts have reignited the debate over the political map of Manipur. For the Kuki-Zo people, Union Territory status represents hope, security, and the right to self-determination. With leadership now under direct physical threat, the demand has moved from political aspiration to a question of survival.</p>
+      <div class="impact-box"><div class="impact-box-label">📋 Key Demands — KZC Memorandum to Home Ministry</div><p>Grant of Union Territory with Legislature for Kuki-Zo areas · Immediate probe into attacks on KZC leadership · Enforcement of buffer zones · Protection of Kuki-Zo villages from further encroachment · Release of all CSO leaders detained without charge</p></div>
+      <div class="seo-box"><strong>SEO Metadata</strong><p><strong>Keywords:</strong> Kuki Inpi Chandel, KSO, Union Territory demand, Kuki-Zo political solution 2026</p><p><strong>Meta Description:</strong> Kuki Inpi Chandel formally condemns attacks on KZC leaders while KZC renews Union Territory demand in fresh memorandum to Home Minister Amit Shah. (156 chars)</p><p><strong>Image Alt Text:</strong> "Kuki-Zo community rally at Peace Ground, Tuibong, Churachandpur, Manipur 2026"</p></div>
+    </div>
+  </div>
+  <div class="related-wrap"><div class="related-title">Related Articles</div><div class="related-grid"><div class="rel-item" onclick="openArt('article-itlf')"><div class="rel-tag">Churachandpur · ITLF</div><div class="rel-title">ITLF Denounces Attacks on KZC Leadership</div></div><div class="rel-item" onclick="openArt('article-cotu')"><div class="rel-tag">Kangpokpi · CoTU</div><div class="rel-title">CoTU Issues NH-2 Shutdown Ultimatum</div></div><div class="rel-item" onclick="openArt('article-jiribam')"><div class="rel-tag">Jiribam</div><div class="rel-title">A CM's Visit, A Community's Cautious Hope</div></div></div></div>
+  </div>
+  <div class="social-dist"><div class="container">
+    <div class="wa-blast"><button class="copy-soc-btn" onclick="copySoc(this,'wa4')">Copy</button><div class="wa-label">📲 WhatsApp Blast — Ready to Forward</div><p id="wa4">📜 THINGLHANG POST — Official Statement Round-Up
+🏛️ Kuki Inpi Chandel formally condemns February attacks on KZC leaders
+📣 KZC memorandum to Home Minister: "Political solution is NOW urgent"
+🎓 KSO mobilises across Lamka, Kangpokpi & Chandel to maintain unity
+🗺️ UT with Legislature remains the community's unified constitutional demand
+— Dignity. Truth. Justice. — Thinglhang Post</p></div>
+    <div class="fb-cap"><button class="copy-soc-btn" onclick="copySoc(this,'fb4')">Copy</button><div class="fb-label">📘 FB/IG Caption — Copy & Post</div><p id="fb4">From Chandel to Lamka to Kangpokpi — one voice, one demand. The attacks on our leaders will not silence us. The Kuki-Zo community stands firm. The Constitution is our shield. Union Territory is our right. 🇮🇳✊</p><div class="hashtags"><span>#KukiInpi</span><span>#Chandel</span><span>#KSO</span><span>#KukiZo</span><span>#UnionTerritory</span></div></div>
+  </div></div>
+</div>
+
+
+<!-- AD: IN-FEED — Jobs Board (between cards and divider) -->
+<div class="container" style="padding:1px 0 0">
+  <div style="display:grid;grid-template-columns:90px 1fr;gap:0;background:var(--cream);border:1px solid var(--border);border-left:4px solid var(--gold-light);cursor:pointer;transition:border-color .2s" onclick="toast('Jobs board — advertise@thinglhangpost.com')" onmouseover="this.style.borderLeftColor='var(--gold)'" onmouseout="this.style.borderLeftColor='var(--gold-light)'">
+    <div style="background:linear-gradient(135deg,var(--gold),#3d2f1a);display:flex;align-items:center;justify-content:center;font-size:30px">💼</div>
+    <div style="padding:14px 18px">
+      <div style="font-family:'DM Sans',sans-serif;font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:5px">Jobs &amp; Opportunities — Sponsored Listing</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px;line-height:1.2">Kuki Inpi Development Trust — Field Coordinator (Lamka)</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);margin-bottom:9px;line-height:1.4">₹18,000–₹22,000/month · Full-time · Churachandpur district · Closing April 30, 2026</div>
+      <span style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:1px">View &amp; Apply →</span>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="container"><div class="divider"><div class="divider-line"></div><div class="divider-ornament">✦ ✦ ✦</div><div class="divider-line"></div></div></div>
+
+
+<!-- AD: CSO PRESS RELEASE — Paid placement example -->
+<div class="container" style="padding:0 0 1px">
+  <div style="background:var(--paper-dark);border:1px solid var(--border);border-top:3px solid var(--red);padding:20px 26px;position:relative;cursor:pointer" onclick="toast('CSO Press Release placement — ₹400 · advertise@thinglhangpost.com')">
+    <div style="font-family:'DM Sans',sans-serif;font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);position:absolute;top:8px;right:12px;background:var(--paper-dark);padding:1px 7px;border:1px solid var(--border)">Paid Press Release</div>
+    <div style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:8px">Official Notice — KSO Scholarship Programme 2026</div>
+    <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--ink);margin-bottom:8px;line-height:1.2;letter-spacing:-.01em">KSO Education Wing Invites Applications for Merit Scholarships — Deadline April 15</div>
+    <div style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px">The <strong>Kuki Student Organisation (KSO) Education Wing</strong> announces 50 merit-based scholarships for Kuki-Zo students from Class 9 to undergraduate level. Applications open March 20 to April 15, 2026. Contact your district KSO office or email education@kso.org.in.</div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <span style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);border-bottom:1px solid var(--red);padding-bottom:1px">Download Application Form →</span>
+      <span style="font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted)">Issued by: KSO Education Wing · Churachandpur · March 13, 2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<section class="cal-section" id="distribution">
+  <div class="container">
+    <span class="section-label dark">Editorial Strategy</span>
+    <h2 class="cal-title" style="margin-top:10px">7-Day Distribution Calendar</h2>
+    <p style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);margin-bottom:26px">Community-centric content cycle — Week of March 12, 2026. <strong>Today (Thursday) is highlighted.</strong></p>
+    <div class="cal-grid">
+      <div class="cal-day"><div class="cal-day-name">Mon</div><div class="cal-plat wa">WA/FB</div><div class="cal-ct">Weekly Briefing</div><div class="cal-goal">CSO resolutions & district news summary</div></div>
+      <div class="cal-day"><div class="cal-day-name">Tue</div><div class="cal-plat fb">FB/IG</div><div class="cal-ct">Human Interest</div><div class="cal-goal">Jiribam — Families, the CM visit, cautious hope</div></div>
+      <div class="cal-day"><div class="cal-day-name">Wed</div><div class="cal-plat wa">WhatsApp</div><div class="cal-ct">Ground Reality</div><div class="cal-goal">NH-2 status, supplies, medical aid update</div></div>
+      <div class="cal-day cal-today"><div class="cal-day-name">Thu ★</div><div class="cal-plat yt">FB/YT</div><div class="cal-ct">CSO Spotlight</div><div class="cal-goal">ITLF deep dive — Ginza Vualzong & the UT demand</div></div>
+      <div class="cal-day"><div class="cal-day-name">Fri</div><div class="cal-plat wa">WA/FB</div><div class="cal-ct">Weekend Advisory</div><div class="cal-goal">Market days, church events, NH advisories</div></div>
+      <div class="cal-day"><div class="cal-day-name">Sat</div><div class="cal-plat ig">Instagram</div><div class="cal-ct">Culture & Heritage</div><div class="cal-goal">Kuki-Zo history, attire, traditional music</div></div>
+      <div class="cal-day"><div class="cal-day-name">Sun</div><div class="cal-plat fb">FB/WA</div><div class="cal-ct">Reflections</div><div class="cal-goal">"Our leaders were attacked. Our resolve was not."</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- AD: IN-FEED — Local Business (before calendar) -->
+<div class="container" style="padding:0 0 16px">
+  <div style="display:grid;grid-template-columns:90px 1fr;gap:0;background:var(--cream);border:1px solid var(--border);border-left:4px solid #2c7a2c;cursor:pointer;transition:opacity .2s" onclick="toast('Ad enquiry: advertise@thinglhangpost.com')" onmouseover="this.style.opacity='.92'" onmouseout="this.style.opacity='1'">
+    <div style="background:linear-gradient(135deg,#2c7a2c,#1a4d1a);display:flex;align-items:center;justify-content:center;font-size:30px">💊</div>
+    <div style="padding:14px 18px">
+      <div style="font-family:'DM Sans',sans-serif;font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:5px">Local Business — Sponsored</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px;line-height:1.2">Lamka Medical &amp; Pharmacy — Free Home Delivery</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);margin-bottom:9px;line-height:1.4">All branded medicines · Surgical supplies · Opposite DC Office, Churachandpur · Call 94360-XXXXX</div>
+      <span style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#2c7a2c;border-bottom:1px solid #2c7a2c;padding-bottom:1px">Call Now →</span>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ══════════════════════════════════
+     SAHEI MAGAZINE PROMO STRIP
+══════════════════════════════════ -->
+<section style="background:linear-gradient(135deg,#1a0a2e 0%,#0f051a 60%,#1a0a2e 100%);padding:72px 0;position:relative;overflow:hidden;border-top:1px solid rgba(124,58,237,.2);border-bottom:1px solid rgba(124,58,237,.2)">
+  <div style="position:absolute;right:-80px;top:50%;transform:translateY(-50%);font-family:'Playfair Display',serif;font-size:200px;font-weight:900;color:rgba(124,58,237,.05);line-height:1;pointer-events:none;letter-spacing:-.05em">SAHEI</div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 20% 50%,rgba(124,58,237,.12),transparent 70%);pointer-events:none"></div>
+  <div class="container" style="display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;position:relative;z-index:1">
+    <div>
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);padding:5px 12px;margin-bottom:18px">
+        <span style="width:6px;height:6px;background:#7c3aed;border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span>
+        <span style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#7c3aed">Introducing — New Magazine</span>
+      </div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,64px);font-weight:900;color:var(--cream);line-height:.95;letter-spacing:-.03em;margin-bottom:10px">Sahei<em style="color:#7c3aed;display:inline;font-style:italic"> Magazine</em></h2>
+      <p style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(124,58,237,.6);margin-bottom:14px">সহেই · "Companion" in Kuki-Zo</p>
+      <p style="font-family:'Source Serif 4',serif;font-size:16px;color:rgba(220,210,240,.7);line-height:1.65;max-width:540px;margin-bottom:24px">Literature & poetry · Community profiles · Politics & CSO analysis · Kuki-Zo culture & heritage — a monthly companion for the Hills community, delivered as a beautiful PDF.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px">
+        <span style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.25);color:rgba(200,180,255,.8);padding:6px 10px">Literature & Poetry</span>
+        <span style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.25);color:rgba(200,180,255,.8);padding:6px 10px">Community Profiles</span>
+        <span style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.25);color:rgba(200,180,255,.8);padding:6px 10px">Politics & CSO Analysis</span>
+        <span style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.25);color:rgba(200,180,255,.8);padding:6px 10px">Culture & Heritage</span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <button onclick="openPay('sah-m','Sahei Magazine — Monthly',50)" style="background:#7c3aed;color:white;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border:none;padding:13px 28px;cursor:pointer;transition:background .2s" onmouseover="this.style.background='#6d28d9'" onmouseout="this.style.background='#7c3aed'">Subscribe to Sahei · ₹50/mo</button>
+        <a href="subscribe.html" style="background:none;color:rgba(200,180,255,.7);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;border:1px solid rgba(124,58,237,.3);padding:13px 24px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s" onmouseover="this.style.borderColor='#7c3aed';this.style.color='white'" onmouseout="this.style.borderColor='rgba(124,58,237,.3)';this.style.color='rgba(200,180,255,.7)'">View All Plans →</a>
+      </div>
+    </div>
+    <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center">
+      <div style="background:linear-gradient(135deg,#2d1854 0%,#0f0520 100%);border:1px solid rgba(124,58,237,.3);padding:28px 20px;width:180px;box-shadow:0 24px 64px rgba(0,0,0,.5)">
+        <div style="font-family:'DM Sans',sans-serif;font-size:8px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:rgba(124,58,237,.5);margin-bottom:6px">Issue 001</div>
+        <div style="font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:var(--cream);line-height:.9;letter-spacing:-.03em;margin-bottom:4px">Sahei</div>
+        <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#7c3aed;font-style:italic;letter-spacing:-.02em;margin-bottom:16px">সহেই</div>
+        <div style="border-top:1px solid rgba(124,58,237,.2);padding-top:12px">
+          <div style="font-family:'DM Sans',sans-serif;font-size:9px;color:rgba(200,180,255,.5);letter-spacing:.08em;padding:3px 0;border-bottom:1px solid rgba(124,58,237,.08)">▸ Original Poetry</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:9px;color:rgba(200,180,255,.5);letter-spacing:.08em;padding:3px 0;border-bottom:1px solid rgba(124,58,237,.08)">▸ Community Profiles</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:9px;color:rgba(200,180,255,.5);letter-spacing:.08em;padding:3px 0">▸ Heritage Archive</div>
+          <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#f59e0b;margin-top:10px">₹50/month</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SUBSCRIPTION BANNER
+══════════════════════════════════ -->
+<section style="background:var(--paper-dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:56px 0">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)">
+
+      <!-- NEWSLETTER PLAN -->
+      <div style="background:var(--cream);padding:36px 32px;position:relative">
+        <div style="position:absolute;top:0;left:0;width:4px;height:100%;background:var(--red)"></div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:10px">Hills Briefing Newsletter</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--ink);line-height:1.1;margin-bottom:10px;letter-spacing:-.01em">Weekly CSO updates, district alerts & community news</h3>
+        <p style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:20px">Delivered to your inbox and WhatsApp every Monday. CSO resolutions, NH-2 & NH-37 status, breaking news, and the week in the Hills.</p>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+          <div style="font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:var(--ink);line-height:1"><sup style="font-size:18px;vertical-align:top;margin-top:8px;color:var(--gold)">₹</sup>60</div>
+          <div>
+            <div style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--ink)">/month</div>
+            <div style="font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted)">₹600/year · ₹160/quarter</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button onclick="openPay('nl-m','Hills Briefing — Monthly',60)" style="background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border:none;padding:11px 22px;cursor:pointer;transition:background .2s" onmouseover="this.style.background='var(--red)'" onmouseout="this.style.background='var(--ink)'">Subscribe Now</button>
+          <a href="subscribe.html" style="background:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border);padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s">See All Plans →</a>
+        </div>
+      </div>
+
+      <!-- BUNDLE PLAN -->
+      <div style="background:var(--ink);padding:36px 32px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold),#7c3aed)"></div>
+        <div style="position:absolute;bottom:-20px;right:-20px;font-family:'Playfair Display',serif;font-size:100px;font-weight:900;color:rgba(201,151,58,.06);line-height:1;pointer-events:none">✦</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-light);margin-bottom:10px">★ Best Value — Hills Complete Bundle</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--cream);line-height:1.1;margin-bottom:10px;letter-spacing:-.01em">Newsletter <em style="color:var(--gold)">+</em> Sahei Magazine together</h3>
+        <p style="font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(212,199,180,.6);line-height:1.6;margin-bottom:20px">Everything in the Hills Briefing plus monthly Sahei Magazine — literature, profiles, CSO analysis, and Kuki-Zo heritage — at one bundled price.</p>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+          <div>
+            <div style="font-family:'DM Sans',sans-serif;font-size:10px;color:rgba(212,199,180,.4);text-decoration:line-through;letter-spacing:.06em">₹110/month separately</div>
+            <div style="font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:var(--gold);line-height:1"><sup style="font-size:18px;vertical-align:top;margin-top:8px">₹</sup>99</div>
+          </div>
+          <div>
+            <div style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--red-light)">/month · Save ₹11</div>
+            <div style="font-family:'DM Sans',sans-serif;font-size:10px;color:rgba(212,199,180,.5)">₹999/year · 2 months FREE</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button onclick="openPay('bundle','Hills Complete Bundle',149)" style="background:var(--gold);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border:none;padding:11px 22px;cursor:pointer;transition:background .2s" onmouseover="this.style.background='#e8c060'" onmouseout="this.style.background='var(--gold)'">Get Bundle · ₹149/mo</button>
+          <a href="subscribe.html" style="background:none;color:rgba(212,199,180,.5);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(201,151,58,.2);padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s">Compare Plans →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- INLINE SUBSCRIBE -->
+    <!-- AD: SUBSCRIBE STRIP (replaces redundant old quick subscribe) -->
+<div style="background:var(--gold);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;cursor:pointer" onclick="openPay()">
+  <div style="display:flex;align-items:center;gap:12px">
+    <span style="font-size:20px">✦</span>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.01em">Hills Briefing Newsletter — ₹60/month</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:rgba(26,18,8,.65)">Weekly CSO updates · District alerts · WhatsApp digest · Cancel anytime</div>
+    </div>
+  </div>
+  <div style="background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:10px 20px;white-space:nowrap">Subscribe Now</div>
+</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ADVERTISING OPPORTUNITIES
+══════════════════════════════════ -->
+<section style="background:var(--paper);padding:56px 0;border-top:1px solid var(--border)">
+  <div class="container">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:28px;flex-wrap:wrap">
+      <span class="section-label dark">Advertise</span>
+      <span style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--ink);letter-spacing:-.01em">Reach the Hills Community</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)">
+      <div style="background:var(--cream);padding:20px 18px;cursor:pointer;transition:background .2s;border-bottom:3px solid transparent" onmouseover="this.style.background='var(--gold-pale)';this.style.borderBottomColor='var(--gold)'" onmouseout="this.style.background='var(--cream)';this.style.borderBottomColor='transparent'" onclick="window.location='subscribe.html'">
+        <div style="font-size:20px;margin-bottom:8px">📌</div>
+        <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px">Homepage Banner</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.4">Prime site placement seen by every reader</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;color:var(--gold)">₹1,500/month</div>
+      </div>
+      <div style="background:var(--cream);padding:20px 18px;cursor:pointer;transition:background .2s;border-bottom:3px solid transparent" onmouseover="this.style.background='var(--gold-pale)';this.style.borderBottomColor='var(--gold)'" onmouseout="this.style.background='var(--cream)';this.style.borderBottomColor='transparent'" onclick="window.location='subscribe.html'">
+        <div style="font-size:20px;margin-bottom:8px">📋</div>
+        <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px">CSO Press Release</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.4">Formatted & published with full editorial credibility</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;color:var(--gold)">₹400/publication</div>
+      </div>
+      <div style="background:var(--cream);padding:20px 18px;cursor:pointer;transition:background .2s;border-bottom:3px solid transparent" onmouseover="this.style.background='var(--gold-pale)';this.style.borderBottomColor='var(--gold)'" onmouseout="this.style.background='var(--cream)';this.style.borderBottomColor='transparent'" onclick="window.location='subscribe.html'">
+        <div style="font-size:20px;margin-bottom:8px">💼</div>
+        <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px">Jobs & Tenders</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.4">Post vacancies, NGO roles & government tenders</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;color:var(--gold)">₹200/listing</div>
+      </div>
+      <div style="background:var(--ink);padding:20px 18px;cursor:pointer;transition:background .2s;border-bottom:3px solid transparent" onmouseover="this.style.background='var(--red)';this.style.borderBottomColor='var(--gold)'" onmouseout="this.style.background='var(--ink)';this.style.borderBottomColor='transparent'" onclick="window.location='subscribe.html'">
+        <div style="font-size:20px;margin-bottom:8px">🤝</div>
+        <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--cream);margin-bottom:4px">Annual CSO Partner</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:rgba(212,199,180,.6);margin-bottom:8px;line-height:1.4">Year-round branded recognition across all platforms</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;color:var(--gold)">₹10,000/year</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;text-align:center">
+      <a href="subscribe.html" style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px;transition:color .2s" onmouseover="this.style.color=getComputedStyle(document.documentElement).getPropertyValue('--gold')" onmouseout="this.style.color=getComputedStyle(document.documentElement).getPropertyValue('--muted')">View full advertising options & rates →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-title">Thinglhang Post</div>
+        <div class="footer-tagline">From the Hills, For the Hills</div>
+        <p class="footer-about">Thinglhang Post is a community-first regional news portal serving the Kuki-Zo people of Churachandpur (Lamka), Kangpokpi, Chandel, and Jiribam. All reporting prioritises dignity, accuracy, and the aspirations of the Hills communities.</p>
+        <button class="footer-nl-btn" onclick="openPay()">✉ Subscribe to Hills Briefing — ₹60/mo</button>
+      </div>
+      <div>
+        <div class="fc-title">Districts</div>
+        <ul class="f-links">
+          <li onclick="filterCards('churachandpur')">Churachandpur (Lamka)</li>
+          <li onclick="filterCards('kangpokpi')">Kangpokpi</li>
+          <li onclick="filterCards('chandel')">Chandel</li>
+          <li onclick="filterCards('jiribam')">Jiribam</li>
+          <li>Pherzawl</li>
+        </ul>
+      </div>
+      <div>
+        <div class="fc-title">CSO Partners</div>
+        <ul class="f-links">
+          <li onclick="filterCards('itlf')">ITLF — Churachandpur</li>
+          <li onclick="filterCards('cotu')">CoTU — Kangpokpi</li>
+          <li>Kuki Inpi National</li>
+          <li onclick="filterCards('kso')">KSO — All Districts</li>
+          <li>Kuki-Zo Council</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-btm">
+      <span class="footer-copy">© 2026 Thinglhang Post. All rights reserved. Published from Churachandpur (Lamka), Manipur, India.</span>
+      <span class="footer-dists">Churachandpur · Kangpokpi · Chandel · Jiribam · Pherzawl</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════
+     RAZORPAY PAYMENT MODAL
+══════════════════════════════════ -->
+<div id="pay-modal">
+  <div class="pay-box">
+    <div class="pay-head">
+      <h3>Subscribe to Thinglhang Post</h3>
+      <button class="pay-close" onclick="closePay()">✕</button>
+    </div>
+    <div class="pay-body">
+
+      <!-- Plan selector -->
+      <div style="margin-bottom:16px">
+        <div class="pay-lbl" style="margin-bottom:10px">Choose Your Plan</div>
+        <div class="pay-plan-grid">
+          <div class="pay-plan-opt sel" id="pp-nl-m" onclick="selPlan('nl-m','Hills Briefing — Monthly',60)">
+            <div class="opt-name">Newsletter</div>
+            <div class="opt-price">₹60/month</div>
+          </div>
+          <div class="pay-plan-opt" id="pp-nl-a" onclick="selPlan('nl-a','Hills Briefing — Annual',600)">
+            <div class="opt-name">Newsletter</div>
+            <div class="opt-price">₹600/year</div>
+            <div class="opt-save">Save ₹120</div>
+          </div>
+          <div class="pay-plan-opt" id="pp-sah-m" onclick="selPlan('sah-m','Sahei Magazine — Monthly',50)">
+            <div class="opt-name">Sahei Magazine</div>
+            <div class="opt-price">₹50/month</div>
+          </div>
+          <div class="pay-plan-opt" id="pp-bundle" onclick="selPlan('bundle','Hills Complete Bundle',149)">
+            <div class="opt-name">Full Bundle</div>
+            <div class="opt-price">₹149/month</div>
+            <div class="opt-save">Best Value</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order summary -->
+      <div class="pay-order">
+        <div class="pay-order-lbl">Order Summary</div>
+        <div class="pay-order-name" id="pay-plan-name">Hills Briefing — Monthly</div>
+        <div class="pay-order-price" id="pay-plan-price">₹60 / month</div>
+      </div>
+
+      <!-- Form -->
+      <label class="pay-lbl">Full Name</label>
+      <input class="pay-inp" type="text" id="pay-name" placeholder="Your full name">
+      <label class="pay-lbl">Email Address</label>
+      <input class="pay-inp" type="email" id="pay-email" placeholder="your@email.com">
+      <label class="pay-lbl">Phone Number</label>
+      <input class="pay-inp" type="tel" id="pay-phone" placeholder="+91 XXXXX XXXXX">
+
+      <button class="rzp-pay-btn" onclick="doPayment()">
+        💳 Pay Securely via Razorpay
+      </button>
+
+      <div class="pay-trust">
+        <span>🔒 SSL Secured</span>
+        <span>✅ UPI</span>
+        <span>✅ Cards</span>
+        <span>✅ Net Banking</span>
+        <span>✅ Wallets</span>
+      </div>
+      <p class="pay-note">By subscribing you agree to our Terms of Service. Cancel anytime.<br>Payments secured by Razorpay · GST as per Indian tax laws.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// State
+let bks = JSON.parse(localStorage.getItem('tp_bk')||'[]');
+let fs = parseInt(localStorage.getItem('tp_fs')||'17');
+let dark = localStorage.getItem('tp_dark')==='true';
+const ALL_ARTS = ['article-itlf','article-cotu','article-jiribam','article-official'];
+
+// Init
+document.addEventListener('DOMContentLoaded',()=>{
+  document.documentElement.style.setProperty('--fs',fs+'px');
+  if(dark){document.documentElement.setAttribute('data-theme','dark');const b=document.getElementById('dm-btn');if(b){b.textContent='☀ Light Mode';b.classList.add('active');}}
+  renderBk();updateBkBtns();
+  // Fade in cards
+  const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.style.opacity=1;obs.unobserve(e.target);}});},{threshold:.08});
+  document.querySelectorAll('.article-card,.cal-day').forEach(el=>{el.style.opacity=0;el.style.transition='opacity .5s ease';obs.observe(el);});
+});
+
+// Progress + back-top
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  document.getElementById('progress-bar').style.width=((window.scrollY/(d.scrollHeight-d.clientHeight))*100)+'%';
+  const b=document.getElementById('back-top');
+  window.scrollY>400?b.classList.add('vis'):b.classList.remove('vis');
+});
+
+// Article open/close
+function openArt(id){
+  ALL_ARTS.forEach(a=>{const el=document.getElementById(a);if(el)el.style.display='none';});
+  const el=document.getElementById(id);
+  if(el){el.style.display='block';setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60);}
+}
+function closeArt(id){
+  const el=document.getElementById(id);if(el)el.style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Dark mode
+function toggleDark(){
+  dark=!dark;
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  localStorage.setItem('tp_dark',dark);
+  const b=document.getElementById('dm-btn');
+  if(b){b.textContent=dark?'☀ Light Mode':'🌙 Dark Mode';dark?b.classList.add('active'):b.classList.remove('active');}
+  toast(dark?'Dark mode enabled':'Light mode enabled');
+}
+
+// Font size
+function chFS(d){
+  if(d===0){fs=17;}else{fs=Math.min(22,Math.max(13,fs+d*2));}
+  document.documentElement.style.setProperty('--fs',fs+'px');
+  localStorage.setItem('tp_fs',fs);
+}
+
+// Search
+const SD=[
+  {id:'article-itlf',tag:'CSO Press Desk · Churachandpur',title:'ITLF Denounces Attacks on Kuki-Zo Council Leadership',excerpt:'ITLF condemns targeted attacks on KZC Chairman and Spokesperson in February 2026.',kw:'itlf churachandpur kzc attack ginza vualzong henlianthang lamka kuki'},
+  {id:'article-cotu',tag:'Breaking · Kangpokpi',title:'CoTU Issues NH-2 Shutdown Ultimatum After Village Arson',excerpt:'ZUF militants torched homes in K Songlung village; CoTU demands arrests in 24 hours.',kw:'cotu kangpokpi nh2 shutdown zuf arson village attack highway'},
+  {id:'article-jiribam',tag:'Human Interest · Jiribam',title:"A CM's Visit, A Community's Cautious Hope",excerpt:'Chief Minister Khemchand visits Jiribam, meeting Kuki-Zo and Hmar IDP families.',kw:'jiribam cm visit khemchand jairalpokpi hmar kuki idp peace'},
+  {id:'article-official',tag:'Official Statement · Chandel',title:'Kuki Inpi Chandel & KSO: UT Demand Is "The Only Path to Safety"',excerpt:'Thousands rally at Peace Ground; KZC submits memorandum to Home Minister Amit Shah.',kw:'kuki inpi chandel kso union territory ut demand kzc amit shah rally memorandum'}
+];
+function openSearch(){document.getElementById('search-overlay').classList.add('open');setTimeout(()=>document.getElementById('search-input').focus(),100);}
+function closeSearch(){document.getElementById('search-overlay').classList.remove('open');document.getElementById('search-input').value='';document.getElementById('search-results').innerHTML='';}
+document.getElementById('search-overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeSearch();});
+function doSearch(q){
+  const c=document.getElementById('search-results');
+  if(!q.trim()){c.innerHTML='';return;}
+  const lo=q.toLowerCase();
+  const res=SD.filter(a=>a.kw.includes(lo)||a.title.toLowerCase().includes(lo)||a.excerpt.toLowerCase().includes(lo));
+  if(!res.length){c.innerHTML='<p class="no-results">No articles found. Try: ITLF, CoTU, Jiribam, Kangpokpi, or KSO.</p>';return;}
+  c.innerHTML=res.map(r=>`<div class="search-result-item" onclick="closeSearch();openArt('${r.id}')"><div class="sr-tag">${r.tag}</div><div class="sr-title">${r.title}</div><div class="sr-excerpt">${r.excerpt}</div></div>`).join('');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();closeNL();}});
+
+// Filter
+function filterCards(f){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  const btn=document.querySelector(`.filter-btn[data-f="${f}"]`);if(btn)btn.classList.add('active');
+  const map={churachandpur:['churachandpur','itlf'],kangpokpi:['kangpokpi','cotu'],jiribam:['jiribam'],chandel:['chandel','kso'],itlf:['churachandpur','itlf'],cotu:['kangpokpi','cotu'],kso:['chandel','kso']};
+  const rel=map[f]||null;
+  const hg=document.getElementById('hero-grid');
+  document.querySelectorAll('.article-card').forEach(card=>{
+    if(!rel){card.style.display='';return;}
+    const d=card.getAttribute('data-d')||'';const c=card.getAttribute('data-c')||'';
+    card.style.display=rel.some(r=>d.includes(r)||c.includes(r))?'':'none';
+  });
+  if(hg){hg.style.display=(!rel||rel.includes('churachandpur')||rel.includes('itlf'))?''  :'none';}
+  const vis=[...document.querySelectorAll('.article-card')].filter(c=>c.style.display!=='none').length+(hg&&hg.style.display!=='none'?1:0);
+  toast(f==='all'?'Showing all 4 articles':`Showing ${vis} article${vis!==1?'s':''} for ${f.charAt(0).toUpperCase()+f.slice(1)}`);
+  document.getElementById('breaking').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// Bookmarks
+function bkArticle(id,title,district){
+  const i=bks.findIndex(b=>b.id===id);
+  if(i>-1){bks.splice(i,1);toast('Article removed from saved');}
+  else{bks.push({id,title,district});toast('Article saved to your reading list');}
+  localStorage.setItem('tp_bk',JSON.stringify(bks));renderBk();updateBkBtns();
+}
+function renderBk(){
+  const b=document.getElementById('bk-body');
+  if(!bks.length){b.innerHTML='<p class="empty-bk">No saved articles yet.<br>Tap 🔖 Save on any article.</p>';return;}
+  b.innerHTML=bks.map(bk=>`<div class="bk-item" onclick="toggleBk();openArt('article-${bk.id}')"><div class="bk-tag-label">${bk.district.charAt(0).toUpperCase()+bk.district.slice(1)}</div><div class="bk-title">${bk.title}</div></div>`).join('')+`<div style="margin-top:18px"><button class="act-btn" onclick="bks=[];localStorage.removeItem('tp_bk');renderBk();updateBkBtns();toast('All saved articles cleared')">🗑 Clear All</button></div>`;
+}
+function updateBkBtns(){
+  const ids=['itlf','cotu','jiribam','official'];
+  ids.forEach(id=>{
+    const saved=bks.some(b=>b.id===id);
+    [`bk-h-${id}`,`bk-c-${id}`,`bk-a-${id}`].forEach(btnId=>{
+      const btn=document.getElementById(btnId);
+      if(!btn)return;
+      const isArticle=btnId.startsWith('bk-a-');
+      btn.textContent=saved?'✓ Saved':(isArticle?'🔖 Save Article':'🔖 Save');
+      saved?btn.classList.add('bookmarked'):btn.classList.remove('bookmarked');
+    });
+  });
+}
+function toggleBk(){document.getElementById('bk-panel').classList.toggle('open');}
+
+// Newsletter
+function openNL(){document.getElementById('nl-modal').classList.add('open');}
+function closeNL(){document.getElementById('nl-modal').classList.remove('open');}
+document.getElementById('nl-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeNL();});
+function submitNL(){
+  const e=document.getElementById('nl-email').value.trim();
+  const n=document.getElementById('nl-name').value.trim();
+  if(!e||!e.includes('@')){toast('Please enter a valid email address');return;}
+  document.getElementById('nl-form').style.display='none';
+  document.getElementById('nl-ok').style.display='block';
+  toast('Welcome to the Hills Briefing'+(n?', '+n:'')+'!');
+  setTimeout(closeNL,3500);
+}
+
+// Share
+function shareArt(title){
+  if(navigator.share){navigator.share({title:title+' — Thinglhang Post',url:window.location.href}).catch(()=>{});}
+  else{navigator.clipboard.writeText(window.location.href).then(()=>toast('Link copied to clipboard')).catch(()=>toast('Copy the URL from your address bar'));}
+}
+function shareSite(){
+  if(navigator.share){navigator.share({title:'Thinglhang Post — From the Hills, For the Hills',url:window.location.href}).catch(()=>{});}
+  else{navigator.clipboard.writeText(window.location.href).then(()=>toast('Site link copied to clipboard')).catch(()=>{});}
+}
+
+// Copy social
+function copySoc(btn,id){
+  const el=document.getElementById(id);if(!el)return;
+  navigator.clipboard.writeText(el.textContent).then(()=>{
+    const orig=btn.textContent;btn.textContent='✓ Copied!';
+    setTimeout(()=>btn.textContent=orig,2000);
+    toast('Copied to clipboard — ready to paste!');
+  }).catch(()=>toast('Select text manually to copy'));
+}
+
+// Copy article text
+function copyTxt(artId){
+  const el=document.getElementById(artId);if(!el)return;
+  const body=el.querySelector('.art-body');if(!body)return;
+  navigator.clipboard.writeText(body.innerText).then(()=>toast('Article text copied to clipboard')).catch(()=>toast('Select text manually to copy'));
+}
+
+// Quick subscribe (inline footer bar)
+function quickSubscribe(){
+  const e=document.getElementById('quick-email');
+  if(!e)return;
+  const val=e.value.trim();
+  if(!val||!val.includes('@')){toast('Please enter a valid email address');return;}
+  e.value='';
+  toast('✦ Subscribed! Welcome to the Hills Briefing.');
+}
+
+// Mobile menu
+function toggleMob(){document.getElementById('mob-nav').classList.toggle('open');}
+
+// Toast
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+</script>
+</body>
+</html>
+<!-- ═══ RAZORPAY PAYMENT MODAL ═══ -->
+<div id="pay-modal" style="position:fixed;inset:0;background:rgba(26,18,8,.90);z-index:7000;display:none;align-items:center;justify-content:center;padding:20px">
+  <div style="width:min(490px,92vw);background:var(--cream);border-top:5px solid var(--gold);max-height:90vh;overflow-y:auto">
+    <div style="background:var(--ink);padding:18px 26px;display:flex;justify-content:space-between;align-items:center">
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold)">Subscribe — Thinglhang Post</h3>
+      <button onclick="closePay()" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:21px;cursor:pointer;line-height:1">✕</button>
+    </div>
+    <div style="padding:26px">
+      <div style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Choose Your Plan</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px" id="plan-opts">
+        <div class="popt sel" id="pp-nl-m" onclick="selPlan('nl-m','Hills Briefing — Monthly',60)"><div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--ink)">Newsletter</div><div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--gold);margin-top:3px">₹60/month</div></div>
+        <div class="popt" id="pp-nl-a" onclick="selPlan('nl-a','Hills Briefing — Annual',600)"><div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--ink)">Newsletter</div><div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--gold);margin-top:3px">₹600/year</div><div style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:white;background:var(--red);padding:1px 6px;display:inline-block;margin-top:3px">Save ₹120</div></div>
+        <div class="popt" id="pp-sah-m" onclick="selPlan('sah-m','Sahei Magazine — Monthly',50)"><div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--ink)">Sahei Magazine</div><div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--gold);margin-top:3px">₹50/month</div></div>
+        <div class="popt" id="pp-bundle" onclick="selPlan('bundle','Hills Complete Bundle',149)"><div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--ink)">Full Bundle</div><div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--gold);margin-top:3px">₹149/month</div><div style="font-family:'DM Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:white;background:var(--red);padding:1px 6px;display:inline-block;margin-top:3px">Best Value</div></div>
+      </div>
+      <div style="background:var(--gold-pale);border:1px solid var(--border);border-left:4px solid var(--gold);padding:14px 17px;margin-bottom:20px">
+        <div style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Order Summary</div>
+        <div id="pay-plan-name" style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ink)">Hills Briefing — Monthly</div>
+        <div id="pay-plan-price" style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--gold);margin-top:3px">₹60 / month</div>
+      </div>
+      <label style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px">Full Name</label>
+      <input id="pay-name" type="text" placeholder="Your full name" style="width:100%;border:2px solid var(--border);background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 13px;outline:none;margin-bottom:12px">
+      <label style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px">Email Address</label>
+      <input id="pay-email" type="email" placeholder="your@email.com" style="width:100%;border:2px solid var(--border);background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 13px;outline:none;margin-bottom:12px">
+      <label style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px">Phone Number</label>
+      <input id="pay-phone" type="tel" placeholder="+91 XXXXX XXXXX" style="width:100%;border:2px solid var(--border);background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 13px;outline:none;margin-bottom:12px">
+      <button onclick="doPayment()" style="width:100%;background:#072654;color:white;border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;letter-spacing:.07em;padding:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:4px">💳 Pay Securely via Razorpay</button>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap">
+        <span style="font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted)">🔒 SSL</span>
+        <span style="font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted)">✅ UPI</span>
+        <span style="font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted)">✅ Cards</span>
+        <span style="font-family:'DM Sans',sans-serif;font-size:10px;color:var(--muted)">✅ Net Banking</span>
+      </div>
+      <p style="font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);text-align:center;margin-top:11px;line-height:1.5">Cancel anytime · All payments via Razorpay are encrypted</p>
+    </div>
+  </div>
+</div>
+
+<style>
+.popt{border:2px solid var(--border);padding:11px 13px;cursor:pointer;transition:all .2s;background:var(--paper);text-align:center}
+.popt:hover{border-color:var(--gold-light)}
+.popt.sel{border-color:var(--gold);background:var(--gold-pale)}
+</style>
+
+<script>
+let curPay = { id:'nl-m', name:'Hills Briefing — Monthly', amount:60 };
+
+function openPay(planId,planName,amount){
+  curPay = { id:planId||'nl-m', name:planName||'Hills Briefing — Monthly', amount:amount||60 };
+  selPlan(curPay.id, curPay.name, curPay.amount);
+  const m=document.getElementById('pay-modal');
+  m.style.display='flex';
+  setTimeout(()=>document.getElementById('pay-name').focus(),120);
+}
+function closePay(){
+  document.getElementById('pay-modal').style.display='none';
+}
+function selPlan(id,name,amount){
+  document.querySelectorAll('.popt').forEach(el=>el.classList.remove('sel'));
+  const el=document.getElementById('pp-'+id);
+  if(el)el.classList.add('sel');
+  curPay={id,name,amount};
+  document.getElementById('pay-plan-name').textContent=name;
+  const suffix=id.endsWith('-a')?' / year':' / month';
+  document.getElementById('pay-plan-price').textContent='₹'+amount+suffix;
+}
+function doPayment(){
+  const name=document.getElementById('pay-name').value.trim();
+  const email=document.getElementById('pay-email').value.trim();
+  const phone=document.getElementById('pay-phone').value.trim();
+  if(!name){toast('Please enter your full name');return;}
+  if(!email||!email.includes('@')){toast('Please enter a valid email');return;}
+  if(!phone){toast('Please enter your phone number');return;}
+  // ══════════════════════════════════════════════════
+  // Replace 'YOUR_RAZORPAY_KEY_ID' with your key from
+  // https://dashboard.razorpay.com → Settings → API Keys
+  // ══════════════════════════════════════════════════
+  const opts={
+    key:'YOUR_RAZORPAY_KEY_ID',
+    amount:curPay.amount*100,
+    currency:'INR',
+    name:'Thinglhang Post',
+    description:curPay.name,
+    prefill:{name,email,contact:phone},
+    notes:{plan:curPay.name},
+    theme:{color:'#b8860b'},
+    handler:function(r){closePay();showPayOK(name,curPay.name,r.razorpay_payment_id);},
+    modal:{ondismiss:function(){toast('Payment cancelled — selection saved.');}}
+  };
+  if(typeof Razorpay==='undefined'){
+    const s=document.createElement('script');
+    s.src='https://checkout.razorpay.com/v1/checkout.js';
+    s.onload=()=>{new Razorpay(opts).open();};
+    s.onerror=()=>toast('Could not load payment gateway. Check connection.');
+    document.head.appendChild(s);
+  } else { new Razorpay(opts).open(); }
+}
+function showPayOK(name,plan,payId){
+  document.body.insertAdjacentHTML('beforeend',`
+    <div id="psov" style="position:fixed;inset:0;background:rgba(26,18,8,.93);z-index:8000;display:flex;align-items:center;justify-content:center;padding:20px">
+      <div style="background:var(--cream);border-top:5px solid var(--gold);padding:40px;max-width:420px;width:100%;text-align:center">
+        <div style="font-size:48px;margin-bottom:16px">🎉</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--ink);margin-bottom:8px">Welcome to the Hills!</h2>
+        <p style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6">Thank you, <strong>${name}</strong>. Your <strong>${plan}</strong> is active.<br><span style="font-size:11px;background:var(--gold-pale);padding:2px 8px;display:inline-block;margin-top:6px">Payment ID: ${payId||'demo_'+Date.now()}</span></p>
+        <p style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);margin-bottom:22px">Confirmation sent to your email. First edition arrives Monday.</p>
+        <button onclick="document.getElementById('psov').remove()" style="background:var(--ink);color:var(--cream);border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:13px;cursor:pointer;width:100%">✦ Start Reading</button>
+      </div>
+    </div>`);
+}
+document.getElementById('pay-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closePay();});
+</script>

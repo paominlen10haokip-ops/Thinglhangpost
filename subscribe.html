@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscribe — Thinglhang Post & Sahei Magazine</title>
+<meta name="description" content="Subscribe to the Hills Briefing newsletter and Sahei magazine. Community journalism for the Kuki-Zo people of Manipur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--ink-2:#3d2f1a;--paper:#f5f0e8;--cream:#faf7f0;--gold:#b8860b;--gold-l:#d4a843;--gold-p:#f0e4c0;--red:#8b1a1a;--red-l:#c0392b;--border:#c8b89a;--muted:#7a6a58;--sahei:#2c1a4a;--sahei-l:#4a2d7a;--sahei-p:#f0eaf8;--sahei-gold:#c9a84c;--white:#ffffff;--shadow:rgba(26,18,8,.15)}
+[data-theme="dark"]{--ink:#f0e8d8;--ink-2:#d4c8b0;--paper:#141009;--cream:#1c1510;--gold:#d4a843;--gold-l:#e8c060;--gold-p:#221a08;--red:#c0392b;--border:#3a2d1a;--muted:#9a8870;--sahei:#c9b8f0;--sahei-l:#a090d8;--sahei-p:#1a1228;--sahei-gold:#d4a843;--white:#f0e8d8}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--ink);color:var(--cream);font-size:12px;font-weight:500;padding:10px 20px;border-left:3px solid var(--gold);z-index:9998;transition:transform .3s;white-space:nowrap;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* NAV */
+.site-nav{background:var(--ink);padding:0 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Playfair Display',serif;font-weight:900;font-size:22px;color:var(--gold);letter-spacing:-.02em;padding:14px 0;cursor:pointer;text-decoration:none}
+.nav-r{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.nav-pill{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65);padding:7px 13px;border:1px solid transparent;cursor:pointer;background:none;transition:all .2s}
+.nav-pill:hover{color:var(--gold-l);border-color:rgba(184,134,11,.4)}
+.nav-pill.cta{background:var(--gold);color:var(--ink)}
+.nav-pill.cta:hover{background:var(--gold-l)}
+.dm-btn{background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);width:32px;height:32px;cursor:pointer;font-size:14px;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.dm-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* HERO */
+.hero{background:var(--ink);position:relative;overflow:hidden;padding:80px 32px 64px;text-align:center}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 20% 50%,rgba(184,134,11,.12) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 80% 40%,rgba(139,26,26,.15) 0%,transparent 60%)}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold),var(--sahei-gold))}
+.hero-eyebrow{font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l);margin-bottom:20px;position:relative}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,70px);font-weight:900;color:var(--white);line-height:1.0;letter-spacing:-.03em;margin-bottom:16px;position:relative}
+.hero-title em{color:var(--gold);font-style:italic}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(15px,2vw,20px);font-style:italic;color:rgba(245,240,232,.65);margin-bottom:32px;position:relative;max-width:580px;margin-left:auto;margin-right:auto}
+.hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;margin-bottom:32px}
+.hbadge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.75);font-size:11px;font-weight:500;letter-spacing:.05em;padding:5px 13px}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
+.btn-gold{background:var(--gold);color:var(--ink);border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:13px 26px;cursor:pointer;transition:background .2s,transform .15s}
+.btn-gold:hover{background:var(--gold-l);transform:translateY(-1px)}
+.btn-ghost{background:none;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.25);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:13px 26px;cursor:pointer;transition:all .2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* BILLING TOGGLE */
+.bill-wrap{background:var(--paper);padding:20px 0 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.bill-row{display:flex;background:var(--cream);border:1px solid var(--border)}
+.bill-btn{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 20px;border:none;background:none;color:var(--muted);cursor:pointer;transition:all .2s;position:relative}
+.bill-btn.active{background:var(--ink);color:var(--cream)}
+.save-chip{position:absolute;top:-9px;right:-3px;background:var(--red);color:white;font-size:8px;font-weight:700;letter-spacing:.06em;padding:2px 5px;white-space:nowrap}
+.bill-note{font-size:11px;color:var(--muted);letter-spacing:.06em;padding-bottom:16px}
+
+/* LAYOUT */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec-hdr{text-align:center;margin-bottom:38px}
+.stag{font-size:10px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--white);background:var(--red);display:inline-block;padding:3px 10px;margin-bottom:10px}
+.stag.gold{background:var(--gold);color:var(--ink)}
+.stag.purple{background:var(--sahei)}
+.stag.combo{background:linear-gradient(90deg,var(--red),var(--sahei))}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,38px);font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.sec-sub{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--muted);margin-top:7px}
+hr.rule{border:none;border-top:1px solid var(--border);margin:10px auto;width:55px}
+
+/* PLANS GRID */
+.plans-wrap{padding:48px 0 56px}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border:1px solid var(--border)}
+.pc{background:var(--cream);padding:34px 26px 26px;position:relative;transition:background .2s}
+.pc:hover{background:var(--gold-p)}
+.pc.feat{background:var(--ink);color:var(--cream)}
+.pc.feat:hover{background:#2a1f0e}
+.pc.sah{background:var(--sahei-p)}
+[data-theme="dark"] .pc.sah{background:#18102a}
+.pc.sah:hover{background:#e6ddf5}
+[data-theme="dark"] .pc.sah:hover{background:#22163a}
+.pc-badge{position:absolute;top:-1px;left:0;right:0;background:var(--gold);color:var(--ink);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:4px 0}
+.pc-badge.p{background:var(--sahei);color:white}
+.pc-lbl{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;margin-top:8px}
+.pc.feat .pc-lbl{color:rgba(245,240,232,.45)}
+.pc.sah .pc-lbl{color:var(--sahei-l)}
+[data-theme="dark"] .pc.sah .pc-lbl{color:var(--sahei-gold)}
+.pc-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--ink);margin-bottom:5px;letter-spacing:-.01em}
+.pc.feat .pc-name{color:var(--gold-l)}
+.pc.sah .pc-name{color:var(--sahei)}
+[data-theme="dark"] .pc.sah .pc-name{color:var(--sahei-l)}
+.price-big{font-family:'Playfair Display',serif;font-size:46px;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--ink);margin:18px 0 0}
+.pc.feat .price-big{color:var(--gold-l)}
+.pc.sah .price-big{color:var(--sahei)}
+[data-theme="dark"] .pc.sah .price-big{color:var(--sahei-l)}
+.price-curr{font-family:'DM Sans',sans-serif;font-size:19px;font-weight:600;vertical-align:super;line-height:1}
+.price-per{font-size:12px;color:var(--muted);letter-spacing:.05em;margin-top:4px}
+.pc.feat .price-per{color:rgba(245,240,232,.45)}
+.save-pill{display:inline-block;background:var(--red);color:white;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;margin-top:5px}
+.save-pill.p{background:var(--sahei)}
+.pdiv{border:none;border-top:1px solid var(--border);margin:16px 0}
+.pc.feat .pdiv{border-color:rgba(255,255,255,.1)}
+.pc.sah .pdiv{border-color:rgba(74,45,122,.18)}
+.flist{list-style:none;margin-bottom:22px}
+.flist li{font-size:13px;color:var(--ink-2);padding:5px 0 5px 19px;position:relative;line-height:1.4}
+.pc.feat .flist li{color:rgba(245,240,232,.78)}
+.flist li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-weight:700;font-size:12px}
+.pc.feat .flist li::before{color:var(--gold-l)}
+.pc.sah .flist li::before{color:var(--sahei-l)}
+.pcta{width:100%;background:var(--ink);color:var(--cream);border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:12px;cursor:pointer;transition:all .2s}
+.pcta:hover{background:var(--red)}
+.pc.feat .pcta{background:var(--gold);color:var(--ink)}
+.pc.feat .pcta:hover{background:var(--gold-l)}
+.pc.sah .pcta{background:var(--sahei);color:white}
+.pc.sah .pcta:hover{background:var(--sahei-l)}
+
+/* BUNDLES */
+.bundle-sec{background:var(--ink);padding:64px 0;position:relative;overflow:hidden}
+.bundle-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(184,134,11,.07) 0%,transparent 70%)}
+.bundle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);position:relative}
+.bc{background:rgba(255,255,255,.03);padding:34px 30px;transition:background .2s;position:relative;overflow:hidden}
+.bc:hover{background:rgba(255,255,255,.07)}
+.bc.hero-bc{background:linear-gradient(135deg,rgba(184,134,11,.13) 0%,rgba(44,26,74,.18) 100%);border:1px solid rgba(184,134,11,.28);grid-column:1/-1}
+.bc-shine{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold),var(--sahei-gold))}
+.bc-tag{font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-l);margin-bottom:11px;display:flex;align-items:center;gap:8px}
+.bc-tag::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
+.bc-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--cream);margin-bottom:8px;letter-spacing:-.01em}
+.bc-desc{font-size:13px;color:rgba(245,240,232,.5);margin-bottom:18px;line-height:1.6}
+.bc-prow{display:flex;align-items:flex-end;gap:11px;margin-bottom:18px;flex-wrap:wrap}
+.bc-price{font-family:'Playfair Display',serif;font-size:42px;font-weight:900;color:var(--gold-l);line-height:1;letter-spacing:-.03em}
+.bc-orig{font-size:13px;color:rgba(245,240,232,.3);text-decoration:line-through;align-self:center}
+.bc-save{background:var(--red-l);color:white;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;align-self:center}
+.bc-feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:20px}
+.bc-feats li{font-size:12px;color:rgba(245,240,232,.68);padding-left:15px;position:relative;line-height:1.4}
+.bc-feats li::before{content:'✦';position:absolute;left:0;color:var(--gold-l);font-size:9px;top:2px}
+.bcta{background:var(--gold);color:var(--ink);border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:13px 22px;cursor:pointer;transition:all .2s;width:100%}
+.bcta:hover{background:var(--gold-l);transform:translateY(-1px)}
+.bcta.combo{background:linear-gradient(135deg,var(--sahei-gold),var(--gold))}
+.bcta.soft{background:rgba(255,255,255,.1);color:var(--cream);border:1px solid rgba(255,255,255,.18)}
+.bcta.soft:hover{background:rgba(255,255,255,.18)}
+
+/* SAHEI */
+.sahei-sec{padding:72px 0;position:relative;background:var(--sahei-p);overflow:hidden}
+[data-theme="dark"] .sahei-sec{background:#120d1e}
+.sahei-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(44,26,74,.1) 0%,transparent 70%)}
+.sahei-sec::after{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--sahei),var(--sahei-gold),var(--sahei-l))}
+.sahei-word{font-family:'Playfair Display',serif;font-size:clamp(54px,10vw,115px);font-weight:900;font-style:italic;color:var(--sahei);letter-spacing:-.04em;line-height:.88;text-align:center;position:relative}
+[data-theme="dark"] .sahei-word{color:var(--sahei-l)}
+.sahei-sub{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:var(--sahei);letter-spacing:.08em;text-align:center;margin-top:9px;opacity:.7}
+[data-theme="dark"] .sahei-sub{color:var(--sahei-l)}
+.sahei-blurb{max-width:660px;margin:36px auto 48px;text-align:center;position:relative}
+.sahei-blurb p{font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.75;color:var(--ink-2);font-style:italic}
+[data-theme="dark"] .sahei-blurb p{color:var(--ink)}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(44,26,74,.14);border:1px solid rgba(44,26,74,.18);margin-bottom:48px;position:relative}
+[data-theme="dark"] .pillars{background:rgba(200,180,240,.07);border-color:rgba(200,180,240,.1)}
+.pillar{background:var(--sahei-p);padding:28px 20px;text-align:center;transition:background .2s}
+[data-theme="dark"] .pillar{background:#18102a}
+.pillar:hover{background:rgba(44,26,74,.07)}
+[data-theme="dark"] .pillar:hover{background:#22163a}
+.p-icon{font-size:26px;margin-bottom:11px;display:block}
+.p-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--sahei);margin-bottom:5px}
+[data-theme="dark"] .p-name{color:var(--sahei-l)}
+.p-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.issues-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+.issue{background:var(--cream);border:1px solid rgba(44,26,74,.14);overflow:hidden;transition:transform .25s,box-shadow .25s;cursor:pointer}
+[data-theme="dark"] .issue{background:#1c1428;border-color:rgba(180,150,240,.1)}
+.issue:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(44,26,74,.14)}
+.icover{height:155px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ic1{background:linear-gradient(135deg,#2c1a4a 0%,#4a2d7a 50%,#6b3fa8 100%)}
+.ic2{background:linear-gradient(135deg,#1a2c1a 0%,#2d4a2d 50%,#3f6b3f 100%)}
+.ic3{background:linear-gradient(135deg,#2c1a1a 0%,#4a2d1a 50%,#6b3f1a 100%)}
+.icover-txt{font-family:'Playfair Display',serif;font-size:21px;font-weight:900;font-style:italic;color:rgba(255,255,255,.9);text-align:center;padding:0 14px;line-height:1.2}
+.icover-orn{position:absolute;bottom:7px;right:11px;font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.38)}
+.ibody{padding:16px 16px 18px}
+.ivol{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--sahei-l);margin-bottom:5px}
+[data-theme="dark"] .ivol{color:var(--sahei-gold)}
+.ititle{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:7px;line-height:1.3}
+.iexc{font-size:12px;color:var(--muted);line-height:1.5}
+.ilock{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sahei-l);margin-top:9px;border-bottom:1px solid var(--sahei-l);padding-bottom:1px;cursor:pointer;transition:color .2s}
+.ilock:hover{color:var(--sahei)}
+
+/* COMPARE TABLE */
+.compare-sec{padding:72px 0;background:var(--cream)}
+.ctable{width:100%;border-collapse:collapse;border:1px solid var(--border)}
+.ctable th{background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:13px 15px;text-align:center;border:1px solid rgba(255,255,255,.07)}
+.ctable th:first-child{text-align:left;background:#2a1f0e}
+.ctable th.gcol{background:var(--gold);color:var(--ink)}
+.ctable th.pcol{background:var(--sahei)}
+.ctable td{padding:11px 15px;border:1px solid var(--border);font-size:13px;color:var(--ink-2);text-align:center;background:var(--cream)}
+.ctable td:first-child{text-align:left;font-weight:500;color:var(--ink);background:var(--paper)}
+.ctable tr:hover td{background:var(--gold-p)}
+.ctable tr:hover td:first-child{background:var(--gold-p)}
+.ck{color:var(--gold);font-weight:700;font-size:15px}
+.cx{color:var(--muted);font-size:15px}
+.cp{color:var(--sahei-l);font-weight:700;font-size:15px}
+
+/* FAQ */
+.faq-sec{padding:72px 0}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border:1px solid var(--border)}
+.fq{background:var(--cream);padding:22px 24px;cursor:pointer}
+.fq:hover{background:var(--gold-p)}
+.fq-q{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:start;gap:11px}
+.fq-arr{color:var(--gold);flex-shrink:0;transition:transform .25s;font-size:13px;margin-top:2px}
+.fq-a{font-size:13px;color:var(--muted);line-height:1.6;margin-top:9px;display:none}
+.fq.open .fq-a{display:block}
+.fq.open .fq-arr{transform:rotate(90deg)}
+
+/* CHECKOUT */
+#co-modal{position:fixed;inset:0;background:rgba(26,18,8,.88);z-index:6000;display:none;align-items:center;justify-content:center;padding:20px}
+#co-modal.open{display:flex}
+.co-box{width:min(500px,90vw);background:var(--cream);border-top:5px solid var(--gold);position:relative;max-height:90vh;overflow-y:auto}
+.co-head{background:var(--ink);padding:18px 26px;display:flex;justify-content:space-between;align-items:center}
+.co-head h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--gold)}
+.co-close{background:none;border:none;color:rgba(255,255,255,.5);font-size:20px;cursor:pointer;transition:color .2s}
+.co-close:hover{color:var(--gold)}
+.co-body{padding:26px}
+.order-sum{background:var(--gold-p);border:1px solid var(--border);padding:14px 17px;margin-bottom:20px}
+.os-lbl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.os-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ink)}
+.os-price{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--gold);margin-top:3px}
+.flbl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.finp{width:100%;border:2px solid var(--border);background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 13px;outline:none;transition:border-color .2s;margin-bottom:12px}
+.finp:focus{border-color:var(--gold)}
+.rzp-btn{width:100%;background:#072654;color:white;border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;letter-spacing:.07em;padding:14px;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:4px}
+.rzp-btn:hover{background:#0a3a80}
+.co-note{font-size:11px;color:var(--muted);text-align:center;margin-top:11px;line-height:1.5}
+.rzp-trust{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.rzp-trust span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:3px}
+
+/* FOOTER */
+footer{background:var(--ink);padding:46px 0 22px;border-top:3px solid var(--gold)}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:38px;margin-bottom:30px}
+.ft-brand{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--gold);letter-spacing:-.02em;margin-bottom:5px}
+.ft-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:rgba(245,240,232,.5);margin-bottom:12px}
+.ft-about{font-size:12px;color:rgba(245,240,232,.42);line-height:1.7}
+.fch{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);margin-bottom:13px;padding-bottom:7px;border-bottom:1px solid rgba(184,134,11,.22)}
+.fl{list-style:none}
+.fl li{font-size:12px;color:rgba(245,240,232,.5);margin-bottom:6px;cursor:pointer;transition:color .2s}
+.fl li:hover{color:var(--gold-l)}
+.ft-btm{border-top:1px solid rgba(255,255,255,.07);padding-top:17px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ft-copy{font-size:11px;color:rgba(245,240,232,.28);letter-spacing:.03em}
+
+/* RESPONSIVE */
+@media(max-width:900px){.plans-grid{grid-template-columns:1fr}.bundle-grid{grid-template-columns:1fr}.bc.hero-bc{grid-column:1}.pillars{grid-template-columns:1fr 1fr}.issues-grid{grid-template-columns:1fr 1fr}.faq-grid{grid-template-columns:1fr}.ft-grid{grid-template-columns:1fr 1fr}.nav-r .nav-pill:not(.cta){display:none}}
+@media(max-width:600px){.issues-grid{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.bc-feats{grid-template-columns:1fr}.ft-grid{grid-template-columns:1fr}.hero{padding:52px 18px 44px}}
+.fu{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.fu.vis{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+
+<!-- CHECKOUT MODAL -->
+<div id="co-modal">
+  <div class="co-box">
+    <div class="co-head">
+      <h3 id="co-plan-title">Subscribe</h3>
+      <button class="co-close" onclick="closeCO()">✕</button>
+    </div>
+    <div class="co-body">
+      <div class="order-sum">
+        <div class="os-lbl">Order Summary</div>
+        <div class="os-name" id="co-name">Hills Briefing — Monthly</div>
+        <div class="os-price" id="co-price">₹60 / month</div>
+      </div>
+      <label class="flbl">Full Name</label>
+      <input class="finp" type="text" id="co-n" placeholder="Your full name">
+      <label class="flbl">Email Address</label>
+      <input class="finp" type="email" id="co-e" placeholder="your@email.com">
+      <label class="flbl">Phone Number</label>
+      <input class="finp" type="tel" id="co-p" placeholder="+91 XXXXX XXXXX">
+      <button class="rzp-btn" onclick="doRazorpay()">💳 Pay Securely via Razorpay</button>
+      <div class="rzp-trust">
+        <span>🔒 SSL Secured</span><span>✅ UPI</span><span>✅ Cards</span><span>✅ Net Banking</span><span>✅ Wallets</span>
+      </div>
+      <p class="co-note">By subscribing you agree to our Terms of Service. Cancel anytime. All payments via Razorpay are encrypted.</p>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <a class="nav-brand" href="index.html">Thinglhang Post</a>
+  <div class="nav-r">
+    <button class="nav-pill" onclick="window.location.href='index.html'">← News Site</button>
+    <button class="nav-pill" onclick="document.getElementById('nl-sec').scrollIntoView({behavior:'smooth'})">Newsletter</button>
+    <button class="nav-pill" onclick="document.getElementById('sahei-sec').scrollIntoView({behavior:'smooth'})">Sahei</button>
+    <button class="nav-pill" onclick="document.getElementById('bundles').scrollIntoView({behavior:'smooth'})">Bundles</button>
+    <button class="nav-pill cta" onclick="document.getElementById('bundles').scrollIntoView({behavior:'smooth'})">Subscribe Now</button>
+    <button class="dm-btn" id="dm-btn" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Thinglhang Post · Official Subscription Plans · 2026</div>
+  <h1 class="hero-title">Journalism That Belongs<br>to <em>The Hills</em></h1>
+  <p class="hero-sub">Support community-first reporting for the Kuki-Zo people. Choose the Hills Briefing newsletter, dive deeper with Sahei magazine, or bundle both for the best value.</p>
+  <div class="hero-badges">
+    <span class="hbadge">✦ No Advertising</span>
+    <span class="hbadge">✦ Community-Owned Journalism</span>
+    <span class="hbadge">✦ Cancel Anytime</span>
+    <span class="hbadge">✦ Razorpay Secured</span>
+    <span class="hbadge">✦ UPI Accepted</span>
+  </div>
+  <div class="hero-btns">
+    <button class="btn-gold" onclick="document.getElementById('nl-sec').scrollIntoView({behavior:'smooth'})">View All Plans ↓</button>
+    <button class="btn-ghost" onclick="document.getElementById('compare').scrollIntoView({behavior:'smooth'})">Compare Plans</button>
+  </div>
+</section>
+
+<!-- BILLING TOGGLE -->
+<div class="bill-wrap">
+  <div class="bill-row">
+    <button class="bill-btn active" id="bb-m" onclick="setBill('m')">Monthly</button>
+    <button class="bill-btn" id="bb-q" onclick="setBill('q')">Quarterly<span class="save-chip">Save ₹20+</span></button>
+    <button class="bill-btn" id="bb-a" onclick="setBill('a')">Annual<span class="save-chip">2 Months Free</span></button>
+  </div>
+  <p class="bill-note">All plans renew automatically · Cancel anytime · Razorpay secure checkout</p>
+</div>
+
+<!-- NEWSLETTER PLANS -->
+<div style="background:var(--paper);padding:48px 0 60px" id="nl-sec">
+  <div class="wrap">
+    <div class="sec-hdr fu">
+      <span class="stag">Hills Briefing</span>
+      <h2 class="sec-title">The Newsletter</h2>
+      <hr class="rule">
+      <p class="sec-sub">Weekly intelligence from Churachandpur, Kangpokpi, Chandel &amp; Jiribam</p>
+    </div>
+    <div class="plans-wrap">
+      <div class="plans-grid">
+        <div class="pc fu">
+          <div class="pc-lbl">Hills Briefing</div>
+          <div class="pc-name">Monthly</div>
+          <div class="price-big"><span class="price-curr">₹</span><span id="nl-m-p">60</span></div>
+          <div class="price-per" id="nl-m-per">per month · billed monthly</div>
+          <hr class="pdiv">
+          <ul class="flist">
+            <li>Weekly Hills Briefing email every Monday</li>
+            <li>CSO resolution summaries — ITLF, CoTU, KSO, Kuki Inpi</li>
+            <li>District round-ups: all 5 districts</li>
+            <li>Breaking news alerts via email</li>
+            <li>WhatsApp briefing digest (opt-in)</li>
+            <li>Subscriber-only comments section</li>
+          </ul>
+          <button class="pcta" id="nl-m-btn" onclick="openCO('Hills Briefing — Monthly','₹60 / month',60)">Subscribe — ₹60/mo</button>
+        </div>
+        <div class="pc feat fu">
+          <div class="pc-badge">✦ Most Popular</div>
+          <div class="pc-lbl">Hills Briefing</div>
+          <div class="pc-name">Annual</div>
+          <div class="price-big"><span class="price-curr">₹</span>600</div>
+          <div class="price-per">per year · ₹50/month equivalent</div>
+          <div class="save-pill">2 Months Free — Save ₹120</div>
+          <hr class="pdiv">
+          <ul class="flist">
+            <li>Everything in Monthly plan</li>
+            <li>PDF weekly digest — download &amp; print</li>
+            <li>Full archive access (all past editions)</li>
+            <li>Early access: articles 12 hrs before public</li>
+            <li>Exclusive Subscriber Annual Report</li>
+            <li>"Annual Supporter" site credit</li>
+          </ul>
+          <button class="pcta" onclick="openCO('Hills Briefing — Annual','₹600 / year (save ₹120)',600)">Subscribe — ₹600/yr</button>
+        </div>
+        <div class="pc fu">
+          <div class="pc-lbl">Hills Briefing</div>
+          <div class="pc-name">Quarterly</div>
+          <div class="price-big"><span class="price-curr">₹</span>160</div>
+          <div class="price-per">per quarter · ₹53/month equivalent</div>
+          <div class="save-pill">Save ₹20 vs Monthly</div>
+          <hr class="pdiv">
+          <ul class="flist">
+            <li>Everything in Monthly plan</li>
+            <li>Quarterly PDF digest download</li>
+            <li>Access to 90-day article archive</li>
+            <li>WhatsApp exclusive updates</li>
+            <li>Priority email support</li>
+          </ul>
+          <button class="pcta" onclick="openCO('Hills Briefing — Quarterly','₹160 / quarter',160)">Subscribe — ₹160/qtr</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAHEI PLANS -->
+    <div class="sec-hdr fu" style="margin-top:12px" id="sah-plans">
+      <span class="stag purple">Sahei Magazine</span>
+      <h2 class="sec-title">The Magazine</h2>
+      <hr class="rule">
+      <p class="sec-sub">Culture · Literature · Community Voices · Politics &amp; Heritage</p>
+    </div>
+    <div class="plans-wrap">
+      <div class="plans-grid">
+        <div class="pc sah fu">
+          <div class="pc-lbl">Sahei Magazine</div>
+          <div class="pc-name">Monthly</div>
+          <div class="price-big"><span class="price-curr">₹</span>50</div>
+          <div class="price-per">per month · new issue every month</div>
+          <hr class="pdiv">
+          <ul class="flist">
+            <li>Full digital Sahei magazine each month</li>
+            <li>Literature — Kuki-Zo poetry &amp; original prose</li>
+            <li>Arts — visual art, traditional craft features</li>
+            <li>Community profiles — voices from the Hills</li>
+            <li>Politics &amp; CSO long-form analysis</li>
+            <li>Culture &amp; heritage photo essays</li>
+          </ul>
+          <button class="pcta" onclick="openCO('Sahei Magazine — Monthly','₹50 / month',50)">Subscribe — ₹50/mo</button>
+        </div>
+        <div class="pc sah fu" style="position:relative">
+          <div class="pc-badge p">✦ Best Value</div>
+          <div class="pc-lbl">Sahei Magazine</div>
+          <div class="pc-name">Annual</div>
+          <div class="price-big"><span class="price-curr">₹</span>500</div>
+          <div class="price-per">per year · ₹41.67/month equivalent</div>
+          <div class="save-pill p">2 Months Free — Save ₹100</div>
+          <hr class="pdiv">
+          <ul class="flist">
+            <li>Everything in Monthly plan</li>
+            <li>Printable PDF every issue</li>
+            <li>Full back-issue archive access</li>
+            <li>Annual Collector's Edition (physical)</li>
+            <li>Name in Sahei contributors list</li>
+            <li>Letters to the Editor priority</li>
+          </ul>
+          <button class="pcta" onclick="openCO('Sahei Magazine — Annual','₹500 / year (save ₹100)',500)">Subscribe — ₹500/yr</button>
+        </div>
+        <div class="pc sah fu">
+          <div class="pc-lbl">Sahei Magazine</div>
+          <div class="pc-name">Quarterly</div>
+          <div class="price-big"><span class="price-curr">₹</span>135</div>
+          <div class="price-per">per quarter · ₹45/month equivalent</div>
+          <div class="save-pill p">Save ₹15 vs Monthly</div>
+          <hr class="pdiv">
+          <ul class="flist">
+            <li>3 full Sahei digital issues</li>
+            <li>Quarterly PDF download</li>
+            <li>Access to 3-month archive</li>
+            <li>Community contributor recognition</li>
+            <li>Discounted upgrade to Annual</li>
+          </ul>
+          <button class="pcta" onclick="openCO('Sahei Magazine — Quarterly','₹135 / quarter',135)">Subscribe — ₹135/qtr</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BUNDLES -->
+<div class="bundle-sec" id="bundles">
+  <div class="wrap">
+    <div class="sec-hdr fu" style="margin-bottom:34px">
+      <span class="stag gold">Best Value</span>
+      <h2 class="sec-title" style="color:var(--cream)">Bundle &amp; Save</h2>
+      <hr class="rule" style="border-color:rgba(255,255,255,.13)">
+      <p class="sec-sub" style="color:rgba(245,240,232,.45)">Combine newsletter + magazine for maximum savings</p>
+    </div>
+    <div class="bundle-grid">
+      <div class="bc hero-bc fu">
+        <div class="bc-shine"></div>
+        <div class="bc-tag">✦ Community Champion — The Complete Plan</div>
+        <div class="bc-name">Hills Complete Bundle</div>
+        <div class="bc-desc">Newsletter + Sahei + Early Access + All PDFs + Archive + WhatsApp Exclusive Group + Community Champion credit on site.</div>
+        <div class="bc-prow">
+          <div class="bc-price">₹149</div>
+          <div class="bc-orig">₹110/mo separately</div>
+          <div class="bc-save">Save ₹11/mo</div>
+        </div>
+        <ul class="bc-feats">
+          <li>Hills Briefing Newsletter (full)</li>
+          <li>Sahei Magazine (full)</li>
+          <li>Early access — 12 hrs before public</li>
+          <li>All PDF downloads</li>
+          <li>Full archive access (both)</li>
+          <li>WhatsApp Exclusive Group</li>
+          <li>"Community Champion" site credit</li>
+          <li>Annual Sahei Collector's Edition</li>
+        </ul>
+        <button class="bcta combo" onclick="openCO('Hills Complete — Community Champion Bundle','₹149 / month',149)">Subscribe — ₹149/month · Save ₹11</button>
+      </div>
+      <div class="bc fu">
+        <div class="bc-tag">Newsletter + Magazine</div>
+        <div class="bc-name">Hills Basic Bundle</div>
+        <div class="bc-desc">Newsletter and Sahei magazine together at a bundled rate. Perfect for readers who want both.</div>
+        <div class="bc-prow">
+          <div class="bc-price">₹99</div>
+          <div class="bc-orig">₹110/mo</div>
+          <div class="bc-save">Save ₹11</div>
+        </div>
+        <ul class="bc-feats">
+          <li>Hills Briefing Newsletter</li>
+          <li>Sahei Magazine (monthly)</li>
+          <li>Subscriber comments access</li>
+          <li>WhatsApp digest (opt-in)</li>
+        </ul>
+        <button class="bcta" onclick="openCO('Hills Basic Bundle — Monthly','₹99 / month',99)">Subscribe — ₹99/month</button>
+      </div>
+      <div class="bc fu">
+        <div class="bc-tag">Best Annual Value</div>
+        <div class="bc-name">Hills Annual Bundle</div>
+        <div class="bc-desc">Both products for a full year. Maximum savings for dedicated readers of Thinglhang Post.</div>
+        <div class="bc-prow">
+          <div class="bc-price">₹999</div>
+          <div class="bc-orig">₹1,320/yr</div>
+          <div class="bc-save">Save ₹321/yr</div>
+        </div>
+        <ul class="bc-feats">
+          <li>Full newsletter — annual</li>
+          <li>Full Sahei — annual</li>
+          <li>All PDFs + archive access</li>
+          <li>Community Champion credit</li>
+        </ul>
+        <button class="bcta soft" onclick="openCO('Hills Annual Bundle','₹999 / year (save ₹321)',999)">Subscribe — ₹999/year</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SAHEI SHOWCASE -->
+<section style="padding:70px 0;position:relative;background:var(--sahei-p);overflow:hidden" id="sahei-sec">
+  <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--sahei),var(--sahei-gold),var(--sahei-l))"></div>
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:48px" class="fu">
+      <div class="sahei-word">Sahei</div>
+      <div class="sahei-sub">A Kuki-Zo word for "companion, fellow-traveller"</div>
+    </div>
+    <div style="max-width:640px;margin:0 auto 46px;text-align:center" class="fu">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.8;color:var(--ink-2);font-style:italic">Sahei is not just a magazine — it is a living record of who we are. Each month: literature, poetry, community portraits, political analysis, and the cultural voice of the Hills.</p>
+    </div>
+    <div class="pillars fu">
+      <div class="pillar"><span class="p-icon">📜</span><div class="p-name">Literature &amp; Poetry</div><div class="p-desc">Original prose, poetry, and oral traditions by Kuki-Zo writers.</div></div>
+      <div class="pillar"><span class="p-icon">🎨</span><div class="p-name">Arts &amp; Culture</div><div class="p-desc">Visual art, traditional craft, music profiles, and heritage photography.</div></div>
+      <div class="pillar"><span class="p-icon">🤝</span><div class="p-name">Community Profiles</div><div class="p-desc">In-depth portraits of leaders, elders, artisans, and changemakers.</div></div>
+      <div class="pillar"><span class="p-icon">🏛️</span><div class="p-name">Politics &amp; CSO Analysis</div><div class="p-desc">Long-form analysis of the UT movement, CSO positions, and political developments.</div></div>
+    </div>
+    <div class="sec-hdr fu" style="margin-bottom:22px">
+      <span class="stag purple">Preview</span>
+      <h3 style="font-family:'Playfair Display',serif;font-size:clamp(20px,2.5vw,27px);font-weight:900;color:var(--ink);letter-spacing:-.01em">Sample Issues</h3>
+    </div>
+    <div class="issues-grid fu">
+      <div class="issue"><div class="icover ic1"><div class="icover-txt">The Weight of<br>Remembered Names</div><div class="icover-orn">Vol. I · Issue 1</div></div><div class="ibody"><div class="ivol">Sahei · Vol. I · Feb 2026</div><div class="ititle">The Weight of Remembered Names</div><div class="iexc">Our inaugural issue: poetry from displaced voices, elder interviews, and a visual essay on what remains in Jairalpokpi.</div><div class="ilock" onclick="openCO('Sahei Magazine — Monthly','₹50 / month',50)">🔒 Subscriber Access →</div></div></div>
+      <div class="issue"><div class="icover ic2"><div class="icover-txt">Songs the Hills<br>Still Remember</div><div class="icover-orn">Vol. I · Issue 2</div></div><div class="ibody"><div class="ivol">Sahei · Vol. I · Mar 2026</div><div class="ititle">Songs the Hills Still Remember</div><div class="iexc">Kuki-Zo oral traditions, a master weaver profile from Lamka, and a political essay by a KSO student leader.</div><div class="ilock" onclick="openCO('Sahei Magazine — Monthly','₹50 / month',50)">🔒 Subscriber Access →</div></div></div>
+      <div class="issue"><div class="icover ic3"><div class="icover-txt">The Map They<br>Drew Without Us</div><div class="icover-orn">Vol. I · Issue 3</div></div><div class="ibody"><div class="ivol">Sahei · Vol. I · Apr 2026</div><div class="ititle">The Map They Drew Without Us</div><div class="iexc">Long-form political geography analysis, new fiction, and a heritage photography essay from Churachandpur.</div><div class="ilock" onclick="openCO('Sahei Magazine — Monthly','₹50 / month',50)">🔒 Coming April 2026</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE TABLE -->
+<section class="compare-sec" id="compare">
+  <div class="wrap">
+    <div class="sec-hdr fu"><span class="stag">Full Comparison</span><h2 class="sec-title">What's in Each Plan</h2><hr class="rule"></div>
+    <div style="overflow-x:auto">
+      <table class="ctable">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Free Reader</th>
+            <th class="gcol">Newsletter</th>
+            <th class="pcol">Sahei Mag</th>
+            <th style="background:linear-gradient(135deg,var(--gold),var(--sahei-gold));color:var(--ink)">Bundle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Breaking News Articles</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>Weekly Hills Briefing Email</td><td><span class="cx">—</span></td><td><span class="ck">✓</span></td><td><span class="cx">—</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>CSO Resolution Summaries</td><td><span class="cx">—</span></td><td><span class="ck">✓</span></td><td><span class="cx">—</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>WhatsApp Digest (opt-in)</td><td><span class="cx">—</span></td><td><span class="ck">✓</span></td><td><span class="cx">—</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>Full Sahei Magazine (monthly)</td><td><span class="cx">—</span></td><td><span class="cx">—</span></td><td><span class="cp">✓</span></td><td><span class="cp">✓</span></td></tr>
+          <tr><td>Literature, Poetry &amp; Arts</td><td><span class="cx">—</span></td><td><span class="cx">—</span></td><td><span class="cp">✓</span></td><td><span class="cp">✓</span></td></tr>
+          <tr><td>Community Profile Features</td><td><span class="cx">—</span></td><td><span class="cx">—</span></td><td><span class="cp">✓</span></td><td><span class="cp">✓</span></td></tr>
+          <tr><td>PDF Downloads</td><td><span class="cx">—</span></td><td>Annual only</td><td>Annual only</td><td><span class="ck">✓</span></td></tr>
+          <tr><td>Early Access (12 hrs)</td><td><span class="cx">—</span></td><td>Annual only</td><td><span class="cx">—</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>Full Archive Access</td><td><span class="cx">—</span></td><td>Annual only</td><td>Annual only</td><td><span class="ck">✓</span></td></tr>
+          <tr><td>WhatsApp Exclusive Group</td><td><span class="cx">—</span></td><td><span class="cx">—</span></td><td><span class="cx">—</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>Community Champion Credit</td><td><span class="cx">—</span></td><td>Annual only</td><td>Annual only</td><td><span class="ck">✓</span></td></tr>
+          <tr>
+            <td><strong>Price</strong></td>
+            <td>Free</td>
+            <td style="background:var(--gold-p)"><strong>₹60–600/yr</strong></td>
+            <td style="background:var(--sahei-p)"><strong>₹50–500/yr</strong></td>
+            <td style="background:var(--gold-p)"><strong>₹99–999/yr</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="sec-hdr fu"><span class="stag">Questions</span><h2 class="sec-title">Frequently Asked</h2></div>
+    <div class="faq-grid">
+      <div class="fq" onclick="toggleFQ(this)"><div class="fq-q">How does payment work?<span class="fq-arr">▶</span></div><div class="fq-a">We use Razorpay, India's leading secure payment gateway. Pay via UPI (GPay, PhonePe, Paytm, BHIM), debit/credit cards, net banking, or wallets. All transactions are SSL encrypted.</div></div>
+      <div class="fq" onclick="toggleFQ(this)"><div class="fq-q">Can I cancel anytime?<span class="fq-arr">▶</span></div><div class="fq-a">Yes, absolutely. Cancel anytime from your subscriber dashboard or by emailing us. No cancellation fees. For annual plans, we offer a proportional refund within 30 days of purchase.</div></div>
+      <div class="fq" onclick="toggleFQ(this)"><div class="fq-q">What exactly is Sahei magazine?<span class="fq-arr">▶</span></div><div class="fq-a">Sahei (meaning "companion" in Kuki-Zo) is our monthly digital magazine covering literature, poetry, visual arts, community profiles, cultural heritage, and in-depth political and CSO analysis. It is a separate product from the Hills Briefing newsletter.</div></div>
+      <div class="fq" onclick="toggleFQ(this)"><div class="fq-q">Is the newsletter separate from the news site?<span class="fq-arr">▶</span></div><div class="fq-a">Yes. The news site is free to read. The Hills Briefing newsletter is a curated weekly email with CSO summaries, district round-ups, exclusive analysis, PDF digests, and WhatsApp integration — delivered every Monday.</div></div>
+      <div class="fq" onclick="toggleFQ(this)"><div class="fq-q">Do you accept UPI payments?<span class="fq-arr">▶</span></div><div class="fq-a">Yes. Through Razorpay you can pay via any UPI app — Google Pay, PhonePe, Paytm, BHIM, or your bank's UPI. Choose UPI at checkout and scan or enter your UPI ID.</div></div>
+      <div class="fq" onclick="toggleFQ(this)"><div class="fq-q">How is subscription money used?<span class="fq-arr">▶</span></div><div class="fq-a">Revenue funds journalist salaries, CSO desk reporting, Sahei production, website maintenance, and community outreach. Thinglhang Post is editorially independent — not funded by any political party or government body.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <div class="ft-brand">Thinglhang Post</div>
+        <div class="ft-tag">From the Hills, For the Hills</div>
+        <p class="ft-about">Community-first journalism for the Kuki-Zo people of Churachandpur, Kangpokpi, Chandel, and Jiribam. Editorially independent. Subscriber supported. No advertising.</p>
+      </div>
+      <div>
+        <div class="fch">Subscribe</div>
+        <ul class="fl">
+          <li onclick="openCO('Hills Briefing — Monthly','₹60 / month',60)">Newsletter — ₹60/mo</li>
+          <li onclick="openCO('Sahei Magazine — Monthly','₹50 / month',50)">Sahei — ₹50/mo</li>
+          <li onclick="openCO('Hills Basic Bundle — Monthly','₹99 / month',99)">Bundle — ₹99/mo</li>
+          <li onclick="openCO('Hills Complete — Community Champion Bundle','₹149 / month',149)">Champion — ₹149/mo</li>
+          <li onclick="openCO('Hills Annual Bundle','₹999 / year (save ₹321)',999)">Annual Bundle — ₹999/yr</li>
+        </ul>
+      </div>
+      <div>
+        <div class="fch">Sahei Magazine</div>
+        <ul class="fl">
+          <li>Literature &amp; Poetry</li>
+          <li>Arts &amp; Culture</li>
+          <li>Community Profiles</li>
+          <li>Politics &amp; CSO Analysis</li>
+          <li>Kuki-Zo Heritage</li>
+        </ul>
+      </div>
+      <div>
+        <div class="fch">Coverage</div>
+        <ul class="fl">
+          <li>Churachandpur (Lamka)</li>
+          <li>Kangpokpi</li>
+          <li>Chandel</li>
+          <li>Jiribam</li>
+          <li>Pherzawl</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-btm">
+      <span class="ft-copy">© 2026 Thinglhang Post. All rights reserved. Published from Churachandpur (Lamka), Manipur, India.</span>
+      <span class="ft-copy">Payments secured by Razorpay · GST applicable per Indian tax laws</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Dark mode
+let dark = localStorage.getItem('tp_dark') === 'true';
+if(dark){document.documentElement.setAttribute('data-theme','dark');document.getElementById('dm-btn').textContent='☀';}
+function toggleDark(){
+  dark=!dark;
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  localStorage.setItem('tp_dark',dark);
+  document.getElementById('dm-btn').textContent=dark?'☀':'🌙';
+  toast(dark?'Dark mode on':'Light mode on');
+}
+
+// Billing toggle
+function setBill(cycle){
+  ['m','q','a'].forEach(c=>document.getElementById('bb-'+c).classList.toggle('active',c===cycle));
+  const labels={m:'Monthly prices',q:'Quarterly prices — save more!',a:'Annual prices — best value!'};
+  toast('Showing ' + labels[cycle]);
+}
+
+// Checkout
+let curCO={};
+function openCO(name,price,amt){
+  curCO={name,price,amt};
+  document.getElementById('co-name').textContent=name;
+  document.getElementById('co-price').textContent=price;
+  document.getElementById('co-modal').classList.add('open');
+  setTimeout(()=>document.getElementById('co-n').focus(),100);
+}
+function closeCO(){document.getElementById('co-modal').classList.remove('open');}
+document.getElementById('co-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeCO();});
+
+function doRazorpay(){
+  const n=document.getElementById('co-n').value.trim();
+  const e=document.getElementById('co-e').value.trim();
+  const p=document.getElementById('co-p').value.trim();
+  if(!n){toast('Please enter your full name');return;}
+  if(!e||!e.includes('@')){toast('Please enter a valid email address');return;}
+  if(!p){toast('Please enter your phone number');return;}
+
+  // ═══════════════════════════════════════════════════════
+  // RAZORPAY INTEGRATION — SETUP INSTRUCTIONS:
+  // 1. Create a Razorpay account at https://razorpay.com
+  // 2. Go to Settings → API Keys → Generate Test Key
+  // 3. Replace 'YOUR_RAZORPAY_KEY_ID' below with your Key ID
+  // 4. For production: use Live Key ID (starts with rzp_live_)
+  // 5. For subscriptions: create subscription plans in Razorpay
+  //    Dashboard → Products → Subscriptions → Plans
+  // ═══════════════════════════════════════════════════════
+  const opts={
+    key:'YOUR_RAZORPAY_KEY_ID', // ← REPLACE with your Razorpay Key ID
+    amount:curCO.amt*100, // Amount in paise (₹1 = 100 paise)
+    currency:'INR',
+    name:'Thinglhang Post',
+    description:curCO.name,
+    image:'', // Add your logo URL
+    prefill:{name:n,email:e,contact:p},
+    notes:{plan:curCO.name},
+    theme:{color:'#b8860b'},
+    handler:function(resp){closeCO();showSuccess(n,curCO.name,resp.razorpay_payment_id);},
+    modal:{ondismiss:function(){toast('Payment cancelled. Your selection is saved.');}}
+  };
+  if(typeof Razorpay==='undefined'){
+    const s=document.createElement('script');
+    s.src='https://checkout.razorpay.com/v1/checkout.js';
+    s.onload=()=>{new Razorpay(opts).open();};
+    s.onerror=()=>toast('Could not load payment gateway. Check connection.');
+    document.head.appendChild(s);
+  } else { new Razorpay(opts).open(); }
+}
+
+function showSuccess(name,plan,payId){
+  document.body.insertAdjacentHTML('beforeend',`
+    <div id="sov" style="position:fixed;inset:0;background:rgba(26,18,8,.92);z-index:7000;display:flex;align-items:center;justify-content:center;padding:20px">
+      <div style="background:var(--cream);border-top:5px solid var(--gold);padding:38px;max-width:460px;width:100%;text-align:center;animation:fadeUp .4s ease">
+        <div style="font-size:46px;margin-bottom:14px">🎉</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--ink);margin-bottom:8px">Welcome to the Hills!</h2>
+        <p style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6">Thank you, <strong>${name}</strong>. Your subscription to <strong>${plan}</strong> is now active.<br>Payment ID: <code style="font-size:11px;background:var(--gold-p);padding:2px 6px">${payId||'demo_'+Date.now()}</code></p>
+        <p style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);margin-bottom:22px">A confirmation email has been sent. Your first edition arrives on Monday.</p>
+        <button onclick="document.getElementById('sov').remove()" style="background:var(--ink);color:var(--cream);border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:13px 22px;cursor:pointer;width:100%">✦ Start Reading</button>
+      </div>
+    </div>`);
+}
+
+function toggleFQ(el){
+  const was=el.classList.contains('open');
+  document.querySelectorAll('.fq').forEach(f=>f.classList.remove('open'));
+  if(!was)el.classList.add('open');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCO();});
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// Fade-up scroll
+const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:.07});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
