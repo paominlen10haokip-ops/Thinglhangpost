@@ -508,32 +508,30 @@ html { scroll-behavior: smooth; }
     <span class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">TP</span>
     <div class="nav-links">
       <button class="nav-lnk active" onclick="filterCards('all');window.scrollTo({top:0,behavior:'smooth'})">Home</button>
+      <button class="nav-lnk" onclick="window.location.href='cso-desk.html'">CSO Desk</button>
+      <button class="nav-lnk" onclick="window.location.href='breaking.html'">Breaking</button>
+      <button class="nav-lnk" onclick="window.location.href='human-interest.html'">Human Interest</button>
       <button class="nav-lnk" onclick="window.location.href='about.html'">About Us</button>
-      <button class="nav-lnk" onclick="scrollToSection({behavior:'smooth'})">CSO Desk</button>
-      <button class="nav-lnk" onclick="scrollToSection({behavior:'smooth'})">Breaking</button>
-      <button class="nav-lnk" onclick="filterAndScroll('jiribam', 'breaking')">Human Interest</button>
-      <button class="nav-lnk" onclick="scrollToSection({behavior:'smooth'})">Official Statements</button>
-      <button class="nav-lnk" onclick="scrollToSection({behavior:'smooth'})">Distribution</button>
     </div>
     <div class="nav-actions">
       <button class="nav-icon-btn" onclick="openSearch()" title="Search articles">🔍</button>
       <button class="nav-icon-btn" onclick="toggleBk()" title="Saved articles">🔖</button>
       <button class="nav-icon-btn" onclick="openNL()" title="Newsletter">✉</button>
+      <button class="nav-icon-btn" onclick="checkAuthNav()" title="Account" id="auth-nav-btn">👤</button>
       <span class="nav-date">March 12, 2026</span>
     </div>
     <button class="mob-menu-btn" onclick="toggleMob()">☰</button>
   </div>
   <div class="mob-nav" id="mob-nav">
     <button class="mob-lnk" onclick="filterCards('all');toggleMob()">🏠 Home</button>
-    <button class="mob-lnk" onclick="window.location.href='about.html'">ℹ About Us</button>
-    <button class="mob-lnk" onclick="scrollToSection({behavior:'smooth'});toggleMob()">📋 CSO Desk</button>
-    <button class="mob-lnk" onclick="scrollToSection({behavior:'smooth'});toggleMob()">🚨 Breaking News</button>
-    <button class="mob-lnk" onclick="filterCards('jiribam');toggleMob()">🤝 Human Interest</button>
-    <button class="mob-lnk" onclick="scrollToSection({behavior:'smooth'});toggleMob()">📜 Official Statements</button>
-    <button class="mob-lnk" onclick="scrollToSection({behavior:'smooth'});toggleMob()">📅 Distribution Calendar</button>
+    <button class="mob-lnk" onclick="window.location.href='cso-desk.html';toggleMob()">📋 CSO Desk</button>
+    <button class="mob-lnk" onclick="window.location.href='breaking.html';toggleMob()">🚨 Breaking News</button>
+    <button class="mob-lnk" onclick="window.location.href='human-interest.html';toggleMob()">🤝 Human Interest</button>
+    <button class="mob-lnk" onclick="window.location.href='about.html';toggleMob()">ℹ About Us</button>
     <button class="mob-lnk" onclick="openSearch();toggleMob()">🔍 Search</button>
     <button class="mob-lnk" onclick="toggleBk();toggleMob()">🔖 Saved Articles</button>
     <button class="mob-lnk" onclick="openNL();toggleMob()">✉ Newsletter</button>
+    <button class="mob-lnk" onclick="checkAuthNav();toggleMob()">👤 Account</button>
     <button class="mob-lnk" onclick="toggleDark()">🌙 Toggle Dark Mode</button>
     <button class="mob-lnk" onclick="window.print()">🖨 Print Page</button>
   </div>
@@ -1091,13 +1089,15 @@ html { scroll-behavior: smooth; }
         <button class="footer-nl-btn" onclick="openPay()">✉ Subscribe to Hills Briefing — ₹60/mo</button>
       </div>
       <div>
-        <div class="fc-title">Pages</div>
+        <div class="fc-title">Pages & Archives</div>
         <ul class="f-links">
           <li onclick="window.location.href='index.html'">Home</li>
-          <li onclick="window.location.href='about.html'">About Us</li>
-          <li onclick="window.location.href='about.html#contact'">Contact</li>
-          <li onclick="openPay()">Subscribe</li>
-          <li onclick="openSearch()">Search</li>
+          <li onclick="window.location.href='breaking.html'">Breaking Archive</li>
+          <li onclick="window.location.href='cso-desk.html'">CSO Desk</li>
+          <li onclick="window.location.href='human-interest.html'">Human Interest</li>
+          <li onclick="window.location.href='about.html'">About &amp; Contact</li>
+          <li onclick="window.location.href='login.html'">Log In / Sign Up</li>
+          <li onclick="checkAuthNav()">My Account</li>
         </ul>
       </div>
       <div>
@@ -1380,6 +1380,26 @@ function navToSection(secId, filter) {
   if (filter) filterCards(filter);
   setTimeout(() => scrollToSection(secId), 300);
 }
+
+// Authentication Navigation
+function checkAuthNav(){
+  const userStr = localStorage.getItem('tp_user');
+  if(userStr){
+    window.location.href='profile.html';
+  } else {
+    window.location.href='login.html';
+  }
+}
+
+// Initialize auth button on page load
+window.addEventListener('load',()=>{
+  const userStr = localStorage.getItem('tp_user');
+  if(userStr){
+    const user = JSON.parse(userStr);
+    const btn = document.getElementById('auth-nav-btn');
+    if(btn) btn.title = 'My Account: '+user.name;
+  }
+});
 
 // Handle hash navigation
 window.addEventListener("load", () => {

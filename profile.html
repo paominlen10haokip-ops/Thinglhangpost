@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — Thinglhang Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--ink-light:#3d2f1a;--paper:#f5f0e8;--paper-dark:#ece5d5;--cream:#faf7f0;--gold:#b8860b;--gold-light:#d4a843;--gold-pale:#f0e4c0;--red:#8b1a1a;--border:#c8b89a;--border-dark:#9a8570;--muted:#7a6a58;--white:#ffffff;--shadow:rgba(26,18,8,.12)}
+[data-theme="dark"]{--ink:#f0e8d8;--ink-light:#d4c8b0;--paper:#1a1510;--paper-dark:#211c14;--cream:#231e16;--gold:#d4a843;--gold-light:#e8c060;--gold-pale:#2a2210;--red:#c0392b;--border:#3d3020;--border-dark:#5a4830;--muted:#9a8870;--white:#f0e8d8;--shadow:rgba(0,0,0,.4)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.75;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.35}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:9px 18px;border-left:3px solid var(--gold);z-index:9998;transition:transform .3s ease;white-space:nowrap;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* HEADER */
+header{background:var(--nav-bg,#1a1208);border-bottom:2px solid var(--gold);padding:16px 24px;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.header-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:18px;color:var(--gold);text-decoration:none;letter-spacing:-.01em;cursor:pointer}
+.header-logo:hover{color:var(--gold-light)}
+.header-nav{display:flex;gap:20px;align-items:center}
+.header-nav a,.header-nav button{background:none;border:none;color:rgba(255,255,255,.7);text-decoration:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;cursor:pointer;transition:color .2s;text-transform:uppercase}
+.header-nav a:hover,.header-nav button:hover{color:var(--gold-light)}
+
+/* CONTAINER */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* PAGE MAIN */
+.page-main{padding:40px 0;min-height:70vh}
+.page-title{font-family:'Playfair Display',serif;font-size:42px;font-weight:900;color:var(--ink);margin-bottom:12px;letter-spacing:-.01em}
+.page-subtitle{font-size:14px;color:var(--muted);margin-bottom:40px}
+
+/* LAYOUT */
+.profile-grid{display:grid;grid-template-columns:280px 1fr;gap:32px}
+
+/* SIDEBAR */
+.profile-sidebar{background:var(--cream);border:1px solid var(--border);padding:24px;height:fit-content;position:sticky;top:100px}
+.sidebar-user{text-align:center;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.user-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--red));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:white}
+.user-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.user-status{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.user-status.free{color:var(--muted)}
+
+.sidebar-menu{list-style:none;margin-top:20px}
+.sidebar-menu li{margin-bottom:0}
+.sidebar-menu button{width:100%;background:none;border:none;text-align:left;padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;border-left:3px solid transparent}
+.sidebar-menu button:hover,.sidebar-menu button.active{background:var(--gold-pale);color:var(--ink);border-left-color:var(--gold)}
+.sidebar-logout{margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.sidebar-logout button{color:var(--red);border-left:3px solid transparent}
+.sidebar-logout button:hover{background:rgba(139,26,26,.08);border-left-color:var(--red)}
+
+/* MAIN CONTENT */
+.profile-content{background:var(--cream);border:1px solid var(--border);padding:32px;border-top:4px solid var(--gold)}
+.content-section{display:none}
+.content-section.active{display:block}
+
+.section-header{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:24px}
+.section-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+.section-desc{font-size:13px;color:var(--muted)}
+
+.info-group{margin-bottom:24px}
+.info-group:last-child{margin-bottom:0}
+.info-label{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.info-value{font-size:15px;color:var(--ink);font-weight:500;word-break:break-word}
+.info-edit-btn{background:none;border:none;color:var(--gold);cursor:pointer;font-size:12px;margin-left:8px;transition:color .2s}
+.info-edit-btn:hover{color:var(--red)}
+
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.form-input{width:100%;border:2px solid var(--border);background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 12px;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--gold)}
+
+.btn{padding:12px 24px;border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;display:inline-block}
+.btn-primary{background:var(--gold);color:var(--ink)}
+.btn-primary:hover{background:var(--gold-light)}
+.btn-secondary{background:var(--border);color:var(--ink);margin-left:8px}
+.btn-secondary:hover{background:var(--muted)}
+.btn-danger{background:var(--red);color:var(--cream)}
+.btn-danger:hover{background:var(--red)}
+
+/* SUBSCRIPTION */
+.sub-card{background:var(--paper-dark);border:2px solid var(--gold);padding:24px;border-radius:4px;margin-bottom:20px}
+.sub-badge{display:inline-block;background:var(--gold);color:var(--ink);padding:4px 10px;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}
+.sub-badge.free{background:var(--muted);color:white}
+.sub-plan{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.sub-expiry{font-size:13px;color:var(--muted);margin-bottom:16px}
+.sub-button{width:100%;padding:14px;background:var(--gold);color:var(--ink);border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.sub-button:hover{background:var(--gold-light)}
+
+/* VERIFICATION */
+.verify-box{background:#fef3c7;border-left:4px solid #f59e0b;padding:16px;margin-bottom:20px;border-radius:2px}
+.verify-box.approved{background:#dcfce7;border-left-color:#22c55e}
+.verify-box.rejected{background:#fee2e2;border-left-color:var(--red)}
+.verify-status{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;color:#b45309}
+.verify-status.approved{color:#15803d}
+.verify-status.rejected{color:var(--red)}
+.verify-msg{font-size:13px;color:#78350f;margin-top:8px}
+.verify-msg.approved{color:#166534}
+.verify-msg.rejected{color:var(--red)}
+
+/* FOOTER */
+footer{background:var(--nav-bg,#1a1208);color:var(--cream);padding:24px;border-top:1px solid var(--border);text-align:center}
+.footer-text{font-family:'DM Sans',sans-serif;font-size:10px;color:rgba(245,240,232,.5);letter-spacing:.04em}
+
+@media(max-width:900px){
+  .profile-grid{grid-template-columns:1fr}
+  .profile-sidebar{position:static;top:auto}
+  .sidebar-menu{display:flex;gap:0;margin-top:0;border-bottom:1px solid var(--border)}
+  .sidebar-menu li{flex:1}
+  .sidebar-menu button{border-left:none;border-bottom:3px solid transparent}
+  .sidebar-menu button.active{border-left:none;border-bottom-color:var(--gold)}
+}
+
+@media(max-width:600px){
+  .page-title{font-size:28px}
+  .btn{width:100%;margin-bottom:8px}
+  .btn-secondary{margin-left:0;margin-top:8px}
+}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">TP</a>
+    <div class="header-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <button onclick="toggleDark()" title="Toggle dark mode">🌙</button>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE MAIN -->
+<div class="page-main">
+  <div class="container">
+    <h1 class="page-title">My Account</h1>
+    <p class="page-subtitle" id="user-welcome">Loading your profile...</p>
+
+    <div class="profile-grid">
+      <!-- SIDEBAR -->
+      <div class="profile-sidebar">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="avatar">U</div>
+          <div class="user-name" id="user-name">User</div>
+          <div class="user-status" id="user-status">Free Member</div>
+        </div>
+        <ul class="sidebar-menu">
+          <li><button class="active" onclick="switchSection('overview')">📋 Overview</button></li>
+          <li><button onclick="switchSection('profile')">👤 Edit Profile</button></li>
+          <li><button onclick="switchSection('subscription')">💳 Subscription</button></li>
+          <li><button onclick="switchSection('verification')">✓ Verification</button></li>
+          <li><button onclick="switchSection('activity')">📜 My Articles</button></li>
+        </ul>
+        <div class="sidebar-logout">
+          <button onclick="handleLogout()">🚪 Log Out</button>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="profile-content">
+
+        <!-- OVERVIEW SECTION -->
+        <div id="overview" class="content-section active">
+          <div class="section-header">
+            <h2 class="section-title">Welcome to Your Account</h2>
+            <p class="section-desc">Manage your profile, check subscription status, and verify your identity</p>
+          </div>
+
+          <div id="overview-content"></div>
+        </div>
+
+        <!-- PROFILE SECTION -->
+        <div id="profile" class="content-section">
+          <div class="section-header">
+            <h2 class="section-title">Edit Profile</h2>
+            <p class="section-desc">Update your personal information (Name cannot be changed once set)</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Full Name (as per ADHAR) - Read Only</label>
+            <input type="text" id="profile-name" class="form-input" readonly style="background:var(--border);opacity:.6">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Date of Birth - Read Only</label>
+            <input type="date" id="profile-dob" class="form-input" readonly style="background:var(--border);opacity:.6">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="profile-email" class="form-input" disabled>
+            <small style="color:var(--muted);font-size:11px;display:block;margin-top:4px">Email cannot be changed for security reasons</small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Phone Number (WhatsApp preferred)</label>
+            <input type="tel" id="profile-phone" class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Village / Town / City</label>
+            <input type="text" id="profile-location" class="form-input">
+          </div>
+
+          <button class="btn btn-primary" onclick="handleUpdateProfile()">Save Changes</button>
+          <button class="btn btn-secondary" onclick="switchSection('overview')">Cancel</button>
+        </div>
+
+        <!-- SUBSCRIPTION SECTION -->
+        <div id="subscription" class="content-section">
+          <div class="section-header">
+            <h2 class="section-title">Subscription & Billing</h2>
+            <p class="section-desc">View and manage your subscription plan</p>
+          </div>
+
+          <div id="sub-content"></div>
+        </div>
+
+        <!-- VERIFICATION SECTION -->
+        <div id="verification" class="content-section">
+          <div class="section-header">
+            <h2 class="section-title">Identity Verification</h2>
+            <p class="section-desc">For enhanced security and fraud prevention, provide your PAN or ADHAR details</p>
+          </div>
+
+          <div id="verify-status"></div>
+
+          <div class="form-group">
+            <label class="form-label">Verification Document Type</label>
+            <select id="verify-type" class="form-input" style="font-family:'DM Sans',sans-serif">
+              <option value="">-- Select Document Type --</option>
+              <option value="adhar">ADHAR Card</option>
+              <option value="pan">PAN Card</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Document Number</label>
+            <input type="text" id="verify-number" class="form-input" placeholder="Enter your ADHAR (12 digits) or PAN (10 chars)">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Upload Document Image (JPG/PNG, max 5MB)</label>
+            <input type="file" id="verify-file" class="form-input" accept="image/*">
+            <small style="color:var(--muted);font-size:11px;display:block;margin-top:4px">Clear image of front of document. Visible document number and name.</small>
+          </div>
+
+          <button class="btn btn-primary" onclick="handleVerification()">Submit for Verification</button>
+          <button class="btn btn-secondary" onclick="switchSection('overview')">Cancel</button>
+        </div>
+
+        <!-- ACTIVITY SECTION -->
+        <div id="activity" class="content-section">
+          <div class="section-header">
+            <h2 class="section-title">Your Article Access</h2>
+            <p class="section-desc">View articles you've saved and access history</p>
+          </div>
+
+          <div id="activity-content"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">© 2026 Thinglhang Post • Privacy Policy | Terms of Service | Contact: paominlen_v_haokip@gamtin.com</div>
+</footer>
+
+<script>
+let dark = localStorage.getItem('tp_dark')==='true';
+if(dark) document.documentElement.setAttribute('data-theme','dark');
+
+let currentUser = null;
+
+window.addEventListener('DOMContentLoaded',()=>{
+  const userStr = localStorage.getItem('tp_user');
+  if(!userStr){
+    window.location.href='login.html';
+    return;
+  }
+  currentUser = JSON.parse(userStr);
+  loadProfile();
+});
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 3500);
+}
+
+function toggleDark(){
+  dark = !dark;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  localStorage.setItem('tp_dark', dark);
+}
+
+function loadProfile(){
+  if(!currentUser) return;
+  
+  const initial = (currentUser.name||'U').charAt(0).toUpperCase();
+  document.getElementById('avatar').textContent = initial;
+  document.getElementById('user-name').textContent = currentUser.name;
+  document.getElementById('user-welcome').textContent = `Welcome back, ${currentUser.name}!`;
+  
+  const isSub = currentUser.subscriptionStatus === 'active';
+  const status = isSub ? 'Premium Subscriber' : 'Free Member';
+  document.getElementById('user-status').className = 'user-status ' + (isSub?'':'free');
+  document.getElementById('user-status').textContent = status;
+  
+  // Overview content
+  const overviewHTML = `
+    <div class="info-group">
+      <div class="info-label">Account Status</div>
+      <div class="info-value">${isSub?'✓ Premium Subscriber':'Free Member'}</div>
+    </div>
+    <div class="info-group">
+      <div class="info-label">Email Verified</div>
+      <div class="info-value">✓ ${currentUser.email}</div>
+    </div>
+    <div class="info-group">
+      <div class="info-label">Phone</div>
+      <div class="info-value">${currentUser.phone}</div>
+    </div>
+    <div class="info-group">
+      <div class="info-label">Location</div>
+      <div class="info-value">${currentUser.location}</div>
+    </div>
+    <div class="info-group">
+      <div class="info-label">Member Since</div>
+      <div class="info-value">${new Date(currentUser.createdAt).toLocaleDateString()}</div>
+    </div>
+    ${currentUser.verificationStatus==='approved'?`<div class="verify-box approved"><div class="verify-status approved">✓ Identity Verified</div><div class="verify-msg approved">Your ${currentUser.panAdhar?.type||'ADHAR'} has been verified successfully.</div></div>`:''}
+    ${currentUser.verificationStatus==='rejected'?`<div class="verify-box rejected"><div class="verify-status rejected">✗ Verification Failed</div><div class="verify-msg rejected">Your document could not be verified. Please resubmit or contact support.</div></div>`:''}
+    ${currentUser.banned?`<div class="verify-box rejected"><div class="verify-status rejected">⛔ Account Banned</div><div class="verify-msg rejected">Your account has been suspended due to terms violation. Contact: paominlen_v_haokip@gamtin.com</div></div>`:''}
+  `;
+  document.getElementById('overview-content').innerHTML = overviewHTML;
+  
+  // Profile form
+  document.getElementById('profile-name').value = currentUser.name;
+  document.getElementById('profile-dob').value = currentUser.dob;
+  document.getElementById('profile-email').value = currentUser.email;
+  document.getElementById('profile-phone').value = currentUser.phone || '';
+  document.getElementById('profile-location').value = currentUser.location || '';
+  
+  // Subscription content
+  if(isSub){
+    document.getElementById('sub-content').innerHTML = `
+      <div class="sub-card">
+        <div class="sub-badge">Active</div>
+        <div class="sub-plan">Premium Subscription</div>
+        <div class="sub-expiry">Expires: ${new Date(currentUser.subscriptionExpiry).toLocaleDateString()}</div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px">You have full access to all articles, archives, and exclusive content.</p>
+        <button class="sub-button" onclick="toast('Manage subscription: paominlen_v_haokip@gamtin.com')">Manage Subscription</button>
+      </div>
+    `;
+  } else {
+    document.getElementById('sub-content').innerHTML = `
+      <div class="sub-card">
+        <div class="sub-badge free">Free</div>
+        <div class="sub-plan">Free Member</div>
+        <p style="font-size:13px;color:var(--ink);margin-bottom:16px">You can read article summaries. Upgrade to Premium to access full articles and archives.</p>
+        <button class="sub-button" onclick="window.location.href='index.html'">Upgrade to Premium</button>
+      </div>
+    `;
+  }
+  
+  // Verification status
+  const verifyBox = currentUser.verificationStatus==='approved'?`<div class="verify-box approved"><div class="verify-status approved">✓ Your identity has been verified</div></div>`:
+    currentUser.verificationStatus==='pending'?`<div class="verify-box"><div class="verify-status">⏳ Awaiting verification (1-2 business days)</div></div>`:
+    currentUser.verificationStatus==='rejected'?`<div class="verify-box rejected"><div class="verify-status rejected">✗ Verification was rejected. Please resubmit.</div></div>`:'<div class="verify-box"><div class="verify-status">Not yet verified</div></div>';
+  document.getElementById('verify-status').innerHTML = verifyBox;
+  
+  // Activity/Articles
+  const savedArticles = JSON.parse(localStorage.getItem('tp_bk')||'[]');
+  document.getElementById('activity-content').innerHTML = !savedArticles.length?
+    `<p style="color:var(--muted);font-style:italic">You haven't saved any articles yet.</p>`:
+    `<div style="display:grid;gap:12px">${savedArticles.map(a=>`<div style="border-left:3px solid var(--gold);padding:12px;background:var(--paper-dark)"><strong>${a.title}</strong><br><small style="color:var(--muted)">${a.district}</small></div>`).join('')}</div>`;
+}
+
+function switchSection(section){
+  document.querySelectorAll('.content-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(section).classList.add('active');
+  document.querySelectorAll('.sidebar-menu button').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function handleUpdateProfile(){
+  const phone = document.getElementById('profile-phone').value.trim();
+  const location = document.getElementById('profile-location').value.trim();
+  
+  if(!phone || phone.length<10){
+    toast('❌ Please enter a valid phone number');
+    return;
+  }
+  if(!location){
+    toast('❌ Please enter your location');
+    return;
+  }
+  
+  currentUser.phone = phone;
+  currentUser.location = location;
+  localStorage.setItem('tp_user', JSON.stringify(currentUser));
+  
+  const users = JSON.parse(localStorage.getItem('tp_users')||'{}');
+  users[currentUser.id] = currentUser;
+  localStorage.setItem('tp_users', JSON.stringify(users));
+  
+  toast('✓ Profile updated successfully');
+  setTimeout(()=>switchSection('overview'), 1000);
+}
+
+function handleVerification(){
+  const docType = document.getElementById('verify-type').value;
+  const docNum = document.getElementById('verify-number').value.trim();
+  const file = document.getElementById('verify-file').files[0];
+  
+  if(!docType){
+    toast('❌ Please select a document type');
+    return;
+  }
+  if(!docNum){
+    toast('❌ Please enter your document number');
+    return;
+  }
+  if(!file){
+    toast('❌ Please upload a document image');
+    return;
+  }
+  
+  // In a real app, this would upload to a server for verification
+  // For now, we'll store it locally
+  const reader = new FileReader();
+  reader.onload = (e)=>{
+    currentUser.panAdhar = {
+      type: docType.toUpperCase(),
+      number: docNum,
+      image: e.target.result,
+      submittedAt: new Date().toISOString(),
+      verificationStatus: 'pending'
+    };
+    currentUser.verificationStatus = 'pending';
+    localStorage.setItem('tp_user', JSON.stringify(currentUser));
+    
+    const users = JSON.parse(localStorage.getItem('tp_users')||'{}');
+    users[currentUser.id] = currentUser;
+    localStorage.setItem('tp_users', JSON.stringify(users));
+    
+    toast('✓ Documents submitted for verification (1-2 business days)');
+    setTimeout(()=>{
+      loadProfile();
+      switchSection('overview');
+    }, 1000);
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleLogout(){
+  if(confirm('Are you sure you want to log out?')){
+    localStorage.removeItem('tp_user');
+    toast('Logged out successfully');
+    setTimeout(()=>window.location.href='login.html', 1500);
+  }
+}
+</script>
+
+</body>
+</html>
