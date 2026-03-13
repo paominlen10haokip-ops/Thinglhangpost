@@ -380,6 +380,23 @@ footer{background:var(--nav-bg);color:var(--cream);padding:46px 0 22px;border-to
 .card-headline{transition:color .2s ease}
 .article-card:hover .card-headline{color:var(--red)}
 
+html { scroll-behavior: smooth; }
+/* Smooth scroll for all anchor navigation */
+[href^="#"] { cursor: pointer; }
+.scroll-to-section { 
+  cursor: pointer; 
+  transition: all .2s ease;
+}
+.scroll-to-section:hover {
+  opacity: .8;
+  transform: translateX(2px);
+}
+
+html { scroll-behavior: smooth; }
+[onclick*="scrollToSection"] { cursor: pointer; }
+.scroll-nav { transition: all 0.2s ease; }
+.scroll-nav:hover { opacity: 0.8; }
+
 </style>
 </head>
 <body>
@@ -491,11 +508,11 @@ footer{background:var(--nav-bg);color:var(--cream);padding:46px 0 22px;border-to
     <span class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">TP</span>
     <div class="nav-links">
       <button class="nav-lnk active" onclick="filterCards('all');window.scrollTo({top:0,behavior:'smooth'})">Home</button>
-      <button class="nav-lnk" onclick="document.getElementById('cso-desk').scrollIntoView({behavior:'smooth'})">CSO Desk</button>
-      <button class="nav-lnk" onclick="document.getElementById('breaking').scrollIntoView({behavior:'smooth'})">Breaking</button>
-      <button class="nav-lnk" onclick="filterCards('jiribam')">Human Interest</button>
-      <button class="nav-lnk" onclick="document.getElementById('official').scrollIntoView({behavior:'smooth'})">Official Statements</button>
-      <button class="nav-lnk" onclick="document.getElementById('distribution').scrollIntoView({behavior:'smooth'})">Distribution</button>
+      <button class="nav-lnk" onclick="scrollToSection({behavior:'smooth'})">CSO Desk</button>
+      <button class="nav-lnk" onclick="scrollToSection({behavior:'smooth'})">Breaking</button>
+      <button class="nav-lnk" onclick="filterAndScroll('jiribam', 'breaking')">Human Interest</button>
+      <button class="nav-lnk" onclick="scrollToSection({behavior:'smooth'})">Official Statements</button>
+      <button class="nav-lnk" onclick="scrollToSection({behavior:'smooth'})">Distribution</button>
     </div>
     <div class="nav-actions">
       <button class="nav-icon-btn" onclick="openSearch()" title="Search articles">🔍</button>
@@ -507,11 +524,11 @@ footer{background:var(--nav-bg);color:var(--cream);padding:46px 0 22px;border-to
   </div>
   <div class="mob-nav" id="mob-nav">
     <button class="mob-lnk" onclick="filterCards('all');toggleMob()">🏠 Home</button>
-    <button class="mob-lnk" onclick="document.getElementById('cso-desk').scrollIntoView({behavior:'smooth'});toggleMob()">📋 CSO Desk</button>
-    <button class="mob-lnk" onclick="document.getElementById('breaking').scrollIntoView({behavior:'smooth'});toggleMob()">🚨 Breaking News</button>
+    <button class="mob-lnk" onclick="scrollToSection({behavior:'smooth'});toggleMob()">📋 CSO Desk</button>
+    <button class="mob-lnk" onclick="scrollToSection({behavior:'smooth'});toggleMob()">🚨 Breaking News</button>
     <button class="mob-lnk" onclick="filterCards('jiribam');toggleMob()">🤝 Human Interest</button>
-    <button class="mob-lnk" onclick="document.getElementById('official').scrollIntoView({behavior:'smooth'});toggleMob()">📜 Official Statements</button>
-    <button class="mob-lnk" onclick="document.getElementById('distribution').scrollIntoView({behavior:'smooth'});toggleMob()">📅 Distribution Calendar</button>
+    <button class="mob-lnk" onclick="scrollToSection({behavior:'smooth'});toggleMob()">📜 Official Statements</button>
+    <button class="mob-lnk" onclick="scrollToSection({behavior:'smooth'});toggleMob()">📅 Distribution Calendar</button>
     <button class="mob-lnk" onclick="openSearch();toggleMob()">🔍 Search</button>
     <button class="mob-lnk" onclick="toggleBk();toggleMob()">🔖 Saved Articles</button>
     <button class="mob-lnk" onclick="openNL();toggleMob()">✉ Newsletter</button>
@@ -524,14 +541,14 @@ footer{background:var(--nav-bg);color:var(--cream);padding:46px 0 22px;border-to
 <div class="filter-bar">
   <div class="filter-inner">
     <span class="filter-label">Filter:</span>
-    <button class="filter-btn active" data-f="all" onclick="filterCards('all')">All Districts</button>
-    <button class="filter-btn" data-f="churachandpur" onclick="filterCards('churachandpur')">Churachandpur</button>
-    <button class="filter-btn" data-f="kangpokpi" onclick="filterCards('kangpokpi')">Kangpokpi</button>
-    <button class="filter-btn" data-f="jiribam" onclick="filterCards('jiribam')">Jiribam</button>
-    <button class="filter-btn" data-f="chandel" onclick="filterCards('chandel')">Chandel</button>
-    <button class="filter-btn" data-f="itlf" onclick="filterCards('itlf')">ITLF</button>
-    <button class="filter-btn" data-f="cotu" onclick="filterCards('cotu')">CoTU</button>
-    <button class="filter-btn" data-f="kso" onclick="filterCards('kso')">KSO</button>
+    <button class="filter-btn active" data-f="all" onclick="filterAndScroll('all', 'breaking')">All Districts</button>
+    <button class="filter-btn" data-f="churachandpur" onclick="filterAndScroll('churachandpur', 'breaking')">Churachandpur</button>
+    <button class="filter-btn" data-f="kangpokpi" onclick="filterAndScroll('kangpokpi', 'breaking')">Kangpokpi</button>
+    <button class="filter-btn" data-f="jiribam" onclick="filterAndScroll('jiribam', 'breaking')">Jiribam</button>
+    <button class="filter-btn" data-f="chandel" onclick="filterAndScroll('chandel', 'breaking')">Chandel</button>
+    <button class="filter-btn" data-f="itlf" onclick="filterAndScroll('itlf', 'breaking')">ITLF</button>
+    <button class="filter-btn" data-f="cotu" onclick="filterAndScroll('cotu', 'breaking')">CoTU</button>
+    <button class="filter-btn" data-f="kso" onclick="filterAndScroll('kso', 'breaking')">KSO</button>
   </div>
 </div>
 
@@ -575,9 +592,9 @@ footer{background:var(--nav-bg);color:var(--cream);padding:46px 0 22px;border-to
         <div class="hero-byline"><span class="byline-dot"></span><span>Thinglhang Post Desk · Lamka Bureau</span><span style="color:var(--border)">|</span><span>March 12, 2026</span><span style="color:var(--border)">|</span><span>ITLF · KZC · Kuki Inpi</span></div>
       </div>
       <div class="hero-sidebar">
-        <div class="sidebar-item" onclick="openArt('article-cotu')"><div class="sidebar-num">02</div><div class="sidebar-headline">CoTU Issues NH-2 Shutdown Ultimatum After Village Arson in Kangpokpi</div><div class="sidebar-meta">Kangpokpi · CoTU · Breaking</div></div>
-        <div class="sidebar-item" onclick="openArt('article-jiribam')"><div class="sidebar-num">03</div><div class="sidebar-headline">A CM's Visit, A Community's Cautious Hope: Jiribam Families Reflect on Peace</div><div class="sidebar-meta">Jiribam · Human Interest</div></div>
-        <div class="sidebar-item" onclick="openArt('article-official')"><div class="sidebar-num">04</div><div class="sidebar-headline">Kuki Inpi Chandel & KSO: UT Demand is "The Only Path to Safety"</div><div class="sidebar-meta">Chandel · KSO · Kuki Inpi · Official</div></div>
+        <div class="sidebar-item" onclick="goToArticle('article-cotu')"><div class="sidebar-num">02</div><div class="sidebar-headline">CoTU Issues NH-2 Shutdown Ultimatum After Village Arson in Kangpokpi</div><div class="sidebar-meta">Kangpokpi · CoTU · Breaking</div></div>
+        <div class="sidebar-item" onclick="goToArticle('article-jiribam')"><div class="sidebar-num">03</div><div class="sidebar-headline">A CM's Visit, A Community's Cautious Hope: Jiribam Families Reflect on Peace</div><div class="sidebar-meta">Jiribam · Human Interest</div></div>
+        <div class="sidebar-item" onclick="goToArticle('article-official')"><div class="sidebar-num">04</div><div class="sidebar-headline">Kuki Inpi Chandel & KSO: UT Demand is "The Only Path to Safety"</div><div class="sidebar-meta">Chandel · KSO · Kuki Inpi · Official</div></div>
       </div>
     </div>
   </div>
@@ -627,7 +644,7 @@ footer{background:var(--nav-bg);color:var(--cream);padding:46px 0 22px;border-to
   </div></div>
 </div>
 
-<!-- CARDS -->
+<section id="articles"><!-- CARDS -->
 <section style="padding:48px 0 0" id="breaking">
   <div class="container">
     <div style="margin-bottom:14px"><span class="section-label">All Districts</span><span style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--ink);margin-left:14px;letter-spacing:-.01em">This Edition</span></div>
@@ -855,22 +872,22 @@ footer{background:var(--nav-bg);color:var(--cream);padding:46px 0 22px;border-to
   <div class="container">
     <div style="margin-bottom:14px"><span class="section-label gold">Community Favorites</span><span style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--ink);margin-left:14px;letter-spacing:-.01em">Most Saved This Week</span></div>
     <div class="most-saved-grid">
-      <div class="most-saved-card" onclick="openArt('article-itlf')">
+      <div class="most-saved-card" onclick="goToArticle('article-itlf')">
         <span class="most-saved-meta">Churachandpur · ITLF</span>
         <div class="most-saved-title">ITLF Denounces Attacks on Leadership</div>
         <div class="most-saved-saves"><strong>247</strong> readers saved this</div>
       </div>
-      <div class="most-saved-card" onclick="openArt('article-cotu')">
+      <div class="most-saved-card" onclick="goToArticle('article-cotu')">
         <span class="most-saved-meta">Kangpokpi · Breaking</span>
         <div class="most-saved-title">CoTU Issues NH-2 Shutdown Ultimatum</div>
         <div class="most-saved-saves"><strong>189</strong> readers saved this</div>
       </div>
-      <div class="most-saved-card" onclick="openArt('article-jiribam')">
+      <div class="most-saved-card" onclick="goToArticle('article-jiribam')">
         <span class="most-saved-meta">Jiribam · Human Interest</span>
         <div class="most-saved-title">A CM's Visit, A Community's Hope</div>
         <div class="most-saved-saves"><strong>156</strong> readers saved this</div>
       </div>
-      <div class="most-saved-card" onclick="openArt('article-official')">
+      <div class="most-saved-card" onclick="goToArticle('article-official')">
         <span class="most-saved-meta">Chandel · KSO</span>
         <div class="most-saved-title">Kuki Inpi & KSO: UT Demand for Safety</div>
         <div class="most-saved-saves"><strong>143</strong> readers saved this</div>
@@ -879,7 +896,7 @@ footer{background:var(--nav-bg);color:var(--cream);padding:46px 0 22px;border-to
   </div>
 </section>
 
-<!-- CALENDAR -->
+<section id="distribution"><!-- CALENDAR -->
 <section class="cal-section" id="distribution">
   <div class="container">
     <span class="section-label dark">Editorial Strategy</span>
@@ -1074,20 +1091,20 @@ footer{background:var(--nav-bg);color:var(--cream);padding:46px 0 22px;border-to
       <div>
         <div class="fc-title">Districts</div>
         <ul class="f-links">
-          <li onclick="filterCards('churachandpur')">Churachandpur (Lamka)</li>
-          <li onclick="filterCards('kangpokpi')">Kangpokpi</li>
-          <li onclick="filterCards('chandel')">Chandel</li>
-          <li onclick="filterCards('jiribam')">Jiribam</li>
+          <li onclick="filterAndScroll('churachandpur', 'breaking')">Churachandpur (Lamka)</li>
+          <li onclick="filterAndScroll('kangpokpi', 'breaking')">Kangpokpi</li>
+          <li onclick="filterAndScroll('chandel', 'breaking')">Chandel</li>
+          <li onclick="filterAndScroll('jiribam', 'breaking')">Jiribam</li>
           <li>Pherzawl</li>
         </ul>
       </div>
       <div>
         <div class="fc-title">CSO Partners</div>
         <ul class="f-links">
-          <li onclick="filterCards('itlf')">ITLF — Churachandpur</li>
-          <li onclick="filterCards('cotu')">CoTU — Kangpokpi</li>
+          <li onclick="filterAndScroll('itlf', 'breaking')">ITLF — Churachandpur</li>
+          <li onclick="filterAndScroll('cotu', 'breaking')">CoTU — Kangpokpi</li>
           <li>Kuki Inpi National</li>
-          <li onclick="filterCards('kso')">KSO — All Districts</li>
+          <li onclick="filterAndScroll('kso', 'breaking')">KSO — All Districts</li>
           <li>Kuki-Zo Council</li>
         </ul>
       </div>
@@ -1338,6 +1355,87 @@ function quickSubscribe(){
 // Mobile menu
 function toggleMob(){document.getElementById('mob-nav').classList.toggle('open');}
 
+// Smooth scroll to section
+function scrollToSection(sectionId) {
+  const el = document.getElementById(sectionId);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (history.pushState) history.pushState(null, null, "#" + sectionId);
+  }
+}
+
+// Navigate to article with smooth scroll
+function goToArticle(articleId, section) {
+  openArt(articleId);
+  setTimeout(() => {
+    const art = document.getElementById(articleId);
+    if (art) art.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 300);
+}
+
+// Navigate to section and optionally filter
+function navToSection(secId, filter) {
+  if (filter) filterCards(filter);
+  setTimeout(() => scrollToSection(secId), 300);
+}
+
+// Handle hash navigation
+window.addEventListener("load", () => {
+  const h = window.location.hash.substring(1);
+  if (h && h.startsWith("article-")) openArt(h);
+  else if (h) scrollToSection(h);
+});
+
+// Back button support
+window.addEventListener("popstate", () => {
+  const h = window.location.hash.substring(1);
+  if (h && h.startsWith("article-")) openArt(h);
+  else if (h) scrollToSection(h);
+});
+
+// Smooth scroll to section with ID
+function scrollToSection(sectionId) {
+  const element = document.getElementById(sectionId);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.history.pushState({ section: sectionId }, '', '#' + sectionId);
+  }
+}
+
+// Handle browser back/forward for sections
+window.addEventListener('popstate', function(event) {
+  if (event.state && event.state.section) {
+    scrollToSection(event.state.section);
+  }
+});
+
+// Auto-scroll to section if URL has hash on page load
+window.addEventListener('DOMContentLoaded', function() {
+  const hash = window.location.hash.substring(1);
+  if (hash) {
+    setTimeout(() => scrollToSection(hash), 100);
+  }
+});
+
+// Article navigation functions
+function goToArticle(articleId, sectionId) {
+  openArt(articleId);
+  if (sectionId) {
+    setTimeout(() => {
+      const elem = document.getElementById(sectionId);
+      if (elem) elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300);
+  }
+}
+
+// Enhanced filter navigation
+function filterAndScroll(filter, targetSection) {
+  filterCards(filter);
+  if (targetSection) {
+    setTimeout(() => scrollToSection(targetSection), 300);
+  }
+}
+
 // Toast
 function toast(msg){
   const t=document.getElementById('toast');
@@ -1429,6 +1527,23 @@ function toast(msg){
 .card-headline{transition:color .2s ease}
 .article-card:hover .card-headline{color:var(--red)}
 
+html { scroll-behavior: smooth; }
+/* Smooth scroll for all anchor navigation */
+[href^="#"] { cursor: pointer; }
+.scroll-to-section { 
+  cursor: pointer; 
+  transition: all .2s ease;
+}
+.scroll-to-section:hover {
+  opacity: .8;
+  transform: translateX(2px);
+}
+
+html { scroll-behavior: smooth; }
+[onclick*="scrollToSection"] { cursor: pointer; }
+.scroll-nav { transition: all 0.2s ease; }
+.scroll-nav:hover { opacity: 0.8; }
+
 </style>
 
 <script>
@@ -1498,6 +1613,8 @@ function showPayOK(name,plan,payId){
 }
 document.getElementById('pay-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closePay();});
 </script>
+
+
 
 
 
