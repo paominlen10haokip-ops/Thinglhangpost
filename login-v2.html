@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Thinglhang Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--paper:#f5f0e8;--cream:#faf7f0;--gold:#b8860b;--gold-light:#d4a843;--red:#8b1a1a;--border:#c8b89a;--muted:#7a6a58;--shadow:rgba(26,18,8,.12)}
+[data-theme="dark"]{--ink:#f0e8d8;--paper:#1a1510;--cream:#231e16;--gold:#d4a843;--red:#c0392b;--border:#3d3020;--muted:#9a8870;--shadow:rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4',serif;font-size:16px;line-height:1.6;min-height:100vh;display:flex}
+
+.auth-container{width:100%;max-width:500px;margin:auto;padding:40px 24px;background:var(--cream);border-left:4px solid var(--gold)}
+.auth-header{text-align:center;margin-bottom:32px}
+.auth-header h1{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.auth-header p{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);letter-spacing:.1em}
+
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:24px}
+.tab-btn{flex:1;padding:14px;background:none;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s}
+.tab-btn.active{color:var(--ink);border-bottom-color:var(--gold)}
+.tab-btn:hover{color:var(--gold)}
+
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);margin-bottom:6px}
+.form-group input,.form-group select{width:100%;padding:10px 12px;border:1px solid var(--border);background:var(--paper);color:var(--ink);font-family:'Source Serif 4',serif;font-size:14px;transition:all .2s}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,134,11,.1)}
+.form-group.error input{border-color:var(--red)}
+.form-error{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--red);margin-top:4px;display:none}
+.form-group.error .form-error{display:block}
+
+.auth-btn{width:100%;padding:12px;background:var(--ink);color:var(--cream);border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;transition:all .2s;margin-top:8px}
+.auth-btn:hover{background:var(--gold);color:var(--ink)}
+.auth-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.form-section{display:none}
+.form-section.active{display:block}
+
+.divider{text-align:center;margin:20px 0;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted)}
+.divider::before,.divider::after{content:'';display:inline-block;width:35%;height:1px;background:var(--border);vertical-align:middle;margin:0 8px}
+
+.toggle-link{text-align:center;margin-top:16px;font-family:'DM Sans',sans-serif;font-size:12px}
+.toggle-link a{color:var(--gold);text-decoration:none;cursor:pointer;font-weight:600}
+.toggle-link a:hover{text-decoration:underline}
+
+.toast{position:fixed;bottom:20px;left:20px;background:var(--ink);color:var(--cream);padding:12px 16px;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:12px;z-index:10000;animation:slideIn .3s ease;max-width:280px}
+@keyframes slideIn{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+.success-msg{background:var(--gold);color:var(--ink);padding:16px;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:13px;margin-bottom:16px;display:none}
+.success-msg.show{display:block}
+
+.twofa-setup{background:var(--paper);padding:16px;border-radius:4px;margin-bottom:20px;border-left:3px solid var(--gold)}
+.twofa-setup p{font-family:'DM Sans',sans-serif;font-size:12px;margin-bottom:8px;color:var(--muted)}
+.qr-code{width:100%;max-width:200px;margin:12px auto;background:white;padding:8px;border-radius:4px}
+
+.password-strength{margin-top:8px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.password-strength-bar{height:100%;width:0%;transition:all .3s}
+.strength-weak{background:var(--red)}
+.strength-fair{background:#daa520}
+.strength-good{background:var(--gold)}
+.strength-strong{background:var(--gold-light)}
+
+.field-hint{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);margin-top:4px}
+
+@media(max-width:600px){
+.auth-container{max-width:100%;border-left:none;border-top:4px solid var(--gold)}
+.auth-header h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="auth-container">
+  <div class="auth-header">
+    <h1>Thinglhang Post</h1>
+    <p>Sign in to access full articles</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+    <button class="tab-btn" onclick="switchTab('signup')">Create Account</button>
+    <button class="tab-btn" onclick="switchTab('reset')">Reset Password</button>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div class="form-section active" id="login-section">
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Email or Phone</label>
+        <input type="text" id="login-email-phone" placeholder="your@email.com or +91 XXXXX XXXXX" required>
+        <div class="form-error">Please enter a valid email or phone number</div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Your password" required>
+        <div class="form-error">Password is required</div>
+      </div>
+      <div class="form-group" id="twofa-login-group" style="display:none">
+        <label>2FA Code (6 digits)</label>
+        <input type="text" id="twofa-login-code" placeholder="000000" maxlength="6" pattern="[0-9]{6}">
+        <div class="form-error">Please enter a valid 6-digit code</div>
+      </div>
+      <button type="submit" class="auth-btn">Sign In</button>
+    </form>
+  </div>
+
+  <!-- SIGNUP FORM -->
+  <div class="form-section" id="signup-section">
+    <form onsubmit="handleSignup(event)">
+      <div class="form-group">
+        <label>Full Name (as per ADHAR)</label>
+        <input type="text" id="signup-name" placeholder="Your full name" required minlength="3">
+        <div class="form-error">Name must be at least 3 characters</div>
+      </div>
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" id="signup-dob" required>
+        <div class="form-error">Please select your date of birth</div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signup-email" placeholder="your@email.com" required>
+        <div class="form-error">Please enter a valid email address</div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="signup-phone" placeholder="+91 XXXXX XXXXX" required>
+        <div class="form-error">Please enter a valid phone number</div>
+      </div>
+      <div class="form-group">
+        <label>Village / Town / City</label>
+        <input type="text" id="signup-location" placeholder="Your location" required>
+        <div class="form-error">Location is required</div>
+      </div>
+      <div class="form-group">
+        <label>Password (min 8 characters)</label>
+        <input type="password" id="signup-password" placeholder="Create strong password" required minlength="8">
+        <div class="password-strength"><div class="password-strength-bar"></div></div>
+        <div class="field-hint">Must contain uppercase, lowercase, number, and symbol</div>
+        <div class="form-error">Password must be at least 8 characters</div>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="signup-confirm-password" placeholder="Confirm password" required>
+        <div class="form-error">Passwords do not match</div>
+      </div>
+      <div class="form-group">
+        <label style="display:flex;gap:8px;font-weight:400;text-transform:none;letter-spacing:normal">
+          <input type="checkbox" id="signup-twofa" checked>
+          <span style="font-size:12px">Enable 2FA for extra security (recommended)</span>
+        </label>
+      </div>
+      <button type="submit" class="auth-btn">Create Account</button>
+    </form>
+  </div>
+
+  <!-- PASSWORD RESET FORM -->
+  <div class="form-section" id="reset-section">
+    <div class="form-group" id="reset-step-1">
+      <p style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);margin-bottom:16px">Enter your email to receive a password reset link</p>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="reset-email" placeholder="your@email.com" required>
+        <div class="form-error">Please enter a valid email</div>
+      </div>
+      <button type="button" class="auth-btn" onclick="sendResetEmail()">Send Reset Link</button>
+    </div>
+    <div id="reset-step-2" style="display:none">
+      <div class="success-msg show">✓ Verification email sent! Check your inbox.</div>
+      <div class="form-group">
+        <label>Verification Code (from email)</label>
+        <input type="text" id="reset-code" placeholder="6-digit code" maxlength="6" required>
+        <div class="form-error">Please enter the code from your email</div>
+      </div>
+      <div class="form-group">
+        <label>New Password</label>
+        <input type="password" id="reset-password" placeholder="New password (min 8 chars)" required minlength="8">
+        <div class="form-error">Password must be at least 8 characters</div>
+      </div>
+      <div class="form-group">
+        <label>Confirm New Password</label>
+        <input type="password" id="reset-confirm-password" placeholder="Confirm password" required>
+        <div class="form-error">Passwords do not match</div>
+      </div>
+      <button type="button" class="auth-btn" onclick="resetPassword()">Reset Password</button>
+      <button type="button" class="auth-btn" style="background:var(--muted);margin-top:8px" onclick="resetReset()">← Back</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================
+// CONFIGURATION (Replace with your Supabase credentials)
+// ============================================
+const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co'; // Replace with your URL
+const SUPABASE_KEY = 'YOUR_ANON_KEY'; // Replace with your anon key
+const RAZORPAY_KEY_ID = 'rzp_live_XXXXXXXXXXXXX'; // Replace with your Razorpay live key
+
+// In-app user store (will migrate to Supabase)
+let users = JSON.parse(localStorage.getItem('tp_users')) || {};
+let resetCodes = {};
+
+// ============================================
+// TAB SWITCHING
+// ============================================
+function switchTab(tab){
+  document.querySelectorAll('.form-section').forEach(f=>f.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(tab+'-section').classList.add('active');
+  document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+}
+
+// ============================================
+// VALIDATION FUNCTIONS
+// ============================================
+function validateEmail(email){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function validatePhone(phone){
+  return /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(phone);
+}
+
+function validatePassword(pwd){
+  // must be 8+ chars with uppercase, lowercase, number, symbol
+  return pwd.length >= 8 && /[A-Z]/.test(pwd) && /[a-z]/.test(pwd) && /[0-9]/.test(pwd) && /[!@#$%^&*]/.test(pwd);
+}
+
+function calculatePasswordStrength(pwd){
+  let strength = 0;
+  if(pwd.length >= 8) strength++;
+  if(/[A-Z]/.test(pwd)) strength++;
+  if(/[a-z]/.test(pwd)) strength++;
+  if(/[0-9]/.test(pwd)) strength++;
+  if(/[!@#$%^&*]/.test(pwd)) strength++;
+  return strength;
+}
+
+function updatePasswordStrength(pwd){
+  const bar = document.querySelector('.password-strength-bar');
+  if(!bar) return;
+  const strength = calculatePasswordStrength(pwd);
+  const width = (strength / 5) * 100;
+  bar.style.width = width + '%';
+  bar.className = 'password-strength-bar ' + 
+    (strength <= 1 ? 'strength-weak' : strength === 2 ? 'strength-fair' : strength === 3 ? 'strength-good' : 'strength-strong');
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  const pwdInput = document.getElementById('signup-password');
+  if(pwdInput){
+    pwdInput.addEventListener('input', e=>updatePasswordStrength(e.target.value));
+  }
+});
+
+// ============================================
+// TOAST NOTIFICATIONS
+// ============================================
+function toast(msg, duration=3000){
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), duration);
+}
+
+// ============================================
+// 2FA SUPPORT
+// ============================================
+function generateTOTPSecret(){
+  // Simple base32 encoding (not real TOTP, simplified for demo)
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  let secret = '';
+  for(let i=0;i<32;i++){
+    secret += chars.charAt(Math.floor(Math.random()*chars.length));
+  }
+  return secret;
+}
+
+function generateQRCode(email, secret){
+  // Generate Google Authenticator compatible URL
+  const encodedSecret = encodeURIComponent(secret);
+  const url = `otpauth://totp/ThinglhangPost:${email}?secret=${secret}&issuer=ThinglhangPost`;
+  return `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(url)}`;
+}
+
+function validateTOTP(secret, code){
+  // Simplified TOTP validation (real implementation would use jsSHA)
+  // For demo: just check if code is 6 digits
+  return /^\d{6}$/.test(code);
+}
+
+// ============================================
+// LOGIN
+// ============================================
+function handleLogin(e){
+  e.preventDefault();
+  const emailPhone = document.getElementById('login-email-phone').value;
+  const password = document.getElementById('login-password').value;
+  
+  let user = null;
+  
+  // Find user by email or phone
+  for(let id in users){
+    const u = users[id];
+    if((u.email === emailPhone || u.phone === emailPhone) && u.password === btoa(password)){
+      user = u;
+      break;
+    }
+  }
+  
+  if(!user){
+    document.getElementById('login-email-phone').parentElement.classList.add('error');
+    toast('❌ Invalid email or password');
+    return;
+  }
+  
+  if(user.banned){
+    toast('⛔ Your account has been banned. Contact: paominlen_v_haokip@gamtin.com');
+    return;
+  }
+  
+  if(user.twoFAEnabled && !user.twoFAVerified){
+    document.getElementById('twofa-login-group').style.display = 'block';
+    toast('📱 Enter your 2FA code from Google Authenticator');
+    return;
+  }
+  
+  if(user.emailVerified === false){
+    toast('📧 Please verify your email before logging in');
+    return;
+  }
+  
+  localStorage.setItem('tp_user', JSON.stringify(user));
+  toast('✓ Logged in successfully!');
+  setTimeout(()=>window.location.href='index.html', 800);
+}
+
+// ============================================
+// SIGNUP
+// ============================================
+function handleSignup(e){
+  e.preventDefault();
+  const name = document.getElementById('signup-name').value;
+  const dob = document.getElementById('signup-dob').value;
+  const email = document.getElementById('signup-email').value;
+  const phone = document.getElementById('signup-phone').value;
+  const location = document.getElementById('signup-location').value;
+  const password = document.getElementById('signup-password').value;
+  const confirmPassword = document.getElementById('signup-confirm-password').value;
+  const enable2FA = document.getElementById('signup-twofa').checked;
+  
+  // Validation
+  if(name.length < 3){
+    document.getElementById('signup-name').parentElement.classList.add('error');
+    return;
+  }
+  
+  if(!validateEmail(email)){
+    document.getElementById('signup-email').parentElement.classList.add('error');
+    return;
+  }
+  
+  if(!validatePhone(phone)){
+    document.getElementById('signup-phone').parentElement.classList.add('error');
+    return;
+  }
+  
+  if(!validatePassword(password)){
+    document.getElementById('signup-password').parentElement.classList.add('error');
+    const hint = document.querySelector('.field-hint');
+    if(hint) hint.textContent = '❌ Must be 8+ chars: uppercase, lowercase, number, symbol';
+    return;
+  }
+  
+  if(password !== confirmPassword){
+    document.getElementById('signup-confirm-password').parentElement.classList.add('error');
+    return;
+  }
+  
+  // Check duplicates
+  for(let id in users){
+    const u = users[id];
+    if(u.email === email || u.phone === phone){
+      toast('❌ Email or phone already registered');
+      return;
+    }
+  }
+  
+  // Create user
+  const userId = 'u_' + Date.now() + '_' + Math.random().toString(36).substr(2,9);
+  let newUser = {
+    id: userId,
+    name: name,
+    dob: dob,
+    email: email,
+    phone: phone,
+    location: location,
+    password: btoa(password),
+    createdAt: new Date().toISOString(),
+    subscriptionStatus: 'free',
+    subscriptionExpiry: null,
+    banned: false,
+    emailVerified: false, // NEW: Email verification required
+    twoFAEnabled: enable2FA, // NEW: 2FA flag
+    twoFAVerified: false,
+    twoFASecret: enable2FA ? generateTOTPSecret() : null,
+    panAdhar: null,
+    verificationStatus: 'pending'
+  };
+  
+  users[userId] = newUser;
+  localStorage.setItem('tp_users', JSON.stringify(users));
+  
+  // Show 2FA setup if enabled
+  if(enable2FA){
+    const qrUrl = generateQRCode(email, newUser.twoFASecret);
+    const modal = document.createElement('div');
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:5000;display:flex;align-items:center;justify-content:center';
+    modal.innerHTML = `
+      <div style="background:var(--cream);padding:32px;border-radius:8px;text-align:center;max-width:400px">
+        <h3 style="font-family:Playfair Display,serif;font-size:20px;margin-bottom:16px">Set Up 2FA</h3>
+        <p style="font-family:DM Sans,sans-serif;font-size:12px;color:var(--muted);margin-bottom:16px">Scan this QR code with Google Authenticator or Microsoft Authenticator</p>
+        <img src="${qrUrl}" style="max-width:150px;margin:0 auto 16px;display:block">
+        <p style="font-family:DM Sans,sans-serif;font-size:11px;color:var(--muted);margin-bottom:8px">Or enter this code manually:</p>
+        <code style="background:var(--paper);padding:8px;border-radius:4px;font-family:monospace;font-size:12px;letter-spacing:2px">${newUser.twoFASecret}</code>
+        <button onclick="this.parentElement.parentElement.remove();finalizeTwoFA('${userId}')" style="margin-top:16px;padding:10px 20px;background:var(--gold);border:none;cursor:pointer;font-weight:600">Set Up Later</button>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+  
+  // Send verification email (simulated)
+  sendVerificationEmail(email, userId);
+  
+  toast('✓ Account created! Check your email to verify.');
+  setTimeout(()=>switchTab('login'), 1500);
+}
+
+function finalizeTwoFA(userId){
+  const user = users[userId];
+  localStorage.setItem('tp_user', JSON.stringify(user));
+  toast('✓ 2FA setup complete! Please verify email to complete registration.');
+}
+
+// ============================================
+// EMAIL VERIFICATION
+// ============================================
+function sendVerificationEmail(email, userId){
+  // Simulated email sending
+  const code = Math.floor(100000 + Math.random()*900000);
+  localStorage.setItem('tp_verify_' + email, JSON.stringify({code, userId, expiresAt: Date.now() + 15*60*1000}));
+  
+  console.log(`📧 Verification email sent to ${email}`);
+  console.log(`🔐 Verification code: ${code}`);
+  toast(`📧 Verification code sent to ${email}`);
+}
+
+// ============================================
+// PASSWORD RESET
+// ============================================
+function sendResetEmail(){
+  const email = document.getElementById('reset-email').value;
+  
+  if(!validateEmail(email)){
+    document.getElementById('reset-email').parentElement.classList.add('error');
+    return;
+  }
+  
+  // Check if email exists
+  let found = false;
+  for(let id in users){
+    if(users[id].email === email){
+      found = true;
+      break;
+    }
+  }
+  
+  if(!found){
+    toast('❌ Email not found in system');
+    return;
+  }
+  
+  const code = Math.floor(100000 + Math.random()*900000);
+  resetCodes[email] = {code, expiresAt: Date.now() + 15*60*1000};
+  
+  console.log(`📧 Reset code for ${email}: ${code}`);
+  document.getElementById('reset-step-1').style.display = 'none';
+  document.getElementById('reset-step-2').style.display = 'block';
+}
+
+function resetPassword(){
+  const email = document.getElementById('reset-email').value;
+  const code = document.getElementById('reset-code').value;
+  const password = document.getElementById('reset-password').value;
+  const confirmPassword = document.getElementById('reset-confirm-password').value;
+  
+  if(!resetCodes[email] || resetCodes[email].code !== parseInt(code)){
+    document.getElementById('reset-code').parentElement.classList.add('error');
+    return;
+  }
+  
+  if(!validatePassword(password)){
+    document.getElementById('reset-password').parentElement.classList.add('error');
+    return;
+  }
+  
+  if(password !== confirmPassword){
+    document.getElementById('reset-confirm-password').parentElement.classList.add('error');
+    return;
+  }
+  
+  // Update user password
+  for(let id in users){
+    if(users[id].email === email){
+      users[id].password = btoa(password);
+      localStorage.setItem('tp_users', JSON.stringify(users));
+      toast('✓ Password reset successful!');
+      setTimeout(()=>{resetReset(); switchTab('login');}, 1000);
+      return;
+    }
+  }
+}
+
+function resetReset(){
+  document.getElementById('reset-step-1').style.display = 'block';
+  document.getElementById('reset-step-2').style.display = 'none';
+  document.getElementById('reset-email').value = '';
+  document.getElementById('reset-code').value = '';
+  document.getElementById('reset-password').value = '';
+  document.getElementById('reset-confirm-password').value = '';
+}
+
+// clear errors on focus
+document.addEventListener('click', e=>{
+  if(e.target.tagName === 'INPUT'){
+    e.target.parentElement.classList.remove('error');
+  }
+});
+</script>
+</body>
+</html>

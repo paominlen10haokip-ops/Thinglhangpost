@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Thinglhang Post</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--paper:#f5f0e8;--cream:#faf7f0;--gold:#b8860b;--red:#8b1a1a;--border:#c8b89a;--muted:#7a6a58;--success:#228b22}
+[data-theme="dark"]{--ink:#f0e8d8;--paper:#1a1510;--cream:#231e16;--gold:#d4a843;--red:#c0392b;--border:#3d3020;--muted:#9a8870;--success:#90ee90}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4',serif;line-height:1.6;min-height:100vh;display:grid;grid-template-columns:250px 1fr;grid-template-rows:60px 1fr}
+
+header{grid-column:1/-1;background:var(--ink);color:var(--cream);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold)}
+.admin-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--gold)}
+.header-right{display:flex;align-items:center;gap:16px}
+.admin-user{font-family:'DM Sans',sans-serif;font-size:12px}
+.logout-btn{background:var(--red);color:var(--cream);border:none;padding:8px 14px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer;border-radius:3px;transition:all .2s}
+.logout-btn:hover{opacity:.8}
+
+.sidebar{background:var(--cream);border-right:1px solid var(--border);padding:20px 0;grid-row:2}
+.nav-section{padding:16px 0;border-bottom:1px solid var(--border)}
+.nav-section-title{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:0 20px 8px;margin-bottom:8px}
+.nav-item{display:block;width:100%;padding:10px 20px;background:none;border:none;text-align:left;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);cursor:pointer;transition:all .2s;border-left:3px solid transparent}
+.nav-item:hover{background:var(--paper);color:var(--gold)}
+.nav-item.active{background:var(--paper);border-left-color:var(--gold);color:var(--gold);font-weight:600}
+
+.main-panel{grid-row:2;grid-column:2;overflow-y:auto;padding:32px}
+.panel-header{margin-bottom:32px}
+.panel-header h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.panel-header p{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:32px}
+.stat-card{background:var(--cream);border:1px solid var(--border);padding:20px;border-radius:6px;text-align:center}
+.stat-value{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.stat-label{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+
+.table-section{background:var(--cream);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:32px}
+.table-header{background:var(--paper);padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.table-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700}
+.table-filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-select{padding:6px 10px;border:1px solid var(--border);background:var(--cream);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;border-radius:3px}
+
+.users-table{width:100%;border-collapse:collapse}
+.users-table th{padding:12px 16px;text-align:left;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;background:var(--paper);border-bottom:1px solid var(--border);color:var(--muted)}
+.users-table td{padding:16px;border-bottom:1px solid var(--border);font-family:'DM Sans',sans-serif;font-size:12px}
+.users-table tr:hover{background:var(--paper)}
+
+.user-badge{display:inline-block;padding:4px 8px;border-radius:3px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.badge-free{background:var(--border);color:var(--ink)}
+.badge-subscriber{background:var(--gold);color:var(--ink)}
+.badge-admin{background:var(--ink);color:var(--cream)}
+.badge-banned{background:var(--red);color:var(--cream)}
+.badge-pending{background:#daa520;color:var(--ink)}
+.badge-approved{background:var(--success);color:var(--cream)}
+
+.action-btn{padding:6px 10px;background:var(--ink);color:var(--cream);border:none;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;cursor:pointer;border-radius:3px;transition:all .2s;margin:0 4px}
+.action-btn:hover{opacity:.8}
+.action-btn.danger{background:var(--red)}
+.action-btn.success{background:var(--success)}
+
+.modal{position:fixed;inset:0;background:rgba(26,18,8,.8);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-content{background:var(--cream);border:2px solid var(--gold);border-radius:6px;max-width:600px;width:100%;padding:32px;max-height:80vh;overflow-y:auto}
+.modal-header{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:16px}
+.modal-close{float:right;font-size:24px;cursor:pointer;color:var(--muted);background:none;border:none;padding:0}
+.modal-close:hover{color:var(--ink)}
+
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:8px 12px;border:1px solid var(--border);background:var(--paper);color:var(--ink);font-family:'Source Serif 4',serif;font-size:13px;border-radius:3px}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--gold)}
+
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:var(--cream);padding:12px 16px;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:12px;z-index:10001;animation:slideIn .3s ease}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+.empty-state{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty-state-icon{font-size:48px;margin-bottom:12px}
+
+.doc-preview{width:100%;max-width:200px;max-height:200px;border:1px solid var(--border);border-radius:4px;margin-top:8px}
+
+@media(max-width:900px){
+  body{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .main-panel{grid-column:1}
+  header{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+  .main-panel{padding:16px}
+  .stats-grid{grid-template-columns:1fr}
+  .table-header{flex-direction:column;align-items:flex-start}
+  .users-table{font-size:10px}
+  .users-table td{padding:8px}
+  .action-btn{padding:4px 8px;font-size:9px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="admin-logo">🛡️ ADMIN PANEL</div>
+  <div class="header-right">
+    <div class="admin-user">
+      <div id="admin-name">Admin</div>
+      <div style="font-size:10px;color:rgba(250,247,240,.6)">Super User</div>
+    </div>
+    <button class="logout-btn" onclick="adminLogout()">Logout</button>
+  </div>
+</header>
+
+<div class="sidebar">
+  <div class="nav-section">
+    <div class="nav-section-title">Dashboard</div>
+    <button class="nav-item active" onclick="switchPanel('overview')">📊 Overview</button>
+    <button class="nav-item" onclick="switchPanel('users')">👥 Users</button>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Moderation</div>
+    <button class="nav-item" onclick="switchPanel('verification')">✓ Verification</button>
+    <button class="nav-item" onclick="switchPanel('banned')">🚫 Banned Users</button>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Content</div>
+    <button class="nav-item" onclick="switchPanel('reports')">📋 Reports</button>
+    <button class="nav-item" onclick="switchPanel('activity')">📈 Activity Log</button>
+  </div>
+</div>
+
+<div class="main-panel">
+  <!-- OVERVIEW PANEL -->
+  <div id="overview-panel" class="panel" style="display:block">
+    <div class="panel-header">
+      <h2>Dashboard Overview</h2>
+      <p>System statistics and quick actions</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total-users">0</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-subscribers">0</div>
+        <div class="stat-label">Subscribers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-banned">0</div>
+        <div class="stat-label">Banned</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-pending-verify">0</div>
+        <div class="stat-label">Pending Verify</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USERS PANEL -->
+  <div id="users-panel" class="panel" style="display:none">
+    <div class="panel-header">
+      <h2>User Management</h2>
+      <p>View, edit, and manage all user accounts</p>
+    </div>
+    <div class="table-section">
+      <div class="table-header">
+        <div class="table-title">All Users</div>
+        <div class="table-filters">
+          <select class="filter-select" onchange="filterUsers(this.value)">
+            <option value="all">All Users</option>
+            <option value="free">Free Members</option>
+            <option value="subscriber">Subscribers</option>
+            <option value="banned">Banned</option>
+          </select>
+        </div>
+      </div>
+      <div id="users-list" style="max-height:600px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <!-- VERIFICATION PANEL -->
+  <div id="verification-panel" class="panel" style="display:none">
+    <div class="panel-header">
+      <h2>Document Verification</h2>
+      <p>Review ADHAR/PAN submissions</p>
+    </div>
+    <div class="table-section">
+      <div class="table-header">
+        <div class="table-title">Pending Verifications</div>
+      </div>
+      <div id="verification-list" style="max-height:600px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <!-- BANNED USERS PANEL -->
+  <div id="banned-panel" class="panel" style="display:none">
+    <div class="panel-header">
+      <h2>Banned Users</h2>
+      <p>Manage banned accounts</p>
+    </div>
+    <div class="table-section">
+      <div class="table-header">
+        <div class="table-title">Banned Accounts</div>
+      </div>
+      <div id="banned-list" style="max-height:600px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <!-- REPORTS PANEL -->
+  <div id="reports-panel" class="panel" style="display:none">
+    <div class="panel-header">
+      <h2>Abuse Reports</h2>
+      <p>User reports and complaints</p>
+    </div>
+    <div class="table-section">
+      <div class="table-header">
+        <div class="table-title">Reports</div>
+        <button class="action-btn success" onclick="openReportModal()">+ New Report</button>
+      </div>
+      <div id="reports-list" style="max-height:600px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY LOG PANEL -->
+  <div id="activity-panel" class="panel" style="display:none">
+    <div class="panel-header">
+      <h2>Activity Log</h2>
+      <p>System activity and user actions</p>
+    </div>
+    <div class="table-section">
+      <div id="activity-list" style="max-height:600px;overflow-y:auto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- USER EDIT MODAL -->
+<div class="modal" id="user-modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('user-modal')">×</button>
+    <div class="modal-header">Edit User</div>
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" id="modal-user-name" disabled>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="modal-user-email" disabled>
+    </div>
+    <div class="form-group">
+      <label>Phone</label>
+      <input type="tel" id="modal-user-phone" disabled>
+    </div>
+    <div class="form-group">
+      <label>Location</label>
+      <input type="text" id="modal-user-location">
+    </div>
+    <div class="form-group">
+      <label>Subscription Status</label>
+      <select id="modal-user-subscription">
+        <option value="free">Free Member</option>
+        <option value="active">Premium Subscriber</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label style="display:flex;gap:8px">
+        <input type="checkbox" id="modal-user-banned">
+        <span>Ban this user</span>
+      </label>
+    </div>
+    <button class="action-btn success" style="width:100%;margin-top:20px" onclick="saveUserChanges()">Save Changes</button>
+  </div>
+</div>
+
+<!-- VERIFICATION REVIEW MODAL -->
+<div class="modal" id="verify-modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('verify-modal')">×</button>
+    <div class="modal-header">Review Document</div>
+    <div style="padding:16px;background:var(--paper);border-radius:4px;margin-bottom:16px">
+      <div><strong>User:</strong> <span id="verify-user-name"></span></div>
+      <div><strong>Document:</strong> <span id="verify-doc-type"></span> - <span id="verify-doc-number"></span></div>
+      <div><strong>Submitted:</strong> <span id="verify-doc-date"></span></div>
+    </div>
+    <div style="margin-bottom:16px">
+      <img id="verify-doc-image" src="" class="doc-preview" alt="Document preview">
+    </div>
+    <div class="form-group">
+      <label>Review Notes (optional)</label>
+      <textarea id="verify-notes" placeholder="Add notes about this verification..."></textarea>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="action-btn danger" style="flex:1" onclick="reviewDocument('rejected')">❌ Reject</button>
+      <button class="action-btn success" style="flex:1" onclick="reviewDocument('approved')">✓ Approve</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Admin authentication
+window.addEventListener('load', ()=>{
+  const currentUser = JSON.parse(localStorage.getItem('tp_user'));
+  if(!currentUser || currentUser.email !== 'admin@Thinglhangpost.com'){
+    alert('Access denied. Admin account required.');
+    window.location.href = 'login-v2.html';
+    return;
+  }
+  document.getElementById('admin-name').textContent = currentUser.name;
+  loadDashboard();
+});
+
+// Panel switching
+function switchPanel(panel){
+  document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+  document.getElementById(panel+'-panel').style.display='block';
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  if(panel === 'overview') loadDashboard();
+  if(panel === 'users') loadUsers();
+  if(panel === 'verification') loadVerifications();
+  if(panel === 'banned') loadBannedUsers();
+  if(panel === 'reports') loadReports();
+  if(panel === 'activity') loadActivityLog();
+}
+
+// Dashboard stats
+function loadDashboard(){
+  const users = JSON.parse(localStorage.getItem('tp_users')) || {};
+  const userArray = Object.values(users);
+  
+  const totalUsers = userArray.length;
+  const subscribers = userArray.filter(u=>u.subscriptionStatus === 'active').length;
+  const banned = userArray.filter(u=>u.banned).length;
+  const pendingVerify = userArray.filter(u=>u.verificationStatus === 'pending' && u.panAdhar).length;
+  
+  document.getElementById('stat-total-users').textContent = totalUsers;
+  document.getElementById('stat-subscribers').textContent = subscribers;
+  document.getElementById('stat-banned').textContent = banned;
+  document.getElementById('stat-pending-verify').textContent = pendingVerify;
+}
+
+// Load users table
+const currentEditUserId = {value: null};
+function loadUsers(){
+  const users = JSON.parse(localStorage.getItem('tp_users')) || {};
+  const userArray = Object.values(users);
+  
+  if(!userArray.length){
+    document.getElementById('users-list').innerHTML = '<div class="empty-state"><div class="empty-state-icon">👥</div><div>No users yet</div></div>';
+    return;
+  }
+  
+  let html = `<table class="users-table"><thead><tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Status</th>
+    <th>Verified</th>
+    <th>Actions</th>
+  </tr></thead><tbody>`;
+  
+  userArray.forEach(u=>{
+    if(u.email === 'admin@Thinglhangpost.com') return; // Hide admin
+    const status = u.banned ? '<span class="user-badge badge-banned">Banned</span>' : 
+                   u.subscriptionStatus === 'active' ? '<span class="user-badge badge-subscriber">Subscriber</span>' : 
+                   '<span class="user-badge badge-free">Free</span>';
+    const verified = u.emailVerified ? '✓' : '✗';
+    html += `<tr>
+      <td>${u.name}</td>
+      <td>${u.email}</td>
+      <td>${status}</td>
+      <td>${verified}</td>
+      <td>
+        <button class="action-btn" onclick="openUserModal('${u.id}')">Edit</button>
+        <button class="action-btn danger" onclick="quickBan('${u.id}',${!u.banned})"> ${u.banned?'Unban':'Ban'}</button>
+      </td>
+    </tr>`;
+  });
+  
+  html += '</tbody></table>';
+  document.getElementById('users-list').innerHTML = html;
+}
+
+function filterUsers(filter){
+  const users = JSON.parse(localStorage.getItem('tp_users')) || {};
+  let userArray = Object.values(users).filter(u=>u.email !== 'admin@Thinglhangpost.com');
+  
+  if(filter === 'free') userArray = userArray.filter(u=>u.subscriptionStatus === 'free');
+  if(filter === 'subscriber') userArray = userArray.filter(u=>u.subscriptionStatus === 'active');
+  if(filter === 'banned') userArray = userArray.filter(u=>u.banned);
+  
+  if(!userArray.length){
+    document.getElementById('users-list').innerHTML = '<div class="empty-state"><div class="empty-state-icon">👥</div><div>No users found</div></div>';
+    return;
+  }
+  
+  let html = `<table class="users-table"><thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Actions</th></tr></thead><tbody>`;
+  userArray.forEach(u=>{
+    const status = u.banned ? '<span class="user-badge badge-banned">Banned</span>' : 
+                   u.subscriptionStatus === 'active' ? '<span class="user-badge badge-subscriber">Subscriber</span>' : 
+                   '<span class="user-badge badge-free">Free</span>';
+    html += `<tr><td>${u.name}</td><td>${u.email}</td><td>${status}</td><td><button class="action-btn" onclick="openUserModal('${u.id}')">Edit</button></td></tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('users-list').innerHTML = html;
+}
+
+function openUserModal(userId){
+  const users = JSON.parse(localStorage.getItem('tp_users')) || {};
+  const user = users[userId];
+  currentEditUserId.value = userId;
+  
+  document.getElementById('modal-user-name').value = user.name;
+  document.getElementById('modal-user-email').value = user.email;
+  document.getElementById('modal-user-phone').value = user.phone;
+  document.getElementById('modal-user-location').value = user.location;
+  document.getElementById('modal-user-subscription').value = user.subscriptionStatus;
+  document.getElementById('modal-user-banned').checked = user.banned;
+  
+  document.getElementById('user-modal').classList.add('open');
+}
+
+function saveUserChanges(){
+  const users = JSON.parse(localStorage.getItem('tp_users')) || {};
+  const user = users[currentEditUserId.value];
+  
+  user.location = document.getElementById('modal-user-location').value;
+  user.subscriptionStatus = document.getElementById('modal-user-subscription').value;
+  user.banned = document.getElementById('modal-user-banned').checked;
+  
+  localStorage.setItem('tp_users', JSON.stringify(users));
+  toast('✓ User updated');
+  closeModal('user-modal');
+  loadUsers();
+}
+
+function quickBan(userId, shouldBan){
+  const users = JSON.parse(localStorage.getItem('tp_users')) || {};
+  users[userId].banned = shouldBan;
+  localStorage.setItem('tp_users', JSON.stringify(users));
+  toast(shouldBan ? '🚫 User banned' : '✓ User unbanned');
+  loadUsers();
+}
+
+// Load verifications
+function loadVerifications(){
+  const users = JSON.parse(localStorage.getItem('tp_users')) || {};
+  const pending = Object.values(users).filter(u=>u.verificationStatus === 'pending' && u.panAdhar);
+  
+  if(!pending.length){
+    document.getElementById('verification-list').innerHTML = '<div class="empty-state"><div class="empty-state-icon">✓</div><div>All documents verified or no pending submissions</div></div>';
+    return;
+  }
+  
+  let html = `<table class="users-table"><thead><tr><th>User</th><th>Document</th><th>Submitted</th><th>Actions</th></tr></thead><tbody>`;
+  pending.forEach(u=>{
+    const doc = u.panAdhar;
+    html += `<tr>
+      <td>${u.name}</td>
+      <td>${doc.type.toUpperCase()} - ${doc.number}</td>
+      <td>${new Date(doc.submittedAt).toLocaleDateString()}</td>
+      <td><button class="action-btn" onclick="openVerifyModal('${u.id}')">Review</button></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('verification-list').innerHTML = html;
+}
+
+const currentVerifyUserId = {value: null};
+function openVerifyModal(userId){
+  const users = JSON.parse(localStorage.getItem('tp_users')) || {};
+  const user = users[userId];
+  const doc = user.panAdhar;
+  
+  currentVerifyUserId.value = userId;
+  document.getElementById('verify-user-name').textContent = user.name;
+  document.getElementById('verify-doc-type').textContent = doc.type.toUpperCase();
+  document.getElementById('verify-doc-number').textContent = doc.number;
+  document.getElementById('verify-doc-date').textContent = new Date(doc.submittedAt).toLocaleDateString();
+  document.getElementById('verify-doc-image').src = doc.image;
+  
+  document.getElementById('verify-modal').classList.add('open');
+}
+
+function reviewDocument(status){
+  const users = JSON.parse(localStorage.getItem('tp_users')) || {};
+  const user = users[currentVerifyUserId.value];
+  user.verificationStatus = status;
+  
+  localStorage.setItem('tp_users', JSON.stringify(users));
+  toast(`${status === 'approved' ? '✓ Document approved' : '✗ Document rejected'}`);
+  closeModal('verify-modal');
+  loadVerifications();
+}
+
+// Load banned users
+function loadBannedUsers(){
+  const users = JSON.parse(localStorage.getItem('tp_users')) || {};
+  const banned = Object.values(users).filter(u=>u.banned && u.email !== 'admin@Thinglhangpost.com');
+  
+  if(!banned.length){
+    document.getElementById('banned-list').innerHTML = '<div class="empty-state"><div class="empty-state-icon">👍</div><div>No banned users</div></div>';
+    return;
+  }
+  
+  let html = `<table class="users-table"><thead><tr><th>Name</th><th>Email</th><th>Reason</th><th>Action</th></tr></thead><tbody>`;
+  banned.forEach(u=>{
+    html += `<tr>
+      <td>${u.name}</td>
+      <td>${u.email}</td>
+      <td>Policy violation</td>
+      <td><button class="action-btn success" onclick="quickBan('${u.id}',false)">Unban</button></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('banned-list').innerHTML = html;
+}
+
+// Load reports
+function loadReports(){
+  const reports = JSON.parse(localStorage.getItem('tp_reports')) || [];
+  
+  if(!reports.length){
+    document.getElementById('reports-list').innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><div>No reports yet</div></div>';
+    return;
+  }
+  
+  let html = '<div style="padding:16px">';
+  reports.forEach(r=>{
+    html += `<div style="padding:12px;border:1px solid var(--border);border-radius:4px;margin-bottom:12px">
+      <div><strong>${r.reportedUser}</strong></div>
+      <div style="font-size:12px;color:var(--muted)">${r.reason}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">${new Date(r.date).toLocaleDateString()}</div>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('reports-list').innerHTML = html;
+}
+
+function openReportModal(){
+  alert('Report functionality coming soon');
+}
+
+// Activity log
+function loadActivityLog(){
+  const logs = JSON.parse(localStorage.getItem('tp_activity_log')) || [];
+  
+  if(!logs.length){
+    document.getElementById('activity-list').innerHTML = '<div class="empty-state"><div class="empty-state-icon">📈</div><div>No activity logged</div></div>';
+    return;
+  }
+  
+  let html = '<div style="padding:16px">';
+  logs.slice(-20).reverse().forEach(log=>{
+    html += `<div style="padding:10px;border-bottom:1px solid var(--border)">
+      <div style="font-weight:600;font-family:DM Sans,sans-serif;font-size:12px">${log.action}</div>
+      <div style="font-size:11px;color:var(--muted)">${log.details}</div>
+      <div style="font-size:10px;color:var(--muted)">${new Date(log.timestamp).toLocaleString()}</div>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('activity-list').innerHTML = html;
+}
+
+// Modals
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+}
+
+function toast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 3000);
+}
+
+function adminLogout(){
+  if(confirm('Logout from admin panel?')){
+    localStorage.removeItem('tp_user');
+    window.location.href = 'login-v2.html';
+  }
+}
+</script>
+</body>
+</html>

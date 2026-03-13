@@ -277,7 +277,94 @@ footer{background:var(--nav-bg,#1a1208);color:var(--cream);padding:24px;border-t
   <div class="footer-text">© 2026 Thinglhang Post • Privacy Policy | Terms of Service | Contact: paominlen_v_haokip@gamtin.com</div>
 </footer>
 
+<!-- Razorpay Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
 <script>
+// Razorpay Configuration
+const RAZORPAY_KEY_ID = 'rzp_live_XXXXXXXXXXXXX'; // Replace with your live key
+
+// Subscription Plans
+const PLANS = {
+  monthly: { price: 99, currency: 'INR', name: '₹99/month', days: 30 },
+  quarterly: { price: 249, currency: 'INR', name: '₹249/3 months', days: 90 },
+  yearly: { price: 799, currency: 'INR', name: '₹799/year', days: 365 }
+};
+
+function initiateRazorpayPayment(planType) {
+  if (!currentUser) return;
+  
+  const plan = PLANS[planType];
+  if (!plan) {
+    toast('❌ Invalid plan selected');
+    return;
+  }
+
+  const options = {
+    key: RAZORPAY_KEY_ID,
+    amount: plan.price * 100, // Amount in paise
+    currency: plan.currency,
+    name: 'Thinglhang Post',
+    description: `${plan.name} Subscription`,
+    image: 'https://thinglhangpost.vercel.app/icon.png', // Use your logo URL
+    prefill: {
+      name: currentUser.name,
+      email: currentUser.email,
+      contact: currentUser.phone
+    },
+    notes: {
+      userId: currentUser.id,
+      planType: planType,
+      planDays: plan.days
+    },
+    handler: function(response) {
+      verifyRazorpayPayment(response, planType, plan);
+    },
+    modal: {
+      ondismiss: function() {
+        toast('Payment cancelled');
+      }
+    }
+  };
+
+  const rzp1 = new Razorpay(options);
+  rzp1.open();
+}
+
+function verifyRazorpayPayment(response, planType, plan) {
+  // In production, send to backend for verification
+  // For now, we'll simulate successful payment
+  
+  const paymentId = response.razorpay_payment_id;
+  
+  // Update user subscription
+  currentUser.subscriptionStatus = 'active';
+  currentUser.subscriptionExpiry = new Date(Date.now() + plan.days * 24 * 60 * 60 * 1000).toISOString();
+  currentUser.lastPaymentId = paymentId;
+  currentUser.lastPaymentDate = new Date().toISOString();
+  
+  localStorage.setItem('tp_user', JSON.stringify(currentUser));
+  
+  const users = JSON.parse(localStorage.getItem('tp_users') || '{}');
+  users[currentUser.id] = currentUser;
+  localStorage.setItem('tp_users', JSON.stringify(users));
+  
+  // Log payment in activity
+  const log = JSON.parse(localStorage.getItem('tp_activity_log') || '[]');
+  log.push({
+    action: 'Payment Received',
+    details: `${currentUser.name} purchased ${plan.name} subscription (Payment ID: ${paymentId})`,
+    timestamp: new Date().toISOString()
+  });
+  localStorage.setItem('tp_activity_log', JSON.stringify(log));
+  
+  toast(`✓ Payment successful! Premium access activated for ${plan.days} days`);
+  setTimeout(() => {
+    loadProfile();
+    switchSection('subscription');
+  }, 1500);
+}
+
 let dark = localStorage.getItem('tp_dark')==='true';
 if(dark) document.documentElement.setAttribute('data-theme','dark');
 
@@ -286,7 +373,7 @@ let currentUser = null;
 window.addEventListener('DOMContentLoaded',()=>{
   const userStr = localStorage.getItem('tp_user');
   if(!userStr){
-    window.location.href='login.html';
+    window.location.href='login-v2.html';
     return;
   }
   currentUser = JSON.parse(userStr);
@@ -362,7 +449,11 @@ function loadProfile(){
         <div class="sub-plan">Premium Subscription</div>
         <div class="sub-expiry">Expires: ${new Date(currentUser.subscriptionExpiry).toLocaleDateString()}</div>
         <p style="font-size:13px;color:var(--muted);margin-bottom:16px">You have full access to all articles, archives, and exclusive content.</p>
-        <button class="sub-button" onclick="toast('Manage subscription: paominlen_v_haokip@gamtin.com')">Manage Subscription</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px">
+          <button class="sub-button" onclick="initiateRazorpayPayment('monthly')" style="background:var(--gold)">Renew Monthly ₹99</button>
+          <button class="sub-button" onclick="initiateRazorpayPayment('yearly')" style="background:var(--gold)">Renew Yearly ₹799</button>
+        </div>
+        <button class="sub-button" style="width:100%;margin-top:8px;background:var(--border);color:var(--ink)" onclick="toast('Support: paominlen_v_haokip@gamtin.com')">Contact Support</button>
       </div>
     `;
   } else {
@@ -371,7 +462,22 @@ function loadProfile(){
         <div class="sub-badge free">Free</div>
         <div class="sub-plan">Free Member</div>
         <p style="font-size:13px;color:var(--ink);margin-bottom:16px">You can read article summaries. Upgrade to Premium to access full articles and archives.</p>
-        <button class="sub-button" onclick="window.location.href='index.html'">Upgrade to Premium</button>
+        <div style="background:var(--paper-dark);padding:20px;border-radius:4px;margin-bottom:16px">
+          <h4 style="font-family:Playfair Display,serif;font-size:14px;margin-bottom:12px;color:var(--gold)">✓ Upgrade Benefits</h4>
+          <ul style="list-style:none;font-size:12px;color:var(--ink);line-height:1.6">
+            <li>✓ Read full articles</li>
+            <li>✓ Access article archives</li>
+            <li>✓ Save favorite articles</li>
+            <li>✓ Advanced search</li>
+            <li>✓ No ads experience</li>
+          </ul>
+        </div>
+        <div style="display:grid;gap:8px;margin-bottom:16px">
+          <button class="sub-button" style="background:var(--gold);color:var(--ink)" onclick="initiateRazorpayPayment('monthly')">🔒 Subscribe - ₹99/month</button>
+          <button class="sub-button" style="background:var(--gold-light);color:var(--ink)" onclick="initiateRazorpayPayment('quarterly')">⭐ Best Value - ₹249/3 months</button>
+          <button class="sub-button" style="background:var(--gold);color:var(--ink)" onclick="initiateRazorpayPayment('yearly')">💎 Yearly - ₹799/year</button>
+        </div>
+        <p style="font-size:11px;color:var(--muted);text-align:center">Secure payment via Razorpay • Cancel anytime</p>
       </div>
     `;
   }
@@ -469,8 +575,9 @@ function handleVerification(){
 function handleLogout(){
   if(confirm('Are you sure you want to log out?')){
     localStorage.removeItem('tp_user');
+    localStorage.removeItem('tp_modal_seen'); // Show login modal again on next visit
     toast('Logged out successfully');
-    setTimeout(()=>window.location.href='login.html', 1500);
+    setTimeout(()=>window.location.href='login-v2.html', 1500);
   }
 }
 </script>

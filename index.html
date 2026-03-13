@@ -403,6 +403,26 @@ html { scroll-behavior: smooth; }
 <div id="progress-bar"></div>
 <a href="#main" class="skip-link">Skip to content</a>
 <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<!-- LOGIN MODAL FOR NEW USERS -->
+<div id="login-modal" style="position:fixed;inset:0;background:rgba(26,18,8,.9);z-index:6000;display:none;align-items:center;justify-content:center;padding:20px">
+  <div style="background:var(--cream);border:2px solid var(--gold);border-radius:8px;max-width:480px;width:100%;max-height:80vh;overflow-y:auto;padding:0">
+    <div style="background:var(--gold);color:var(--ink);padding:20px;text-align:center;border-bottom:2px solid var(--gold)">
+      <h2 style="font-family:Playfair Display,serif;font-size:24px;font-weight:700;margin:0">Welcome to Thinglhang Post</h2>
+      <p style="font-family:DM Sans,sans-serif;font-size:12px;margin:8px 0 0;color:var(--ink)">From the Hills, For the Hills</p>
+    </div>
+    <div style="padding:32px">
+      <p style="font-family:DM Sans,sans-serif;font-size:13px;color:var(--muted);margin-bottom:20px;text-align:center">Sign in to access full articles, save favorites, and stay updated with news from the Kuki-Zo region.</p>
+      <div style="display:grid;gap:12px">
+        <button onclick="goToLogin()" style="padding:12px 20px;background:var(--gold);border:none;font-family:DM Sans,sans-serif;font-weight:600;cursor:pointer;border-radius:4px;transition:all .2s;font-size:13px;text-transform:uppercase;letter-spacing:.1em" onmouseover="this.style.background='var(--gold-light)'" onmouseout="this.style.background='var(--gold)'">👤 Sign In / Create Account</button>
+        <button onclick="continueAsGuest()" style="padding:12px 20px;background:var(--border);border:none;color:var(--ink);font-family:DM Sans,sans-serif;font-weight:600;cursor:pointer;border-radius:4px;transition:all .2s;font-size:13px;text-transform:uppercase;letter-spacing:.1em" onmouseover="this.style.background='var(--muted)'" onmouseout="this.style.background='var(--border)'">Continue as Guest</button>
+      </div>
+      <p style="font-family:DM Sans,sans-serif;font-size:11px;color:var(--muted);margin-top:16px;text-align:center">Free members can read summaries. Premium members get full access to all articles.</p>
+      <button onclick="closeLoginModal()" style="width:100%;margin-top:16px;padding:8px;background:var(--paper-dark);border:1px solid var(--border);color:var(--muted);font-family:DM Sans,sans-serif;font-size:11px;cursor:pointer;border-radius:4px">Later →</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <!-- BOOKMARKS PANEL -->
@@ -1387,7 +1407,7 @@ function checkAuthNav(){
   if(userStr){
     window.location.href='profile.html';
   } else {
-    window.location.href='login.html';
+    window.location.href='login-v2.html';
   }
 }
 
@@ -1464,6 +1484,39 @@ function toast(msg){
   t.textContent=msg;t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'),2800);
 }
+
+// =============================================
+// LOGIN MODAL FOR NEW USERS
+// =============================================
+function showLoginModal(){
+  const userStr = localStorage.getItem('tp_user');
+  const modalSeen = localStorage.getItem('tp_modal_seen');
+  
+  // Show modal only if user is NOT logged in AND hasn't seen it recently
+  if(!userStr && !modalSeen){
+    document.getElementById('login-modal').style.display = 'flex';
+    localStorage.setItem('tp_modal_seen', 'true'); // Remember they saw it
+  }
+}
+
+function closeLoginModal(){
+  document.getElementById('login-modal').style.display = 'none';
+}
+
+function goToLogin(){
+  window.location.href = 'login-v2.html';
+}
+
+function continueAsGuest(){
+  closeLoginModal();
+  localStorage.setItem('tp_modal_seen', 'true'); // Don't show again until logged out
+}
+
+// Show login modal on page load for new visitors
+window.addEventListener('DOMContentLoaded', ()=>{
+  // Wait 1.5 seconds before showing modal so page load feels complete
+  setTimeout(showLoginModal, 1500);
+});
 </script>
 </body>
 </html>
